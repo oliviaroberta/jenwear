@@ -1,0 +1,353 @@
+import { businessContent } from "@/business";
+import { resolveEffectivePrice } from "@/lib/product-pricing";
+import type { GalleryItem, MediaVideo, ServiceItem } from "@/types/business";
+import { sanityClient } from "./client";
+import { urlFor } from "./image";
+import { categoriesQuery, productsQuery } from "./queries";
+
+export type SanityImageAsset = {
+  _id?: string;
+  url?: string;
+};
+
+export type SanityImage = {
+  alt?: string;
+  hotspot?: unknown;
+  crop?: unknown;
+  asset?: SanityImageAsset;
+};
+
+export type SanityFileAsset = {
+  _id?: string;
+  url?: string;
+  mimeType?: string;
+  originalFilename?: string;
+};
+
+export type SanityVideo = {
+  title?: string;
+  accessibilityLabel?: string;
+  autoplay?: boolean;
+  loop?: boolean;
+  posterImage?: SanityImage;
+  videoFile?: {
+    asset?: SanityFileAsset;
+  };
+};
+
+export type SanityCategory = {
+  _id: string;
+  title: string;
+  slug?: string;
+  shortDescription?: string;
+  sortOrder?: number;
+  image?: SanityImage;
+};
+
+export type SanityProduct = {
+  _id: string;
+  name: string;
+  slug?: string;
+  price?: number;
+  onSale?: boolean;
+  salePrice?: number;
+  shortDescription?: string;
+  fullDescription?: string;
+  inStock?: boolean;
+  featured?: boolean;
+  newArrival?: boolean;
+  launchDate?: string;
+  sortOrder?: number;
+  mainImage?: SanityImage;
+  galleryImages?: SanityImage[];
+  category?: SanityCategory;
+};
+
+export type SanityGalleryItem = {
+  _id: string;
+  title?: string;
+  slug?: string;
+  mediaType?: "Image" | "Video";
+  image?: SanityImage;
+  video?: SanityVideo;
+  caption?: string;
+  customerName?: string;
+  category?: {
+    title?: string;
+    slug?: string;
+  };
+  product?: {
+    _id?: string;
+    name?: string;
+    slug?: string;
+  };
+  featured?: boolean;
+  sortOrder?: number;
+};
+
+export type StorefrontCategory = {
+  id: string;
+  name: string;
+  slug?: string | undefined;
+  image: string;
+  description: string;
+  sortOrder: number;
+};
+
+export type StorefrontProduct = ServiceItem & {
+  imageAlt: string;
+  sortOrder?: number;
+  galleryImages: Array<{
+    image: string;
+    alt: string;
+  }>;
+  slug?: string | undefined;
+};
+
+type CatalogPayload = {
+  categories?: SanityCategory[];
+  products?: SanityProduct[];
+  message?: string;
+  error?: string;
+  details?: unknown;
+};
+
+type StorefrontCatalog = {
+  categories: StorefrontCategory[];
+  products: StorefrontProduct[];
+};
+
+let storefrontCatalogCache: StorefrontCatalog | null = null;
+let storefrontCatalogPromise: Promise<StorefrontCatalog> | null = null;
+
+export function buildImageUrl(image?: SanityImage, width = 1200, height?: number) {
+  if (!image?.asset?._id) return image?.asset?.url || "";
+
+  const builder = urlFor(image as Record<string, unknown>).width(width).auto("format");
+  return height ? builder.height(height).fit("crop").url() : builder.url();
+}
+
+export function mapSanityVideo(video?: SanityVideo): MediaVideo | undefined {
+  if (!video) {
+    return undefined;
+  }
+
+  const url = video.videoFile?.asset?.url?.trim();
+  const accessibilityLabel = video.accessibilityLabel?.trim();
+
+  if (!url || !accessibilityLabel) {
+    return undefined;
+  }
+
+  return {
+    url,
+    accessibilityLabel,
+    ...(video.title?.trim() ? { title: video.title.trim() } : {}),
+    ...(video.posterImage?.asset?._id
+      ? {
+          posterImage: buildImageUrl(video.posterImage, 1200, 1200),
+          posterAlt: video.posterImage.alt?.trim() || accessibilityLabel,
+        }
+      : {}),
+    ...(video.videoFile?.asset?.mimeType ? { mimeType: video.videoFile.asset.mimeType } : {}),
+    ...(video.videoFile?.asset?.originalFilename
+      ? { originalFilename: video.videoFile.asset.originalFilename }
+      : {}),
+    ...(video.autoplay ? { autoplay: true } : {}),
+    ...(video.loop ? { loop: true } : {}),
+  };
+}
+
+export function mapSanityCategory(category: SanityCategory): StorefrontCategory {
+  return {
+    id: category._id,
+    name: category.title,
+    image: buildImageUrl(category.image, 900, 1080),
+    description: category.shortDescription?.trim() || businessContent.copy.services.collectionDescriptionFallback,
+    sortOrder: category.sortOrder ?? 0,
+    ...(category.slug ? { slug: category.slug } : {}),
+  };
+}
+
+export function mapSanityProduct(product: SanityProduct): StorefrontProduct {
+  const price = resolveEffectivePrice(product.price, product.onSale, product.salePrice);
+  const description =
+    product.fullDescription?.trim() || product.shortDescription?.trim() || businessContent.copy.product.descriptionFallback;
+  const searchText = [product.shortDescription?.trim(), product.fullDescription?.trim()].filter(Boolean).join(" ");
+  const image = buildImageUrl(product.mainImage, 1200, 900);
+  const category = product.category?.title || businessContent.copy.product.categoryFallback;
+
+  return {
+    id: product._id,
+    name: product.name,
+    category,
+    featured: Boolean(product.featured),
+    ...(typeof product.sortOrder === "number" ? { sortOrder: product.sortOrder } : {}),
+    ...(product.newArrival ? { newArrival: true } : {}),
+    ...(product.launchDate?.trim() ? { launchDate: product.launchDate.trim() } : {}),
+    price: price.label,
+    amount: price.amount,
+    ...(price.onSale
+      ? {
+          onSale: true,
+          ...(typeof price.originalAmount === "number" ? { originalAmount: price.originalAmount } : {}),
+          ...(price.originalLabel ? { originalPrice: price.originalLabel } : {}),
+        }
+      : {}),
+    image,
+    imageAlt: product.mainImage?.alt?.trim() || product.name,
+    description,
+    ...(searchText ? { searchText } : {}),
+    whatsappMessage: businessContent.copy.product.orderMessage(product.name),
+    galleryImages: (product.galleryImages || [])
+      .map((galleryImage) => ({
+        image: buildImageUrl(galleryImage, 1200, 1200),
+        alt: galleryImage.alt?.trim() || product.name,
+      }))
+      .filter((item) => Boolean(item.image)),
+    ...(product.slug ? { slug: product.slug } : {}),
+  };
+}
+
+export function mapSanityGalleryItem(item: SanityGalleryItem): GalleryItem | null {
+  const mediaType = item.mediaType === "Video" ? "Video" : "Image";
+  const image = buildImageUrl(item.image, 1200, 1200);
+  const video = mapSanityVideo(item.video);
+  const alt =
+    item.image?.alt?.trim() ||
+    item.video?.posterImage?.alt?.trim() ||
+    video?.accessibilityLabel ||
+    item.title?.trim() ||
+    "Gallery item";
+
+  if (mediaType === "Image" && !image) {
+    return null;
+  }
+
+  if (mediaType === "Video" && !video?.url) {
+    return null;
+  }
+
+  return {
+    id: item._id,
+    title: item.title?.trim() || "Gallery item",
+    ...(item.slug ? { slug: item.slug } : {}),
+    mediaType,
+    ...(image ? { image } : {}),
+    ...(video ? { video } : {}),
+    alt,
+    ...(item.caption?.trim() ? { caption: item.caption.trim() } : {}),
+    ...(item.customerName?.trim() ? { customerName: item.customerName.trim() } : {}),
+    ...(item.category?.title?.trim() ? { categoryName: item.category.title.trim() } : {}),
+    ...(item.category?.slug?.trim() ? { categorySlug: item.category.slug.trim() } : {}),
+    ...(item.product?.name?.trim() ? { productName: item.product.name.trim() } : {}),
+    ...(item.product?._id?.trim() ? { productId: item.product._id.trim() } : {}),
+    ...(item.product?.slug?.trim() ? { productSlug: item.product.slug.trim() } : {}),
+    ...(item.featured ? { featured: true } : {}),
+    ...(typeof item.sortOrder === "number" ? { sortOrder: item.sortOrder } : {}),
+  };
+}
+
+function mapCatalog(categories: SanityCategory[], products: SanityProduct[]) {
+  return {
+    categories: categories.map(mapSanityCategory),
+    products: products.map(mapSanityProduct),
+  };
+}
+
+function isCatalogPayload(payload: unknown): payload is Required<Pick<CatalogPayload, "categories" | "products">> {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return false;
+  }
+
+  return Array.isArray((payload as CatalogPayload).categories) && Array.isArray((payload as CatalogPayload).products);
+}
+
+function assertStorefrontCatalog(catalog: StorefrontCatalog, source: string) {
+  if (!Array.isArray(catalog.categories) || !Array.isArray(catalog.products)) {
+    throw new Error(`${source} did not return a valid catalog.`);
+  }
+
+  return catalog;
+}
+
+function logDev(message: string, details?: unknown) {
+  if (!import.meta.env.DEV) return;
+  if (typeof details === "undefined") {
+    console.info(`[sanity/storefront] ${message}`);
+    return;
+  }
+  console.info(`[sanity/storefront] ${message}`, details);
+}
+
+async function fetchCatalogFromApi() {
+  const response = await fetch("/api/sanity/catalog");
+  const payload = (await response.json()) as unknown;
+
+  if (!response.ok) {
+    const errorPayload = payload as CatalogPayload;
+    throw new Error(errorPayload.message || errorPayload.error || "Unable to load Sanity catalog.");
+  }
+
+  if (!isCatalogPayload(payload)) {
+    const catalogPayload = payload as CatalogPayload;
+    throw new Error(
+      catalogPayload.message ||
+        catalogPayload.error ||
+        "Sanity catalog API did not return valid products and categories arrays.",
+    );
+  }
+
+  return assertStorefrontCatalog(mapCatalog(payload.categories, payload.products), "Sanity catalog API");
+}
+
+async function fetchCatalogFromBrowserSanity() {
+  const [categories, products] = await Promise.all([
+    sanityClient.fetch<SanityCategory[]>(categoriesQuery),
+    sanityClient.fetch<SanityProduct[]>(productsQuery),
+  ]);
+
+  return mapCatalog(categories || [], products || []);
+}
+
+export async function fetchStorefrontCatalog() {
+  if (storefrontCatalogCache) {
+    return storefrontCatalogCache;
+  }
+
+  if (!storefrontCatalogPromise) {
+    storefrontCatalogPromise = (async () => {
+      try {
+        const apiCatalog = await fetchCatalogFromApi();
+        assertStorefrontCatalog(apiCatalog, "Sanity catalog API");
+        logDev("Loaded catalog via local API route.");
+        storefrontCatalogCache = apiCatalog;
+        return apiCatalog;
+      } catch (apiError) {
+        logDev("Local API route failed, trying direct browser Sanity fetch.", apiError instanceof Error ? apiError.message : apiError);
+      }
+
+      try {
+        const browserCatalog = await fetchCatalogFromBrowserSanity();
+        assertStorefrontCatalog(browserCatalog, "Direct browser Sanity");
+        logDev("Loaded catalog directly from Sanity in the browser.");
+        storefrontCatalogCache = browserCatalog;
+        return browserCatalog;
+      } catch (browserError) {
+        logDev("Direct browser Sanity fetch failed.", browserError instanceof Error ? browserError.message : browserError);
+        const emptyCatalog = {
+          categories: [],
+          products: [],
+        };
+        storefrontCatalogCache = emptyCatalog;
+        return emptyCatalog;
+      }
+    })();
+  }
+
+  try {
+    return await storefrontCatalogPromise;
+  } finally {
+    storefrontCatalogPromise = null;
+  }
+}

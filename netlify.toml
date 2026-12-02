@@ -1,0 +1,52 @@
+[build]
+command = "npm run build"
+publish = "dist"
+functions = "netlify/functions"
+
+[[headers]]
+for = "/*"
+[headers.values]
+X-Content-Type-Options = "nosniff"
+X-Frame-Options = "DENY"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[redirects]]
+from = "/api/paystack/initialize"
+to = "/.netlify/functions/paystack-initialize"
+status = 200
+
+[[redirects]]
+from = "/api/paystack/verify"
+to = "/.netlify/functions/paystack-verify"
+status = 200
+
+[[redirects]]
+from = "/api/sanity/catalog"
+to = "/.netlify/functions/sanity-catalog"
+status = 200
+
+[[redirects]]
+from = "/api/sanity/content"
+to = "/.netlify/functions/sanity-content"
+status = 200
+
+[[redirects]]
+from = "/api/sanity/reviews"
+to = "/.netlify/functions/sanity-reviews"
+status = 200
+
+[[redirects]]
+from = "/api/sanity/gallery"
+to = "/.netlify/functions/sanity-gallery"
+status = 200
+
+[[redirects]]
+from = "/api/enquiries"
+to = "/.netlify/functions/enquiries"
+status = 200
+
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200

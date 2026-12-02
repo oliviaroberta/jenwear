@@ -1,0 +1,160 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/*
+ * DESIGN SYSTEM
+ * -------------
+ * Brand colours, fonts, radii and shadows are NOT authored here. They live in
+ * src/business/theme.ts and are injected as CSS variables at runtime by
+ * src/lib/theme-css.ts (rendered into <head> from src/App.tsx).
+ * This file only maps those variables onto Tailwind utilities and defines the
+ * shared base typography. The :root values below are fallbacks only.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--brand-radius-card) - 4px);
+  --radius-md: calc(var(--brand-radius-card) - 2px);
+  --radius-lg: var(--brand-radius-card);
+  --radius-xl: calc(var(--brand-radius-card) + 4px);
+  --radius-button: var(--brand-radius-button);
+  --radius-card: var(--brand-radius-card);
+  --radius-image: var(--brand-radius-image);
+
+  --font-heading: var(--brand-font-heading);
+  --font-body: var(--brand-font-body);
+  --font-sans: var(--brand-font-body);
+
+  --shadow-card: var(--brand-shadow-card);
+  --shadow-hover: var(--brand-shadow-hover);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Brand colours, fonts, radii and shadows are injected from src/business/theme.ts (see src/main.tsx). */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-feature-settings: "cv11", "ss01";
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  blockquote {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-results-button,
+  input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+
+  input[type="search"] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+  @media (min-width: 1280px) {
+    padding-inline: 3rem;
+  }
+}
+
+.hero-blend {
+  background:
+    radial-gradient(circle at top left, color-mix(in srgb, var(--surface) 96%, transparent) 0%, color-mix(in srgb, var(--secondary) 90%, transparent) 34%, color-mix(in srgb, var(--primary) 45%, transparent) 68%, color-mix(in srgb, var(--background) 94%, transparent) 100%),
+    linear-gradient(135deg, color-mix(in srgb, var(--surface) 35%, transparent), color-mix(in srgb, var(--secondary) 25%, transparent));
+}
+
+.footer-blend {
+  background:
+    radial-gradient(circle at top right, color-mix(in srgb, var(--surface) 42%, transparent) 0%, color-mix(in srgb, var(--secondary) 58%, transparent) 24%, color-mix(in srgb, var(--primary) 78%, transparent) 58%, color-mix(in srgb, var(--accent) 92%, transparent) 100%),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 56%, transparent) 0%, color-mix(in srgb, var(--secondary) 38%, transparent) 100%);
+}
+
+@utility eyebrow {
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
