@@ -10,7 +10,14 @@ const PHONE_PATTERN = /^\+?[0-9().\-\s]{7,30}$/;
 const TAG_PATTERN = /<[^>]+>/;
 const CUSTOMER_SAFE_FAILURE =
   "We couldn’t send your enquiry right now. Please try again or contact us on WhatsApp.";
-const ALLOWED_KEYS = new Set(["fullName", "phone", "email", "message", "website", "startedAt"]);
+const ALLOWED_KEYS = new Set([
+  "fullName",
+  "phone",
+  "email",
+  "message",
+  "website",
+  "startedAt",
+]);
 
 function sanitizeString(value) {
   return typeof value === "string" ? value.trim() : "";
@@ -58,7 +65,10 @@ function validateEnquiryInput(body) {
     return { error: "Email address is too long." };
   }
 
-  if (message.length < MIN_MESSAGE_LENGTH || message.length > MAX_MESSAGE_LENGTH) {
+  if (
+    message.length < MIN_MESSAGE_LENGTH ||
+    message.length > MAX_MESSAGE_LENGTH
+  ) {
     return { error: "Message length is invalid." };
   }
 
@@ -70,7 +80,12 @@ function validateEnquiryInput(body) {
     return { error: "Please enter a valid phone number." };
   }
 
-  if (hasHtml(fullName) || hasHtml(phone) || hasHtml(email) || hasHtml(message)) {
+  if (
+    hasHtml(fullName) ||
+    hasHtml(phone) ||
+    hasHtml(email) ||
+    hasHtml(message)
+  ) {
     return { error: "Invalid enquiry content." };
   }
 

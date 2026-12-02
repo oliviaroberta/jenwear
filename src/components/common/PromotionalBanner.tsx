@@ -1,7 +1,11 @@
 import type { PromotionContent } from "@/types/business";
 import { PrimaryButton } from "./Buttons";
 
-export function PromotionalBanner({ promotion }: { promotion: PromotionContent }) {
+export function PromotionalBanner({
+  promotion,
+}: {
+  promotion: PromotionContent;
+}) {
   return (
     <section className="container-page py-12 sm:py-16">
       <div className="relative overflow-hidden rounded-card border border-border bg-secondary/20">
@@ -23,7 +27,10 @@ export function PromotionalBanner({ promotion }: { promotion: PromotionContent }
             <p className="mt-5 text-sm leading-relaxed text-primary-foreground/90 sm:text-base">
               {promotion.text}
             </p>
-            <PrimaryButton to="/services" className="mt-8 bg-surface text-foreground hover:bg-secondary">
+            <PrimaryButton
+              to="/services"
+              className="mt-8 bg-surface text-foreground hover:bg-secondary"
+            >
               {promotion.buttonLabel}
             </PrimaryButton>
           </div>

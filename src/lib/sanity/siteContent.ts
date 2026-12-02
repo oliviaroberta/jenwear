@@ -1,5 +1,10 @@
 import { businessConfig, businessContent } from "@/business";
-import type { BenefitItem, BusinessConfig, BusinessContent, PromotionContent } from "@/types/business";
+import type {
+  BenefitItem,
+  BusinessConfig,
+  BusinessContent,
+  PromotionContent,
+} from "@/types/business";
 import {
   buildInstagramUrl,
   buildTikTokUrl,
@@ -116,14 +121,20 @@ function trimToValue(value?: string | null) {
   return nextValue ? nextValue : "";
 }
 
-function isSiteContentPayload(payload: unknown): payload is Required<Pick<SiteContentPayload, "siteSettings" | "homePage">> {
+function isSiteContentPayload(
+  payload: unknown,
+): payload is Required<Pick<SiteContentPayload, "siteSettings" | "homePage">> {
   if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
     return false;
   }
 
   const nextPayload = payload as SiteContentPayload;
-  const hasSiteSettings = typeof nextPayload.siteSettings === "object" || typeof nextPayload.siteSettings === "undefined";
-  const hasHomePage = typeof nextPayload.homePage === "object" || typeof nextPayload.homePage === "undefined";
+  const hasSiteSettings =
+    typeof nextPayload.siteSettings === "object" ||
+    typeof nextPayload.siteSettings === "undefined";
+  const hasHomePage =
+    typeof nextPayload.homePage === "object" ||
+    typeof nextPayload.homePage === "undefined";
 
   return hasSiteSettings && hasHomePage;
 }
@@ -160,7 +171,10 @@ function resolveFeaturedCategories(categories?: SanityCategory[] | null) {
 
 function resolveFeaturedProducts(products?: SanityProduct[] | null) {
   return (products || [])
-    .filter((product): product is SanityProduct => Boolean(product?._id) && product.inStock === true)
+    .filter(
+      (product): product is SanityProduct =>
+        Boolean(product?._id) && product.inStock === true,
+    )
     .map(mapSanityProduct);
 }
 
@@ -171,15 +185,19 @@ function resolvePromotion(homePage?: SanityHomePage | null): PromotionContent {
 
   return {
     ...businessContent.promotion,
-    text: trimToValue(homePage?.brandStatement) || businessContent.promotion.text,
+    text:
+      trimToValue(homePage?.brandStatement) || businessContent.promotion.text,
     ...(backgroundImage ? { backgroundImage } : {}),
   };
 }
 
-function resolveConfig(siteSettings?: SanitySiteSettings | null): ResolvedSiteContent["config"] {
+function resolveConfig(
+  siteSettings?: SanitySiteSettings | null,
+): ResolvedSiteContent["config"] {
   const phoneNumbers = mergePhoneNumbers(siteSettings?.phoneNumbers);
   const openingHoursEntries = (siteSettings?.openingHours || []).filter(
-    (entry): entry is OpeningHoursEntry => Boolean(trimToValue(entry?.day)) && Boolean(trimToValue(entry?.hours)),
+    (entry): entry is OpeningHoursEntry =>
+      Boolean(trimToValue(entry?.day)) && Boolean(trimToValue(entry?.hours)),
   );
   const resolvedOpeningHours = getOpeningHoursText(openingHoursEntries);
 
@@ -188,7 +206,9 @@ function resolveConfig(siteSettings?: SanitySiteSettings | null): ResolvedSiteCo
     email: trimToValue(siteSettings?.contactEmail) || businessConfig.email,
     phone: phoneNumbers.join(" / "),
     phoneNumbers,
-    whatsapp: normalizeWhatsAppNumber(siteSettings?.whatsappNumber || businessConfig.whatsapp),
+    whatsapp: normalizeWhatsAppNumber(
+      siteSettings?.whatsappNumber || businessConfig.whatsapp,
+    ),
     openingHours: resolvedOpeningHours,
     openingHoursEntries:
       openingHoursEntries.length > 0
@@ -208,22 +228,29 @@ function resolveConfig(siteSettings?: SanitySiteSettings | null): ResolvedSiteCo
   };
 }
 
-function resolveContent(homePage?: SanityHomePage | null): ResolvedSiteContent["content"] {
-  const featuredCategoryCards = resolveFeaturedCategories(homePage?.featuredCategories);
-  const featuredProductCards = resolveFeaturedProducts(homePage?.featuredProducts);
+function resolveContent(
+  homePage?: SanityHomePage | null,
+): ResolvedSiteContent["content"] {
+  const featuredCategoryCards = resolveFeaturedCategories(
+    homePage?.featuredCategories,
+  );
+  const featuredProductCards = resolveFeaturedProducts(
+    homePage?.featuredProducts,
+  );
 
   return {
     ...businessContent,
     announcement: businessContent.announcement,
     hero: {
       ...businessContent.hero,
-      heading: trimToValue(homePage?.heroHeading) || businessContent.hero.heading,
+      heading:
+        trimToValue(homePage?.heroHeading) || businessContent.hero.heading,
       text: trimToValue(homePage?.heroSubtext) || businessContent.hero.text,
-      image:
-        homePage?.heroImage?.asset?._id
-          ? buildImageUrl(homePage.heroImage, 1200, 1380)
-          : businessContent.hero.image,
-      imageAlt: trimToValue(homePage?.heroImage?.alt) || businessContent.hero.imageAlt,
+      image: homePage?.heroImage?.asset?._id
+        ? buildImageUrl(homePage.heroImage, 1200, 1380)
+        : businessContent.hero.image,
+      imageAlt:
+        trimToValue(homePage?.heroImage?.alt) || businessContent.hero.imageAlt,
     },
     promotion: resolvePromotion(homePage),
     featuredCategoryCards,
@@ -233,7 +260,10 @@ function resolveContent(homePage?: SanityHomePage | null): ResolvedSiteContent["
   };
 }
 
-function mergeResolvedContent(siteSettings?: SanitySiteSettings | null, homePage?: SanityHomePage | null): ResolvedSiteContent {
+function mergeResolvedContent(
+  siteSettings?: SanitySiteSettings | null,
+  homePage?: SanityHomePage | null,
+): ResolvedSiteContent {
   const config = resolveConfig(siteSettings);
   const content = resolveContent(homePage);
 
@@ -241,7 +271,9 @@ function mergeResolvedContent(siteSettings?: SanitySiteSettings | null, homePage
     config,
     content: {
       ...content,
-      announcement: trimToValue(siteSettings?.announcementBarText) || businessContent.announcement,
+      announcement:
+        trimToValue(siteSettings?.announcementBarText) ||
+        businessContent.announcement,
     },
   };
 }
@@ -252,12 +284,20 @@ async function fetchSiteContentFromApi() {
 
   if (!response.ok) {
     const errorPayload = payload as SiteContentPayload;
-    throw new Error(errorPayload.message || errorPayload.error || "Unable to load site content.");
+    throw new Error(
+      errorPayload.message ||
+        errorPayload.error ||
+        "Unable to load site content.",
+    );
   }
 
   if (!isSiteContentPayload(payload)) {
     const errorPayload = payload as SiteContentPayload;
-    throw new Error(errorPayload.message || errorPayload.error || "Sanity site content API returned an invalid payload.");
+    throw new Error(
+      errorPayload.message ||
+        errorPayload.error ||
+        "Sanity site content API returned an invalid payload.",
+    );
   }
 
   return mergeResolvedContent(payload.siteSettings, payload.homePage);
@@ -285,7 +325,10 @@ export async function fetchResolvedSiteContent() {
         resolvedSiteContentCache = apiContent;
         return apiContent;
       } catch (apiError) {
-        logDev("Local site content API route failed, trying direct browser Sanity fetch.", apiError instanceof Error ? apiError.message : apiError);
+        logDev(
+          "Local site content API route failed, trying direct browser Sanity fetch.",
+          apiError instanceof Error ? apiError.message : apiError,
+        );
       }
 
       try {

@@ -9,7 +9,12 @@ type FadeInProps = {
 };
 
 /** Subtle fade-up on first entrance. No parallax, no continuous motion. */
-export function FadeIn({ children, className, delay = 0, as = "div" }: FadeInProps) {
+export function FadeIn({
+  children,
+  className,
+  delay = 0,
+  as = "div",
+}: FadeInProps) {
   const Tag = as;
   const ref = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);

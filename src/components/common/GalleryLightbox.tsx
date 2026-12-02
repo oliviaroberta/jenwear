@@ -10,7 +10,12 @@ type GalleryLightboxProps = {
   onNavigate: (index: number) => void;
 };
 
-export function GalleryLightbox({ items, index, onClose, onNavigate }: GalleryLightboxProps) {
+export function GalleryLightbox({
+  items,
+  index,
+  onClose,
+  onNavigate,
+}: GalleryLightboxProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const open = index !== null;
 
@@ -22,7 +27,8 @@ export function GalleryLightbox({ items, index, onClose, onNavigate }: GalleryLi
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
       if (event.key === "ArrowRight") onNavigate((index + 1) % items.length);
-      if (event.key === "ArrowLeft") onNavigate((index - 1 + items.length) % items.length);
+      if (event.key === "ArrowLeft")
+        onNavigate((index - 1 + items.length) % items.length);
     };
 
     document.addEventListener("keydown", onKeyDown);
@@ -68,14 +74,20 @@ export function GalleryLightbox({ items, index, onClose, onNavigate }: GalleryLi
 
         <div className="max-w-2xl text-center text-sm text-background/85">
           <p>{item.caption || item.alt}</p>
-          {item.customerName ? <p className="mt-2 text-xs tracking-[0.16em] text-background/70">{item.customerName}</p> : null}
+          {item.customerName ? (
+            <p className="mt-2 text-xs tracking-[0.16em] text-background/70">
+              {item.customerName}
+            </p>
+          ) : null}
         </div>
 
         <div className="flex items-center gap-3">
           <button
             type="button"
             aria-label="Previous item"
-            onClick={() => onNavigate((index - 1 + items.length) % items.length)}
+            onClick={() =>
+              onNavigate((index - 1 + items.length) % items.length)
+            }
             className="inline-flex h-11 w-11 items-center justify-center rounded-button border border-background/30 text-background transition-colors hover:bg-background/10"
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />

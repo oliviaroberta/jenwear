@@ -6,9 +6,19 @@ export function SocialLinks({ className }: { className?: string }) {
   const { config } = useSiteContent();
   const { socialLinks } = config;
   const items = [
-    { key: "instagram", label: "Instagram", href: socialLinks.instagram, Icon: Instagram },
+    {
+      key: "instagram",
+      label: "Instagram",
+      href: socialLinks.instagram,
+      Icon: Instagram,
+    },
     { key: "tiktok", label: "TikTok", href: socialLinks.tiktok, Icon: Music2 },
-    { key: "facebook", label: "Facebook", href: socialLinks.facebook, Icon: Facebook },
+    {
+      key: "facebook",
+      label: "Facebook",
+      href: socialLinks.facebook,
+      Icon: Facebook,
+    },
   ].filter((item) => Boolean(item.href));
 
   if (items.length === 0) return null;

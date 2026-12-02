@@ -23,7 +23,14 @@ const initialForm: CheckoutFormValues = {
 
 export function CheckoutPage() {
   const navigate = useNavigate();
-  const { items, subtotal, clearCart, removeItem, setLastCheckout, updateQuantity } = useCart();
+  const {
+    items,
+    subtotal,
+    clearCart,
+    removeItem,
+    setLastCheckout,
+    updateQuantity,
+  } = useCart();
   const [values, setValues] = useState(initialForm);
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -32,9 +39,12 @@ export function CheckoutPage() {
   };
 
   const validate = () => {
-    if (!values.firstName.trim() || !values.lastName.trim()) return "Please enter your full name.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) return "Please enter a valid email address.";
-    if (values.phone.trim().length < 8) return "Please enter a valid phone number.";
+    if (!values.firstName.trim() || !values.lastName.trim())
+      return "Please enter your full name.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()))
+      return "Please enter a valid email address.";
+    if (values.phone.trim().length < 8)
+      return "Please enter a valid phone number.";
     if (!values.address.trim()) return "Please enter your delivery address.";
     if (!values.city.trim()) return "Please enter your city or area.";
     return "";
@@ -82,9 +92,13 @@ export function CheckoutPage() {
       openPaystackCheckout(initialized.accessCode, {
         onSuccess: async (transaction) => {
           try {
-            const verification = await verifyPaystackTransaction(transaction.reference);
+            const verification = await verifyPaystackTransaction(
+              transaction.reference,
+            );
             if (!verification.paid) {
-              throw new Error("Payment was not confirmed. Please contact us with your reference.");
+              throw new Error(
+                "Payment was not confirmed. Please contact us with your reference.",
+              );
             }
 
             setLastCheckout({
@@ -96,14 +110,20 @@ export function CheckoutPage() {
               items: checkoutSummaryItems,
               payment: {
                 verifiedAt: new Date().toISOString(),
-                ...(verification.transaction?.id ? { transactionId: verification.transaction.id } : {}),
-                ...(verification.transaction?.channel ? { channel: verification.transaction.channel } : {}),
+                ...(verification.transaction?.id
+                  ? { transactionId: verification.transaction.id }
+                  : {}),
+                ...(verification.transaction?.channel
+                  ? { channel: verification.transaction.channel }
+                  : {}),
               },
             });
 
             clearCart();
             setIsSubmitting(false);
-            navigate(`/checkout/success?reference=${encodeURIComponent(verification.reference)}`);
+            navigate(
+              `/checkout/success?reference=${encodeURIComponent(verification.reference)}`,
+            );
           } catch (verificationError) {
             setIsSubmitting(false);
             setError(
@@ -123,7 +143,11 @@ export function CheckoutPage() {
       });
     } catch (checkoutError) {
       setIsSubmitting(false);
-      setError(checkoutError instanceof Error ? checkoutError.message : "Checkout could not start.");
+      setError(
+        checkoutError instanceof Error
+          ? checkoutError.message
+          : "Checkout could not start.",
+      );
     }
   };
 
@@ -149,7 +173,9 @@ export function CheckoutPage() {
                   <span>First name</span>
                   <input
                     value={values.firstName}
-                    onChange={(event) => onChange("firstName", event.target.value)}
+                    onChange={(event) =>
+                      onChange("firstName", event.target.value)
+                    }
                     className="w-full rounded-button border border-border bg-background px-4 py-3 text-base text-foreground focus:border-primary focus:outline-none md:text-sm"
                   />
                 </label>
@@ -157,7 +183,9 @@ export function CheckoutPage() {
                   <span>Last name</span>
                   <input
                     value={values.lastName}
-                    onChange={(event) => onChange("lastName", event.target.value)}
+                    onChange={(event) =>
+                      onChange("lastName", event.target.value)
+                    }
                     className="w-full rounded-button border border-border bg-background px-4 py-3 text-base text-foreground focus:border-primary focus:outline-none md:text-sm"
                   />
                 </label>
@@ -182,7 +210,9 @@ export function CheckoutPage() {
                   <span>Delivery address</span>
                   <input
                     value={values.address}
-                    onChange={(event) => onChange("address", event.target.value)}
+                    onChange={(event) =>
+                      onChange("address", event.target.value)
+                    }
                     className="w-full rounded-button border border-border bg-background px-4 py-3 text-base text-foreground focus:border-primary focus:outline-none md:text-sm"
                   />
                 </label>
@@ -205,13 +235,23 @@ export function CheckoutPage() {
                 </label>
               </div>
 
-              {error ? <p className="mt-5 text-sm font-medium text-destructive">{error}</p> : null}
+              {error ? (
+                <p className="mt-5 text-sm font-medium text-destructive">
+                  {error}
+                </p>
+              ) : null}
               <p className="mt-5 text-sm text-muted-foreground">
-                Payments are processed securely with Paystack. Live checkout requires the Paystack server keys to be configured on Vercel.
+                Payments are processed securely with Paystack. Live checkout
+                requires the Paystack server keys to be configured on the Worker
+                (see README).
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <PrimaryButton onClick={handleCheckout} className="px-6 py-3" disabled={isSubmitting || items.length === 0}>
+                <PrimaryButton
+                  onClick={handleCheckout}
+                  className="px-6 py-3"
+                  disabled={isSubmitting || items.length === 0}
+                >
                   {isSubmitting ? "Starting payment..." : "Pay with Paystack"}
                 </PrimaryButton>
                 <SecondaryButton to="/cart">Back to Cart</SecondaryButton>

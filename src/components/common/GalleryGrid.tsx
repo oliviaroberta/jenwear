@@ -4,17 +4,31 @@ import { EmptyState } from "./EmptyState";
 import { GalleryLightbox } from "./GalleryLightbox";
 import { cn } from "@/lib/utils";
 
-const spanByOrientation: Record<NonNullable<GalleryItem["orientation"]>, string> = {
+const spanByOrientation: Record<
+  NonNullable<GalleryItem["orientation"]>,
+  string
+> = {
   portrait: "sm:row-span-2 aspect-[2/3]",
   landscape: "sm:col-span-2 aspect-[7/4]",
   square: "aspect-square",
 };
 
-export function GalleryGrid({ items, editorial = true }: { items: GalleryItem[]; editorial?: boolean }) {
+export function GalleryGrid({
+  items,
+  editorial = true,
+}: {
+  items: GalleryItem[];
+  editorial?: boolean;
+}) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   if (items.length === 0) {
-    return <EmptyState title="No images yet" description="Portfolio images will appear here soon." />;
+    return (
+      <EmptyState
+        title="No images yet"
+        description="Portfolio images will appear here soon."
+      />
+    );
   }
 
   return (
@@ -25,7 +39,9 @@ export function GalleryGrid({ items, editorial = true }: { items: GalleryItem[];
             key={item.id}
             className={cn(
               "overflow-hidden rounded-image border border-border bg-surface",
-              editorial ? spanByOrientation[item.orientation ?? "square"] : "aspect-[4/5]",
+              editorial
+                ? spanByOrientation[item.orientation ?? "square"]
+                : "aspect-[4/5]",
             )}
           >
             <button

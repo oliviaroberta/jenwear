@@ -1,7 +1,12 @@
 import type { Testimonial } from "@/types/business";
 import { sanityClient } from "./client";
 import { customerReviewsQuery } from "./queries";
-import { buildImageUrl, mapSanityVideo, type SanityImage, type SanityVideo } from "./storefront";
+import {
+  buildImageUrl,
+  mapSanityVideo,
+  type SanityImage,
+  type SanityVideo,
+} from "./storefront";
 
 type SanityReview = {
   _id: string;
@@ -37,8 +42,15 @@ function logDev(message: string, details?: unknown) {
   console.info(`[sanity/reviews] ${message}`, details);
 }
 
-function isReviewsPayload(payload: unknown): payload is Required<Pick<ReviewsPayload, "reviews">> {
-  return Boolean(payload && typeof payload === "object" && !Array.isArray(payload) && Array.isArray((payload as ReviewsPayload).reviews));
+function isReviewsPayload(
+  payload: unknown,
+): payload is Required<Pick<ReviewsPayload, "reviews">> {
+  return Boolean(
+    payload &&
+    typeof payload === "object" &&
+    !Array.isArray(payload) &&
+    Array.isArray((payload as ReviewsPayload).reviews),
+  );
 }
 
 function mapReview(review: SanityReview): Testimonial {
@@ -48,22 +60,34 @@ function mapReview(review: SanityReview): Testimonial {
     id: review._id,
     name: review.customerName?.trim() || "Customer",
     review: review.review?.trim() || "",
-    ...(typeof review.rating === "number" ? { rating: Math.max(1, Math.min(5, Math.round(review.rating))) } : {}),
+    ...(typeof review.rating === "number"
+      ? { rating: Math.max(1, Math.min(5, Math.round(review.rating))) }
+      : {}),
     ...(review.customerImage?.asset?._id
       ? {
           image: buildImageUrl(review.customerImage, 240, 240),
-          imageAlt: review.customerImage.alt?.trim() || review.customerName?.trim() || "Customer review",
+          imageAlt:
+            review.customerImage.alt?.trim() ||
+            review.customerName?.trim() ||
+            "Customer review",
         }
       : {}),
     ...(review.reviewImage?.asset?._id
       ? {
           reviewImage: buildImageUrl(review.reviewImage, 1200, 900),
-          reviewImageAlt: review.reviewImage.alt?.trim() || review.customerName?.trim() || "Review image",
+          reviewImageAlt:
+            review.reviewImage.alt?.trim() ||
+            review.customerName?.trim() ||
+            "Review image",
         }
       : {}),
     ...(reviewVideo ? { reviewVideo } : {}),
-    ...(review.product?.name?.trim() ? { productName: review.product.name.trim() } : {}),
-    ...(typeof review.showInGallery === "boolean" ? { showInGallery: review.showInGallery } : {}),
+    ...(review.product?.name?.trim()
+      ? { productName: review.product.name.trim() }
+      : {}),
+    ...(typeof review.showInGallery === "boolean"
+      ? { showInGallery: review.showInGallery }
+      : {}),
   };
 }
 
@@ -73,19 +97,28 @@ async function fetchReviewsFromApi() {
 
   if (!response.ok) {
     const errorPayload = payload as ReviewsPayload;
-    throw new Error(errorPayload.message || errorPayload.error || "Unable to load customer reviews.");
+    throw new Error(
+      errorPayload.message ||
+        errorPayload.error ||
+        "Unable to load customer reviews.",
+    );
   }
 
   if (!isReviewsPayload(payload)) {
     const errorPayload = payload as ReviewsPayload;
-    throw new Error(errorPayload.message || errorPayload.error || "Sanity reviews API returned an invalid payload.");
+    throw new Error(
+      errorPayload.message ||
+        errorPayload.error ||
+        "Sanity reviews API returned an invalid payload.",
+    );
   }
 
   return payload.reviews.map(mapReview).filter((review) => review.review);
 }
 
 async function fetchReviewsFromBrowserSanity() {
-  const reviews = await sanityClient.fetch<SanityReview[]>(customerReviewsQuery);
+  const reviews =
+    await sanityClient.fetch<SanityReview[]>(customerReviewsQuery);
   return (reviews || []).map(mapReview).filter((review) => review.review);
 }
 
@@ -102,7 +135,10 @@ export async function fetchCustomerReviews() {
         customerReviewsCache = apiReviews;
         return apiReviews;
       } catch (apiError) {
-        logDev("Local reviews API route failed, trying direct browser Sanity fetch.", apiError instanceof Error ? apiError.message : apiError);
+        logDev(
+          "Local reviews API route failed, trying direct browser Sanity fetch.",
+          apiError instanceof Error ? apiError.message : apiError,
+        );
       }
 
       try {
@@ -111,7 +147,10 @@ export async function fetchCustomerReviews() {
         customerReviewsCache = browserReviews;
         return browserReviews;
       } catch (browserError) {
-        logDev("Direct browser review fetch failed. Hiding the review section.", browserError instanceof Error ? browserError.message : browserError);
+        logDev(
+          "Direct browser review fetch failed. Hiding the review section.",
+          browserError instanceof Error ? browserError.message : browserError,
+        );
         customerReviewsCache = [];
         return [];
       }

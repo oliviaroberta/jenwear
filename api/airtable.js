@@ -41,7 +41,9 @@ async function airtableRequest(url, token, init = {}) {
 
   const result = await response.json();
   if (!response.ok) {
-    throw new Error(result?.error?.message || result?.message || "Airtable request failed.");
+    throw new Error(
+      result?.error?.message || result?.message || "Airtable request failed.",
+    );
   }
 
   return result;
@@ -58,9 +60,13 @@ function buildEnquiryId() {
 }
 
 function formatDeliveryAddress(metadata) {
-  const address = typeof metadata.address === "string" ? metadata.address.trim() : "";
+  const address =
+    typeof metadata.address === "string" ? metadata.address.trim() : "";
   const city = typeof metadata.city === "string" ? metadata.city.trim() : "";
-  const deliveryAddress = typeof metadata.deliveryAddress === "string" ? metadata.deliveryAddress.trim() : "";
+  const deliveryAddress =
+    typeof metadata.deliveryAddress === "string"
+      ? metadata.deliveryAddress.trim()
+      : "";
 
   if (deliveryAddress) return deliveryAddress;
   return [address, city].filter(Boolean).join(", ");
@@ -74,7 +80,9 @@ function formatItems(items) {
       const name = typeof item?.name === "string" ? item.name : "Item";
       const quantity = Number(item?.quantity) || 1;
       const amount = Number(item?.amount);
-      const amountText = Number.isFinite(amount) ? ` - ${BRAND.currency} ${(amount / 100).toFixed(2)}` : "";
+      const amountText = Number.isFinite(amount)
+        ? ` - ${BRAND.currency} ${(amount / 100).toFixed(2)}`
+        : "";
       return `${name} x${quantity}${amountText}`;
     })
     .join("\n");
@@ -103,7 +111,9 @@ export async function createOrderFromPaystack(result) {
   const items = Array.isArray(metadata.items) ? metadata.items : [];
 
   const customerName =
-    (typeof metadata.customerName === "string" ? metadata.customerName.trim() : "") ||
+    (typeof metadata.customerName === "string"
+      ? metadata.customerName.trim()
+      : "") ||
     [customer.first_name, customer.last_name].filter(Boolean).join(" ").trim();
 
   const fields = {
@@ -119,7 +129,8 @@ export async function createOrderFromPaystack(result) {
     "Paystack Reference": data.reference,
     "Payment Status": "Paid",
     "Order Status": "New",
-    "Customer Notes": typeof metadata.notes === "string" ? metadata.notes.trim() : "",
+    "Customer Notes":
+      typeof metadata.notes === "string" ? metadata.notes.trim() : "",
   };
 
   const resultPayload = await airtableRequest(

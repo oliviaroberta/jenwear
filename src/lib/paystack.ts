@@ -28,14 +28,25 @@ type VerifyTransactionResponse = {
 };
 
 type PaystackCallbacks = {
-  onSuccess: (transaction: { reference: string; message?: string; id?: number | string }) => Promise<void> | void;
+  onSuccess: (transaction: {
+    reference: string;
+    message?: string;
+    id?: number | string;
+  }) => Promise<void> | void;
   onCancel?: () => void;
   onError?: (error: { message: string }) => void;
-  onLoad?: (response: { id: number; accessCode: string; customer: Record<string, unknown> }) => void;
+  onLoad?: (response: {
+    id: number;
+    accessCode: string;
+    customer: Record<string, unknown>;
+  }) => void;
 };
 
 async function readJson<T>(response: Response): Promise<T> {
-  const data = (await response.json()) as T & { message?: string; error?: string };
+  const data = (await response.json()) as T & {
+    message?: string;
+    error?: string;
+  };
   if (!response.ok) {
     throw new Error(data.message || data.error || "Request failed.");
   }
@@ -56,7 +67,9 @@ export async function initializePaystackTransaction(
   return readJson<InitializeTransactionResponse>(response);
 }
 
-export async function verifyPaystackTransaction(reference: string): Promise<VerifyTransactionResponse> {
+export async function verifyPaystackTransaction(
+  reference: string,
+): Promise<VerifyTransactionResponse> {
   const response = await fetch("/api/paystack/verify", {
     method: "POST",
     headers: {
@@ -68,7 +81,10 @@ export async function verifyPaystackTransaction(reference: string): Promise<Veri
   return readJson<VerifyTransactionResponse>(response);
 }
 
-export function openPaystackCheckout(accessCode: string, callbacks: PaystackCallbacks) {
+export function openPaystackCheckout(
+  accessCode: string,
+  callbacks: PaystackCallbacks,
+) {
   const popup = new PaystackPop();
   const resumeCallbacks = {
     onSuccess: callbacks.onSuccess,

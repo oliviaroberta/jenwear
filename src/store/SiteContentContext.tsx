@@ -1,7 +1,17 @@
-import {createContext, useContext, useEffect, useMemo, useState, type ReactNode} from "react";
-import {businessConfig, businessContent} from "@/business";
-import {fetchResolvedSiteContent, type ResolvedSiteContent} from "@/lib/sanity/siteContent";
-import {getDefaultPhoneNumbers} from "@/lib/site-settings";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+import { businessConfig, businessContent } from "@/business";
+import {
+  fetchResolvedSiteContent,
+  type ResolvedSiteContent,
+} from "@/lib/sanity/siteContent";
+import { getDefaultPhoneNumbers } from "@/lib/site-settings";
 
 type SiteContentContextValue = ResolvedSiteContent;
 
@@ -10,7 +20,7 @@ const defaultSiteContent: ResolvedSiteContent = {
     ...businessConfig,
     phoneNumbers: getDefaultPhoneNumbers(),
     openingHoursEntries: businessConfig.openingHours
-      ? [{day: "Hours", hours: businessConfig.openingHours}]
+      ? [{ day: "Hours", hours: businessConfig.openingHours }]
       : [],
   },
   content: {
@@ -19,18 +29,23 @@ const defaultSiteContent: ResolvedSiteContent = {
     featuredProductCards: [],
     whyChooseUsItems: businessContent.benefits,
     howToOrderSteps: [
-      {title: "Browse the collection.", description: ""},
-      {title: "Select your preferred products.", description: ""},
-      {title: "Add your items to cart.", description: ""},
-      {title: "Complete secure checkout and confirm delivery.", description: ""},
+      { title: "Browse the collection.", description: "" },
+      { title: "Select your preferred products.", description: "" },
+      { title: "Add your items to cart.", description: "" },
+      {
+        title: "Complete secure checkout and confirm delivery.",
+        description: "",
+      },
     ],
   },
 };
 
-const SiteContentContext = createContext<SiteContentContextValue>(defaultSiteContent);
+const SiteContentContext =
+  createContext<SiteContentContextValue>(defaultSiteContent);
 
-export function SiteContentProvider({children}: {children: ReactNode}) {
-  const [value, setValue] = useState<SiteContentContextValue>(defaultSiteContent);
+export function SiteContentProvider({ children }: { children: ReactNode }) {
+  const [value, setValue] =
+    useState<SiteContentContextValue>(defaultSiteContent);
 
   useEffect(() => {
     let active = true;
@@ -50,7 +65,11 @@ export function SiteContentProvider({children}: {children: ReactNode}) {
 
   const memoizedValue = useMemo(() => value, [value]);
 
-  return <SiteContentContext.Provider value={memoizedValue}>{children}</SiteContentContext.Provider>;
+  return (
+    <SiteContentContext.Provider value={memoizedValue}>
+      {children}
+    </SiteContentContext.Provider>
+  );
 }
 
 export function useSiteContent() {

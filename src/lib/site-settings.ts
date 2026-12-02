@@ -1,4 +1,4 @@
-import {businessConfig} from "@/business";
+import { businessConfig } from "@/business";
 
 export type OpeningHoursEntry = {
   day: string;
@@ -56,7 +56,9 @@ function normalizeHandle(value?: string | null) {
 
 export function buildInstagramUrl(handle?: string | null) {
   const normalized = normalizeHandle(handle);
-  return normalized ? `https://instagram.com/${normalized}` : businessConfig.socialLinks.instagram;
+  return normalized
+    ? `https://instagram.com/${normalized}`
+    : businessConfig.socialLinks.instagram;
 }
 
 export function buildTikTokUrl(handle?: string | null) {
@@ -83,15 +85,21 @@ export function buildTelUrl(phone: string) {
 }
 
 export function getOpeningHoursText(entries?: OpeningHoursEntry[] | null) {
-  const normalizedEntries = (entries || []).filter((entry) => trimToValue(entry.day) && trimToValue(entry.hours));
+  const normalizedEntries = (entries || []).filter(
+    (entry) => trimToValue(entry.day) && trimToValue(entry.hours),
+  );
   if (normalizedEntries.length === 0) {
     return businessConfig.openingHours || "";
   }
 
-  return normalizedEntries.map((entry) => `${entry.day} - ${entry.hours}`).join(" · ");
+  return normalizedEntries
+    .map((entry) => `${entry.day} - ${entry.hours}`)
+    .join(" · ");
 }
 
-export function mergePhoneNumbers(values?: Array<{value?: string | null}> | null) {
+export function mergePhoneNumbers(
+  values?: Array<{ value?: string | null }> | null,
+) {
   const nextNumbers = (values || [])
     .map((item) => trimToValue(item.value))
     .filter(Boolean);

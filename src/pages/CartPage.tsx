@@ -29,27 +29,48 @@ export function CartPage() {
             <div className="rounded-card border border-border bg-surface shadow-card">
               <ul className="divide-y divide-border">
                 {items.map((item) => (
-                  <li key={item.product.id} className="grid gap-5 p-5 sm:grid-cols-[120px_1fr_auto] sm:items-center sm:p-6">
-                    <img src={item.product.image} alt={item.product.name} className="h-28 w-full rounded-image object-cover sm:w-[120px]" />
+                  <li
+                    key={item.product.id}
+                    className="grid gap-5 p-5 sm:grid-cols-[120px_1fr_auto] sm:items-center sm:p-6"
+                  >
+                    <img
+                      src={item.product.image}
+                      alt={item.product.name}
+                      className="h-28 w-full rounded-image object-cover sm:w-[120px]"
+                    />
                     <div>
                       <p className="eyebrow">{item.product.category}</p>
-                      <h2 className="mt-2 text-2xl text-foreground">{item.product.name}</h2>
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.product.description}</p>
+                      <h2 className="mt-2 text-2xl text-foreground">
+                        {item.product.name}
+                      </h2>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        {item.product.description}
+                      </p>
                       <div className="mt-3 flex items-center gap-2">
                         {item.product.onSale && item.product.originalPrice ? (
-                          <span className="text-sm font-medium text-muted-foreground line-through">{item.product.originalPrice}</span>
+                          <span className="text-sm font-medium text-muted-foreground line-through">
+                            {item.product.originalPrice}
+                          </span>
                         ) : null}
-                        <p className="font-semibold text-foreground">{item.product.price}</p>
+                        <p className="font-semibold text-foreground">
+                          {item.product.price}
+                        </p>
                       </div>
                     </div>
                     <div className="flex flex-col gap-4 sm:items-end">
                       <QuantitySelector
                         value={item.quantity}
-                        onDecrease={() => updateQuantity(item.product.id, item.quantity - 1)}
-                        onIncrease={() => updateQuantity(item.product.id, item.quantity + 1)}
+                        onDecrease={() =>
+                          updateQuantity(item.product.id, item.quantity - 1)
+                        }
+                        onIncrease={() =>
+                          updateQuantity(item.product.id, item.quantity + 1)
+                        }
                         label={item.product.name}
                       />
-                      <p className="font-semibold text-foreground">{formatGhs(item.lineTotal)}</p>
+                      <p className="font-semibold text-foreground">
+                        {formatGhs(item.lineTotal)}
+                      </p>
                       <button
                         type="button"
                         onClick={() => removeItem(item.product.id)}

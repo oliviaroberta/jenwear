@@ -1,7 +1,7 @@
 import { useSiteContent } from "@/store/SiteContentContext";
 
 export function AnnouncementBar() {
-  const {content} = useSiteContent();
+  const { content } = useSiteContent();
 
   if (!content.announcement) return null;
 

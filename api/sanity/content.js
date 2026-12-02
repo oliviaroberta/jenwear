@@ -1,7 +1,7 @@
-import { getSanityConfig } from "../config.js";
+import { getSanityConfig, isDevLogging } from "../config.js";
 
 function buildSanityQueryUrl(query) {
-  const {projectId, dataset, apiVersion} = getSanityConfig();
+  const { projectId, dataset, apiVersion } = getSanityConfig();
   const queryParams = new URLSearchParams({
     query,
     returnQuery: "false",
@@ -131,7 +131,7 @@ const homePageQuery = `
 `;
 
 async function fetchSanityQuery(query) {
-  const {url} = buildSanityQueryUrl(query);
+  const { url } = buildSanityQueryUrl(query);
 
   const response = await fetch(url, {
     headers: {
@@ -142,7 +142,9 @@ async function fetchSanityQuery(query) {
   const result = await response.json();
 
   if (!response.ok) {
-    throw new Error(result?.error?.description || result?.message || "Sanity request failed.");
+    throw new Error(
+      result?.error?.description || result?.message || "Sanity request failed.",
+    );
   }
 
   return result?.result || null;
@@ -150,10 +152,11 @@ async function fetchSanityQuery(query) {
 
 export async function handleSanityContent(req) {
   if (req.method !== "GET") {
-    return {status: 405, body: {message: "Method not allowed."}};
+    return { status: 405, body: { message: "Method not allowed." } };
   }
 
-  const {projectId, dataset, apiVersion} = buildSanityQueryUrl(siteSettingsQuery);
+  const { projectId, dataset, apiVersion } =
+    buildSanityQueryUrl(siteSettingsQuery);
 
   try {
     const [siteSettings, homePage] = await Promise.all([
@@ -188,7 +191,7 @@ export async function handleSanityContent(req) {
 
     console.error("[sanity/content] fetch failed", errorDetails);
 
-    const isDevelopment = process.env.NODE_ENV !== "production";
+    const isDevelopment = isDevLogging();
 
     return {
       status: 500,

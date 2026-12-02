@@ -2,7 +2,11 @@ import { AlertCircle, CheckCircle2, Truck } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { ServiceCard } from "@/components/cards/ServiceCard";
-import { PrimaryButton, SecondaryButton, TextLink } from "@/components/common/Buttons";
+import {
+  PrimaryButton,
+  SecondaryButton,
+  TextLink,
+} from "@/components/common/Buttons";
 import { QuantitySelector } from "@/components/common/QuantitySelector";
 import { businessContent } from "@/business";
 import { useCart } from "@/store/CartContext";
@@ -27,7 +31,10 @@ export function ServiceDetailPage() {
   const related = useMemo(
     () =>
       products
-        .filter((item) => item.id !== serviceId && item.category === service?.category)
+        .filter(
+          (item) =>
+            item.id !== serviceId && item.category === service?.category,
+        )
         .slice(0, 3),
     [products, service, serviceId],
   );
@@ -50,8 +57,7 @@ export function ServiceDetailPage() {
   }, [service]);
 
   const activeMedia =
-    mediaItems.find((item) => item.id === activeMediaId) ||
-    mediaItems[0];
+    mediaItems.find((item) => item.id === activeMediaId) || mediaItems[0];
 
   useEffect(() => {
     setAdded(false);
@@ -126,12 +132,18 @@ export function ServiceDetailPage() {
           <div>
             <p className="eyebrow">{service.category}</p>
             <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
-              <h2 className="text-3xl leading-tight text-foreground sm:text-4xl">{service.name}</h2>
+              <h2 className="text-3xl leading-tight text-foreground sm:text-4xl">
+                {service.name}
+              </h2>
               <div className="text-right">
                 {service.onSale && service.originalPrice ? (
-                  <p className="text-xs font-medium text-muted-foreground line-through sm:text-sm">{service.originalPrice}</p>
+                  <p className="text-xs font-medium text-muted-foreground line-through sm:text-sm">
+                    {service.originalPrice}
+                  </p>
                 ) : null}
-                <p className="text-lg font-semibold text-primary sm:text-xl">{service.price}</p>
+                <p className="text-lg font-semibold text-primary sm:text-xl">
+                  {service.price}
+                </p>
               </div>
             </div>
 
@@ -141,13 +153,21 @@ export function ServiceDetailPage() {
 
             <div className="mt-5 flex items-center justify-between gap-4 rounded-card border border-border bg-surface p-3.5">
               <div>
-                <p className="text-sm font-semibold text-foreground">Quantity</p>
-                <p className="mt-1 text-xs text-muted-foreground sm:text-sm">Choose how many you want to add.</p>
+                <p className="text-sm font-semibold text-foreground">
+                  Quantity
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
+                  Choose how many you want to add.
+                </p>
               </div>
               <QuantitySelector
                 value={quantity}
-                onDecrease={() => setQuantity((current) => Math.max(1, current - 1))}
-                onIncrease={() => setQuantity((current) => Math.min(99, current + 1))}
+                onDecrease={() =>
+                  setQuantity((current) => Math.max(1, current - 1))
+                }
+                onIncrease={() =>
+                  setQuantity((current) => Math.min(99, current + 1))
+                }
                 label={service.name}
               />
             </div>
@@ -169,7 +189,9 @@ export function ServiceDetailPage() {
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                   <div>
-                    <p className="text-sm font-semibold text-foreground">{businessContent.copy.product.qualityTitle}</p>
+                    <p className="text-sm font-semibold text-foreground">
+                      {businessContent.copy.product.qualityTitle}
+                    </p>
                     <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
                       {businessContent.copy.product.qualityText}
                     </p>
@@ -178,7 +200,9 @@ export function ServiceDetailPage() {
                 <li className="flex items-start gap-3">
                   <Truck className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                   <div>
-                    <p className="text-sm font-semibold text-foreground">{businessContent.copy.product.checkoutTitle}</p>
+                    <p className="text-sm font-semibold text-foreground">
+                      {businessContent.copy.product.checkoutTitle}
+                    </p>
                     <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
                       {businessContent.copy.product.checkoutText}
                     </p>
@@ -187,7 +211,9 @@ export function ServiceDetailPage() {
                 <li className="flex items-start gap-3">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                   <div>
-                    <p className="text-sm font-semibold text-foreground">{businessContent.copy.product.helpTitle}</p>
+                    <p className="text-sm font-semibold text-foreground">
+                      {businessContent.copy.product.helpTitle}
+                    </p>
                     <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
                       {businessContent.copy.product.helpText}
                     </p>
@@ -205,9 +231,15 @@ export function ServiceDetailPage() {
             <div className="flex items-end justify-between gap-6">
               <div>
                 <p className="eyebrow">Related Products</p>
-                <h2 className="mt-3 text-3xl text-foreground sm:text-4xl">More from {service.category}</h2>
+                <h2 className="mt-3 text-3xl text-foreground sm:text-4xl">
+                  More from {service.category}
+                </h2>
               </div>
-              <TextLink to={`/services?category=${encodeURIComponent(service.category || "")}`}>See more</TextLink>
+              <TextLink
+                to={`/services?category=${encodeURIComponent(service.category || "")}`}
+              >
+                See more
+              </TextLink>
             </div>
             <ul className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {related.map((item) => (

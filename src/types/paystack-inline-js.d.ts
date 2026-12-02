@@ -9,7 +9,11 @@ declare module "@paystack/inline-js" {
     onSuccess?: (transaction: PaystackTransaction) => void | Promise<void>;
     onCancel?: () => void;
     onError?: (error: { message: string }) => void;
-    onLoad?: (response: { id: number; accessCode: string; customer: Record<string, unknown> }) => void;
+    onLoad?: (response: {
+      id: number;
+      accessCode: string;
+      customer: Record<string, unknown>;
+    }) => void;
   };
 
   export default class PaystackPop {

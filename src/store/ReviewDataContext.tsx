@@ -1,6 +1,13 @@
-import {createContext, useContext, useEffect, useMemo, useState, type ReactNode} from "react";
-import type {Testimonial} from "@/types/business";
-import {fetchCustomerReviews} from "@/lib/sanity/reviews";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+import type { Testimonial } from "@/types/business";
+import { fetchCustomerReviews } from "@/lib/sanity/reviews";
 
 type ReviewDataContextValue = {
   reviews: Testimonial[];
@@ -10,7 +17,7 @@ const ReviewDataContext = createContext<ReviewDataContextValue>({
   reviews: [],
 });
 
-export function ReviewDataProvider({children}: {children: ReactNode}) {
+export function ReviewDataProvider({ children }: { children: ReactNode }) {
   const [reviews, setReviews] = useState<Testimonial[]>([]);
 
   useEffect(() => {
@@ -29,9 +36,13 @@ export function ReviewDataProvider({children}: {children: ReactNode}) {
     };
   }, []);
 
-  const value = useMemo(() => ({reviews}), [reviews]);
+  const value = useMemo(() => ({ reviews }), [reviews]);
 
-  return <ReviewDataContext.Provider value={value}>{children}</ReviewDataContext.Provider>;
+  return (
+    <ReviewDataContext.Provider value={value}>
+      {children}
+    </ReviewDataContext.Provider>
+  );
 }
 
 export function useReviewData() {

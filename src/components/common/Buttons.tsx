@@ -18,10 +18,24 @@ type BaseProps = {
 const base =
   "inline-flex cursor-pointer items-center justify-center gap-2 rounded-button px-6 py-3 text-sm font-medium tracking-wide transition-all duration-200 disabled:pointer-events-none disabled:opacity-50";
 
-function Shell({ to, href, onClick, type = "button", disabled, ariaLabel, className, children }: BaseProps) {
+function Shell({
+  to,
+  href,
+  onClick,
+  type = "button",
+  disabled,
+  ariaLabel,
+  className,
+  children,
+}: BaseProps) {
   if (to) {
     return (
-      <Link to={to} aria-label={ariaLabel} className={className} onClick={onClick}>
+      <Link
+        to={to}
+        aria-label={ariaLabel}
+        className={className}
+        onClick={onClick}
+      >
         {children}
       </Link>
     );
@@ -41,7 +55,13 @@ function Shell({ to, href, onClick, type = "button", disabled, ariaLabel, classN
     );
   }
   return (
-    <button type={type} onClick={onClick} disabled={disabled} aria-label={ariaLabel} className={className}>
+    <button
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={ariaLabel}
+      className={className}
+    >
       {children}
     </button>
   );
@@ -84,8 +104,13 @@ export function TextLink({ className, children, ...props }: BaseProps) {
         className,
       )}
     >
-      <span className="border-b border-primary/40 pb-0.5 group-hover:border-accent">{children}</span>
-      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1.5" aria-hidden="true" />
+      <span className="border-b border-primary/40 pb-0.5 group-hover:border-accent">
+        {children}
+      </span>
+      <ArrowRight
+        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1.5"
+        aria-hidden="true"
+      />
     </Shell>
   );
 }

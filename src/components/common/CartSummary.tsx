@@ -1,4 +1,4 @@
-import {Trash2} from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { formatGhs } from "@/lib/currency";
 import { QuantitySelector } from "@/components/common/QuantitySelector";
 import type { CartLine } from "@/store/CartContext";
@@ -19,7 +19,10 @@ export function CartSummary({
       <h2 className="text-2xl text-foreground">Order Summary</h2>
       <ul className="mt-6 space-y-4">
         {items.map((item) => (
-          <li key={item.product.id} className="flex items-start gap-4 border-b border-border pb-4 last:border-b-0 last:pb-0">
+          <li
+            key={item.product.id}
+            className="flex items-start gap-4 border-b border-border pb-4 last:border-b-0 last:pb-0"
+          >
             <img
               src={item.product.image}
               alt={item.product.name}
@@ -30,7 +33,9 @@ export function CartSummary({
               <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                 <span>{item.quantity} x</span>
                 {item.product.onSale && item.product.originalPrice ? (
-                  <span className="line-through">{item.product.originalPrice}</span>
+                  <span className="line-through">
+                    {item.product.originalPrice}
+                  </span>
                 ) : null}
                 <span>{item.product.price}</span>
               </div>
@@ -39,8 +44,12 @@ export function CartSummary({
                   <QuantitySelector
                     compact
                     value={item.quantity}
-                    onDecrease={() => onUpdateQuantity(item.product.id, item.quantity - 1)}
-                    onIncrease={() => onUpdateQuantity(item.product.id, item.quantity + 1)}
+                    onDecrease={() =>
+                      onUpdateQuantity(item.product.id, item.quantity - 1)
+                    }
+                    onIncrease={() =>
+                      onUpdateQuantity(item.product.id, item.quantity + 1)
+                    }
                     label={item.product.name}
                   />
                   {onRemoveItem ? (
@@ -56,7 +65,9 @@ export function CartSummary({
                 </div>
               ) : null}
             </div>
-            <p className="text-sm font-semibold text-foreground">{formatGhs(item.lineTotal)}</p>
+            <p className="text-sm font-semibold text-foreground">
+              {formatGhs(item.lineTotal)}
+            </p>
           </li>
         ))}
       </ul>

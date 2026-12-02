@@ -1,0 +1,17 @@
+# Local secrets and overrides for `npm run preview` (wrangler dev).
+# Copy to .dev.vars (gitignored) and fill in the TODO values.
+# Values here override the "vars" in wrangler.jsonc, so every value the Worker needs is listed.
+
+# Secrets (also set for production with `npx wrangler secret put <NAME>`)
+PAYSTACK_SECRET_KEY=TODO_paystack_secret_key
+AIRTABLE_ACCESS_TOKEN=TODO_airtable_access_token
+
+# Non-secret values, local
+VITE_SANITY_PROJECT_ID=TODO_sanity_project_id
+VITE_SANITY_DATASET=production
+VITE_SANITY_API_VERSION=2026-08-10
+SITE_URL=http://localhost:8787
+AIRTABLE_BASE_ID=TODO_airtable_base_id
+AIRTABLE_TABLE_NAME=Orders
+AIRTABLE_ENQUIRIES_TABLE_NAME=Enquiries
+DEV_LOGGING=true

@@ -1,4 +1,11 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import type { ServiceItem } from "@/types/business";
 import { useStorefrontData } from "./StorefrontDataContext";
 
@@ -83,8 +90,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       quantity: clampQuantity(entry.quantity),
     })),
   );
-  const [lastCheckout, setLastCheckoutState] = useState<CheckoutSession | null>(() =>
-    readJson<CheckoutSession | null>(CHECKOUT_KEY, null),
+  const [lastCheckout, setLastCheckoutState] = useState<CheckoutSession | null>(
+    () => readJson<CheckoutSession | null>(CHECKOUT_KEY, null),
   );
 
   useEffect(() => {
@@ -131,18 +138,26 @@ export function CartProvider({ children }: { children: ReactNode }) {
           if (existing) {
             return current.map((entry) =>
               entry.id === productId
-                ? { ...entry, quantity: clampQuantity(entry.quantity + nextQuantity) }
+                ? {
+                    ...entry,
+                    quantity: clampQuantity(entry.quantity + nextQuantity),
+                  }
                 : entry,
             );
           }
           return [...current, { id: productId, quantity: nextQuantity }];
         });
       },
-      removeItem: (productId) => setEntries((current) => current.filter((entry) => entry.id !== productId)),
+      removeItem: (productId) =>
+        setEntries((current) =>
+          current.filter((entry) => entry.id !== productId),
+        ),
       updateQuantity: (productId, quantity) =>
         setEntries((current) =>
           current.map((entry) =>
-            entry.id === productId ? { ...entry, quantity: clampQuantity(quantity) } : entry,
+            entry.id === productId
+              ? { ...entry, quantity: clampQuantity(quantity) }
+              : entry,
           ),
         ),
       clearCart: () => setEntries([]),

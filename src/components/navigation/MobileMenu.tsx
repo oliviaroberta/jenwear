@@ -23,7 +23,10 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
     ? (() => {
         const nextItems = [...businessConfig.navigation];
         const shopIndex = nextItems.findIndex((item) => item.label === "Shop");
-        if (shopIndex !== -1 && !nextItems.some((item) => item.path === "/sale")) {
+        if (
+          shopIndex !== -1 &&
+          !nextItems.some((item) => item.path === "/sale")
+        ) {
           nextItems.splice(shopIndex + 1, 0, { label: "Sale", path: "/sale" });
         }
         return nextItems;
@@ -39,7 +42,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
       if (event.key === "Escape") onClose();
       if (event.key !== "Tab") return;
       const focusables = panelRef.current?.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled])',
+        "a[href], button:not([disabled])",
       );
       if (!focusables || focusables.length === 0) return;
       const first = focusables[0];
@@ -68,7 +71,10 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
   }, [open]);
 
   return (
-    <div className={open ? "lg:hidden" : "pointer-events-none lg:hidden"} aria-hidden={!open}>
+    <div
+      className={open ? "lg:hidden" : "pointer-events-none lg:hidden"}
+      aria-hidden={!open}
+    >
       <div
         onClick={onClose}
         className={`fixed inset-0 z-40 bg-foreground/40 transition-opacity duration-300 ${
@@ -85,7 +91,9 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
         }`}
       >
         <div className="flex items-center justify-between border-b border-border px-6 py-5">
-          <span className="font-heading text-lg">{businessConfig.businessName}</span>
+          <span className="font-heading text-lg">
+            {businessConfig.businessName}
+          </span>
           <button
             ref={closeRef}
             type="button"
@@ -104,9 +112,13 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                 <li
                   key={item.path}
                   className={`border-b border-border/70 py-2 transition-all duration-[950ms] ${
-                    open ? "translate-x-0 opacity-100" : "translate-x-4 opacity-0"
+                    open
+                      ? "translate-x-0 opacity-100"
+                      : "translate-x-4 opacity-0"
                   }`}
-                  style={{ transitionDelay: open ? `${320 + index * 170}ms` : "0ms" }}
+                  style={{
+                    transitionDelay: open ? `${320 + index * 170}ms` : "0ms",
+                  }}
                 >
                   <button
                     type="button"
@@ -120,7 +132,9 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                       aria-hidden="true"
                     />
                   </button>
-                  <div className={`grid overflow-hidden transition-all duration-200 ${shopOpen ? "grid-rows-[1fr] pt-2" : "grid-rows-[0fr]"}`}>
+                  <div
+                    className={`grid overflow-hidden transition-all duration-200 ${shopOpen ? "grid-rows-[1fr] pt-2" : "grid-rows-[0fr]"}`}
+                  >
                     <div className="min-h-0">
                       <NavLink
                         to="/services"
@@ -146,9 +160,13 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                 <li
                   key={item.path}
                   className={`transition-all duration-[950ms] ${
-                    open ? "translate-x-0 opacity-100" : "translate-x-4 opacity-0"
+                    open
+                      ? "translate-x-0 opacity-100"
+                      : "translate-x-4 opacity-0"
                   }`}
-                  style={{ transitionDelay: open ? `${320 + index * 170}ms` : "0ms" }}
+                  style={{
+                    transitionDelay: open ? `${320 + index * 170}ms` : "0ms",
+                  }}
                 >
                   <NavLink
                     to={item.path}

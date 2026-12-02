@@ -1,5 +1,16 @@
-import {createContext, useContext, useEffect, useMemo, useState, type ReactNode} from "react";
-import {fetchStorefrontCatalog, type StorefrontCategory, type StorefrontProduct} from "@/lib/sanity/storefront";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+import {
+  fetchStorefrontCatalog,
+  type StorefrontCategory,
+  type StorefrontProduct,
+} from "@/lib/sanity/storefront";
 
 type StorefrontDataContextValue = {
   products: StorefrontProduct[];
@@ -10,7 +21,9 @@ type StorefrontDataContextValue = {
   usingFallback: boolean;
 };
 
-const StorefrontDataContext = createContext<StorefrontDataContextValue | null>(null);
+const StorefrontDataContext = createContext<StorefrontDataContextValue | null>(
+  null,
+);
 
 function uniqueCategories(categories: StorefrontCategory[]) {
   const seen = new Set<string>();
@@ -23,7 +36,7 @@ function uniqueCategories(categories: StorefrontCategory[]) {
   });
 }
 
-export function StorefrontDataProvider({children}: {children: ReactNode}) {
+export function StorefrontDataProvider({ children }: { children: ReactNode }) {
   const [products, setProducts] = useState<StorefrontProduct[]>([]);
   const [categoryCards, setCategoryCards] = useState<StorefrontCategory[]>([]);
   const [categories, setCategories] = useState<string[]>(["All"]);
@@ -42,8 +55,13 @@ export function StorefrontDataProvider({children}: {children: ReactNode}) {
         const catalog = await fetchStorefrontCatalog();
         if (!active) return;
 
-        const nextCategoryCards = uniqueCategories(catalog.categories.filter((category) => Boolean(category.image)));
-        const nextCategories = ["All", ...nextCategoryCards.map((category) => category.name)];
+        const nextCategoryCards = uniqueCategories(
+          catalog.categories.filter((category) => Boolean(category.image)),
+        );
+        const nextCategories = [
+          "All",
+          ...nextCategoryCards.map((category) => category.name),
+        ];
         setProducts(catalog.products);
         setCategoryCards(nextCategoryCards);
         setCategories(nextCategories);
@@ -54,7 +72,11 @@ export function StorefrontDataProvider({children}: {children: ReactNode}) {
         setCategoryCards([]);
         setCategories(["All"]);
         setUsingFallback(false);
-        setError(loadError instanceof Error ? loadError.message : "Unable to load products from Sanity.");
+        setError(
+          loadError instanceof Error
+            ? loadError.message
+            : "Unable to load products from Sanity.",
+        );
       } finally {
         if (active) {
           setIsLoading(false);
@@ -81,13 +103,19 @@ export function StorefrontDataProvider({children}: {children: ReactNode}) {
     [products, categories, categoryCards, isLoading, error, usingFallback],
   );
 
-  return <StorefrontDataContext.Provider value={value}>{children}</StorefrontDataContext.Provider>;
+  return (
+    <StorefrontDataContext.Provider value={value}>
+      {children}
+    </StorefrontDataContext.Provider>
+  );
 }
 
 export function useStorefrontData() {
   const context = useContext(StorefrontDataContext);
   if (!context) {
-    throw new Error("useStorefrontData must be used within a StorefrontDataProvider.");
+    throw new Error(
+      "useStorefrontData must be used within a StorefrontDataProvider.",
+    );
   }
   return context;
 }

@@ -41,7 +41,8 @@ export const businessConfig: BusinessConfig = {
     href: "/cart",
   },
 
-  whatsappMessage: "Hello, I found Jenwear online and would like help choosing products.",
+  whatsappMessage:
+    "Hello, I found Jenwear online and would like help choosing products.",
 
   copyright: "Jenwear. All rights reserved.",
 

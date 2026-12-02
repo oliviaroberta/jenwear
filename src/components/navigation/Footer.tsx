@@ -13,13 +13,19 @@ export function Footer() {
     <footer className="footer-blend border-t border-border">
       <div className="container-page grid gap-8 py-10 sm:py-12 lg:grid-cols-[1.4fr_1fr_1.2fr]">
         <div className="max-w-sm">
-          <p className="font-heading text-2xl font-semibold text-black">{config.businessName}</p>
-          <p className="mt-2 text-sm font-medium leading-relaxed text-black/85">{config.tagline}.</p>
+          <p className="font-heading text-2xl font-semibold text-black">
+            {config.businessName}
+          </p>
+          <p className="mt-2 text-sm font-medium leading-relaxed text-black/85">
+            {config.tagline}.
+          </p>
           <SocialLinks className="mt-5" />
         </div>
 
         <nav aria-label="Footer">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-black">Explore</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-black">
+            Explore
+          </h2>
           <ul className="mt-4 space-y-2.5">
             {config.navigation.map((item) => (
               <li key={item.path}>
@@ -38,14 +44,24 @@ export function Footer() {
         </nav>
 
         <div>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-black">Visit &amp; Contact</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-black">
+            Visit &amp; Contact
+          </h2>
           <ul className="mt-4 space-y-3 text-sm text-black">
             <li className="flex gap-3">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-              <span className="font-medium text-black/85">{config.address}</span>
+              <MapPin
+                className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                aria-hidden="true"
+              />
+              <span className="font-medium text-black/85">
+                {config.address}
+              </span>
             </li>
             <li className="flex gap-3">
-              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+              <Phone
+                className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                aria-hidden="true"
+              />
               <div className="flex flex-col gap-1">
                 {phoneNumbers.map((phone) => (
                   <a
@@ -59,7 +75,10 @@ export function Footer() {
               </div>
             </li>
             <li className="flex gap-3">
-              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+              <Mail
+                className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                aria-hidden="true"
+              />
               <a
                 className="inline-flex w-fit items-center border-b border-transparent pb-0.5 font-semibold transition-all duration-200 hover:translate-x-0.5 hover:border-black hover:text-black"
                 href={buildMailtoUrl(config.email)}
@@ -69,7 +88,9 @@ export function Footer() {
             </li>
           </ul>
           {config.openingHours ? (
-            <p className="mt-4 text-sm font-medium leading-relaxed text-black/85">{config.openingHours}</p>
+            <p className="mt-4 text-sm font-medium leading-relaxed text-black/85">
+              {config.openingHours}
+            </p>
           ) : null}
         </div>
       </div>

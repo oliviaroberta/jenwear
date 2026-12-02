@@ -19,9 +19,14 @@ export function AboutWhySection() {
               delay={index * 80}
               className="rounded-card border border-border bg-surface p-7 shadow-card"
             >
-              <CheckCircle2 className="h-5 w-5 text-accent" aria-hidden="true" />
+              <CheckCircle2
+                className="h-5 w-5 text-accent"
+                aria-hidden="true"
+              />
               <h3 className="mt-5 text-xl text-foreground">{reason.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{reason.description}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                {reason.description}
+              </p>
             </FadeIn>
           ))}
         </ul>

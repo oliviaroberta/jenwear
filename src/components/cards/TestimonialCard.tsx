@@ -6,9 +6,16 @@ export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
     <article className="flex h-full flex-col rounded-card border border-border bg-surface p-8 shadow-card">
       {testimonial.rating ? (
-        <div className="flex gap-1 text-accent" aria-label={`${testimonial.rating} out of 5 stars`}>
+        <div
+          className="flex gap-1 text-accent"
+          aria-label={`${testimonial.rating} out of 5 stars`}
+        >
           {Array.from({ length: testimonial.rating }).map((_, index) => (
-            <Star key={index} className="h-4 w-4 fill-current" aria-hidden="true" />
+            <Star
+              key={index}
+              className="h-4 w-4 fill-current"
+              aria-hidden="true"
+            />
           ))}
         </div>
       ) : null}
@@ -48,9 +55,13 @@ export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
           <div>
             <p className="text-base text-foreground">{testimonial.name}</p>
             {testimonial.productName ? (
-              <p className="mt-1 text-sm text-muted-foreground">{testimonial.productName}</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {testimonial.productName}
+              </p>
             ) : testimonial.role ? (
-              <p className="mt-1 text-sm text-muted-foreground">{testimonial.role}</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {testimonial.role}
+              </p>
             ) : null}
           </div>
         </div>

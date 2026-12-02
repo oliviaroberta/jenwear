@@ -29,7 +29,9 @@ type ApiResult = {
   body: unknown;
 };
 
-function createJsonHandler(handler: (request: ApiRequest) => Promise<ApiResult>) {
+function createJsonHandler(
+  handler: (request: ApiRequest) => Promise<ApiResult>,
+) {
   return async (req: IncomingMessage, res: ServerResponse) => {
     let rawBody = "";
 
@@ -62,13 +64,34 @@ function localPaystackApiPlugin() {
   return {
     name: "local-api-routes",
     configureServer(server: ViteDevServer) {
-      server.middlewares.use("/api/paystack/initialize", createJsonHandler(handleInitializeTransaction));
-      server.middlewares.use("/api/paystack/verify", createJsonHandler(handleVerifyTransaction));
-      server.middlewares.use("/api/sanity/catalog", createJsonHandler(handleSanityCatalog));
-      server.middlewares.use("/api/sanity/content", createJsonHandler(handleSanityContent));
-      server.middlewares.use("/api/sanity/reviews", createJsonHandler(handleSanityReviews));
-      server.middlewares.use("/api/sanity/gallery", createJsonHandler(handleSanityGallery));
-      server.middlewares.use("/api/enquiries", createJsonHandler(handleEnquirySubmission));
+      server.middlewares.use(
+        "/api/paystack/initialize",
+        createJsonHandler(handleInitializeTransaction),
+      );
+      server.middlewares.use(
+        "/api/paystack/verify",
+        createJsonHandler(handleVerifyTransaction),
+      );
+      server.middlewares.use(
+        "/api/sanity/catalog",
+        createJsonHandler(handleSanityCatalog),
+      );
+      server.middlewares.use(
+        "/api/sanity/content",
+        createJsonHandler(handleSanityContent),
+      );
+      server.middlewares.use(
+        "/api/sanity/reviews",
+        createJsonHandler(handleSanityReviews),
+      );
+      server.middlewares.use(
+        "/api/sanity/gallery",
+        createJsonHandler(handleSanityGallery),
+      );
+      server.middlewares.use(
+        "/api/enquiries",
+        createJsonHandler(handleEnquirySubmission),
+      );
     },
   };
 }
@@ -78,6 +101,11 @@ export default defineConfig(({ mode }) => {
   Object.assign(process.env, env);
 
   return {
-    plugins: [tailwindcss(), tsConfigPaths({ projects: ["./tsconfig.json"] }), viteReact(), localPaystackApiPlugin()],
+    plugins: [
+      tailwindcss(),
+      tsConfigPaths({ projects: ["./tsconfig.json"] }),
+      viteReact(),
+      localPaystackApiPlugin(),
+    ],
   };
 });

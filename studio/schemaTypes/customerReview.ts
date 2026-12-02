@@ -38,8 +38,7 @@ export const customerReviewType = defineType({
         ],
         layout: 'dropdown',
       },
-      validation: (rule) =>
-        rule.required().min(1).max(5).error('Rating must be between 1 and 5.'),
+      validation: (rule) => rule.required().min(1).max(5).error('Rating must be between 1 and 5.'),
     }),
     defineField({
       name: 'customerImage',

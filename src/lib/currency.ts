@@ -1,4 +1,4 @@
-import {businessConfig} from "@/business";
+import { businessConfig } from "@/business";
 
 /** Formats an amount stored in minor units (pesewas for GHS) for display. */
 export function formatGhs(amount: number): string {

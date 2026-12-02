@@ -1,11 +1,11 @@
-import {ServiceCard} from "@/components/cards/ServiceCard";
-import {EmptyState} from "@/components/common/EmptyState";
-import {PageHeader} from "@/components/common/PageHeader";
-import {businessContent} from "@/business";
-import {useStorefrontData} from "@/store/StorefrontDataContext";
+import { ServiceCard } from "@/components/cards/ServiceCard";
+import { EmptyState } from "@/components/common/EmptyState";
+import { PageHeader } from "@/components/common/PageHeader";
+import { businessContent } from "@/business";
+import { useStorefrontData } from "@/store/StorefrontDataContext";
 
 export function SalePage() {
-  const {products} = useStorefrontData();
+  const { products } = useStorefrontData();
   const saleProducts = products.filter((product) => product.onSale);
 
   return (

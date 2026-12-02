@@ -3,7 +3,13 @@ import { Check } from "lucide-react";
 import { businessContent } from "@/business";
 import { PrimaryButton } from "./Buttons";
 
-type Fields = { name: string; phone: string; email: string; message: string; website: string };
+type Fields = {
+  name: string;
+  phone: string;
+  email: string;
+  message: string;
+  website: string;
+};
 type Errors = Partial<Record<keyof Fields, string>>;
 
 const MAX_NAME_LENGTH = 100;
@@ -14,7 +20,13 @@ const MAX_MESSAGE_LENGTH = 2000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_PATTERN = /^\+?[0-9().\-\s]{7,30}$/;
 
-const initial: Fields = { name: "", phone: "", email: "", message: "", website: "" };
+const initial: Fields = {
+  name: "",
+  phone: "",
+  email: "",
+  message: "",
+  website: "",
+};
 
 function hasEnoughDigits(value: string) {
   return value.replace(/\D/g, "").length >= 7;
@@ -28,7 +40,8 @@ function validate(values: Fields): Errors {
   const message = values.message.trim();
 
   if (name.length < 2) errors.name = "Please enter your full name.";
-  else if (name.length > MAX_NAME_LENGTH) errors.name = "Full name must be 100 characters or fewer.";
+  else if (name.length > MAX_NAME_LENGTH)
+    errors.name = "Full name must be 100 characters or fewer.";
 
   if (!PHONE_PATTERN.test(phone) || !hasEnoughDigits(phone)) {
     errors.phone = "Please enter a valid phone number.";
@@ -43,7 +56,8 @@ function validate(values: Fields): Errors {
   }
 
   if (message.length < MIN_MESSAGE_LENGTH) {
-    errors.message = "Please share a little more detail (10 characters minimum).";
+    errors.message =
+      "Please share a little more detail (10 characters minimum).";
   } else if (message.length > MAX_MESSAGE_LENGTH) {
     errors.message = "Message must be 2,000 characters or fewer.";
   }
@@ -100,7 +114,10 @@ export function ContactForm() {
         body: JSON.stringify(payload),
       });
 
-      const result = (await response.json()) as { message?: string; success?: boolean };
+      const result = (await response.json()) as {
+        message?: string;
+        success?: boolean;
+      };
 
       if (!response.ok || !result.success) {
         throw new Error(
@@ -108,7 +125,9 @@ export function ContactForm() {
         );
       }
 
-      setSentMessage(result.message || "Your enquiry has been sent successfully.");
+      setSentMessage(
+        result.message || "Your enquiry has been sent successfully.",
+      );
       setValues(initial);
       setErrors({});
     } catch (error) {
@@ -122,15 +141,42 @@ export function ContactForm() {
     }
   };
 
-  const fields: { key: keyof Fields; label: string; type: string; placeholder: string; autoComplete: string }[] = [
-    { key: "name", label: "Full name", type: "text", placeholder: "Ama Serwaa", autoComplete: "name" },
-    { key: "phone", label: "Phone number", type: "tel", placeholder: "020 000 0000", autoComplete: "tel" },
-    { key: "email", label: "Email address", type: "email", placeholder: "you@example.com", autoComplete: "email" },
+  const fields: {
+    key: keyof Fields;
+    label: string;
+    type: string;
+    placeholder: string;
+    autoComplete: string;
+  }[] = [
+    {
+      key: "name",
+      label: "Full name",
+      type: "text",
+      placeholder: "Ama Serwaa",
+      autoComplete: "name",
+    },
+    {
+      key: "phone",
+      label: "Phone number",
+      type: "tel",
+      placeholder: "020 000 0000",
+      autoComplete: "tel",
+    },
+    {
+      key: "email",
+      label: "Email address",
+      type: "email",
+      placeholder: "you@example.com",
+      autoComplete: "email",
+    },
   ];
 
   return (
     <form noValidate onSubmit={onSubmit} className="space-y-5">
-      <div className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+      <div
+        className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
+        aria-hidden="true"
+      >
         <label htmlFor="website">Website</label>
         <input
           id="website"
@@ -145,7 +191,10 @@ export function ContactForm() {
 
       {fields.map((field) => (
         <div key={field.key}>
-          <label htmlFor={field.key} className="mb-2 block text-xs uppercase tracking-[0.16em] text-muted-foreground">
+          <label
+            htmlFor={field.key}
+            className="mb-2 block text-xs uppercase tracking-[0.16em] text-muted-foreground"
+          >
             {field.label}
           </label>
           <input
@@ -157,11 +206,17 @@ export function ContactForm() {
             value={values[field.key]}
             onChange={(event) => update(field.key, event.target.value)}
             aria-invalid={Boolean(errors[field.key])}
-            aria-describedby={errors[field.key] ? `${field.key}-error` : undefined}
+            aria-describedby={
+              errors[field.key] ? `${field.key}-error` : undefined
+            }
             className={`${fieldClass} ${errors[field.key] ? "border-destructive" : "border-border"}`}
           />
           {errors[field.key] ? (
-            <p id={`${field.key}-error`} role="alert" className="mt-2 text-xs text-destructive">
+            <p
+              id={`${field.key}-error`}
+              role="alert"
+              className="mt-2 text-xs text-destructive"
+            >
               {errors[field.key]}
             </p>
           ) : null}
@@ -169,7 +224,10 @@ export function ContactForm() {
       ))}
 
       <div>
-        <label htmlFor="message" className="mb-2 block text-xs uppercase tracking-[0.16em] text-muted-foreground">
+        <label
+          htmlFor="message"
+          className="mb-2 block text-xs uppercase tracking-[0.16em] text-muted-foreground"
+        >
           Message
         </label>
         <textarea
@@ -184,7 +242,11 @@ export function ContactForm() {
           className={`${fieldClass} resize-y ${errors.message ? "border-destructive" : "border-border"}`}
         />
         {errors.message ? (
-          <p id="message-error" role="alert" className="mt-2 text-xs text-destructive">
+          <p
+            id="message-error"
+            role="alert"
+            className="mt-2 text-xs text-destructive"
+          >
             {errors.message}
           </p>
         ) : null}

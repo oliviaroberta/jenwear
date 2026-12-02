@@ -28,26 +28,31 @@ export function VideoPlayer({
   const videoRef = useRef<HTMLVideoElement>(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [shouldAvoidAutoplay, setShouldAvoidAutoplay] = useState(false);
-  const shouldAutoplay = Boolean(video?.autoplay) && !prefersReducedMotion && !shouldAvoidAutoplay;
+  const shouldAutoplay =
+    Boolean(video?.autoplay) && !prefersReducedMotion && !shouldAvoidAutoplay;
   const [canLoad, setCanLoad] = useState(autoLoad || shouldAutoplay);
   const [hasError, setHasError] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updateMotionPreference = () => setPrefersReducedMotion(mediaQuery.matches);
+    const updateMotionPreference = () =>
+      setPrefersReducedMotion(mediaQuery.matches);
     updateMotionPreference();
 
     if (typeof mediaQuery.addEventListener === "function") {
       mediaQuery.addEventListener("change", updateMotionPreference);
-      return () => mediaQuery.removeEventListener("change", updateMotionPreference);
+      return () =>
+        mediaQuery.removeEventListener("change", updateMotionPreference);
     }
 
     return undefined;
   }, []);
 
   useEffect(() => {
-    const connection = (navigator as Navigator & { connection?: NetworkConnection }).connection;
+    const connection = (
+      navigator as Navigator & { connection?: NetworkConnection }
+    ).connection;
     if (!connection) {
       setShouldAvoidAutoplay(false);
       return;
@@ -55,7 +60,9 @@ export function VideoPlayer({
 
     const updateConnectionPreference = () => {
       const saveData = Boolean(connection.saveData);
-      const slowConnection = connection.effectiveType === "slow-2g" || connection.effectiveType === "2g";
+      const slowConnection =
+        connection.effectiveType === "slow-2g" ||
+        connection.effectiveType === "2g";
       setShouldAvoidAutoplay(saveData || slowConnection);
     };
 
@@ -63,7 +70,8 @@ export function VideoPlayer({
 
     if (typeof connection.addEventListener === "function") {
       connection.addEventListener("change", updateConnectionPreference);
-      return () => connection.removeEventListener?.("change", updateConnectionPreference);
+      return () =>
+        connection.removeEventListener?.("change", updateConnectionPreference);
     }
 
     return undefined;
@@ -112,18 +120,36 @@ export function VideoPlayer({
 
   if (!video?.url) {
     return (
-      <div className={cn("flex aspect-[4/5] items-center justify-center rounded-card border border-dashed border-border bg-surface/70 p-6 text-center", className)}>
+      <div
+        className={cn(
+          "flex aspect-[4/5] items-center justify-center rounded-card border border-dashed border-border bg-surface/70 p-6 text-center",
+          className,
+        )}
+      >
         <div>
-          <AlertCircle className="mx-auto h-6 w-6 text-muted-foreground" aria-hidden="true" />
-          <p className="mt-3 text-sm font-medium text-foreground">Video unavailable</p>
+          <AlertCircle
+            className="mx-auto h-6 w-6 text-muted-foreground"
+            aria-hidden="true"
+          />
+          <p className="mt-3 text-sm font-medium text-foreground">
+            Video unavailable
+          </p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className={cn("relative overflow-hidden rounded-card border border-border bg-surface", className)}>
-      {!canLoad && (showLoadButton || Boolean(video.posterImage) || Boolean(video.autoplay)) ? (
+    <div
+      className={cn(
+        "relative overflow-hidden rounded-card border border-border bg-surface",
+        className,
+      )}
+    >
+      {!canLoad &&
+      (showLoadButton ||
+        Boolean(video.posterImage) ||
+        Boolean(video.autoplay)) ? (
         <button
           type="button"
           onClick={() => setCanLoad(true)}
@@ -137,7 +163,10 @@ export function VideoPlayer({
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : null}
-          <div className="absolute inset-0 bg-foreground/16" aria-hidden="true" />
+          <div
+            className="absolute inset-0 bg-foreground/16"
+            aria-hidden="true"
+          />
           <span className="relative inline-flex items-center gap-2 rounded-full bg-surface/94 px-4 py-2 text-sm font-semibold text-foreground shadow-card">
             <PlayCircle className="h-4 w-4" aria-hidden="true" />
             Play video
@@ -154,7 +183,10 @@ export function VideoPlayer({
           preload={shouldAutoplay ? "metadata" : "none"}
           poster={video.posterImage}
           aria-label={video.accessibilityLabel}
-          className={cn("aspect-[4/5] w-full bg-black object-cover", videoClassName)}
+          className={cn(
+            "aspect-[4/5] w-full bg-black object-cover",
+            videoClassName,
+          )}
           onCanPlay={() => {
             if (!shouldAutoplay || !isVisible) {
               return;
@@ -170,15 +202,22 @@ export function VideoPlayer({
           }}
           onError={() => setHasError(true)}
         >
-          {canLoad ? <source src={video.url} type={video.mimeType || "video/mp4"} /> : null}
+          {canLoad ? (
+            <source src={video.url} type={video.mimeType || "video/mp4"} />
+          ) : null}
         </video>
       )}
 
       {hasError ? (
         <div className="absolute inset-0 flex items-center justify-center bg-surface/92 p-6 text-center">
           <div>
-            <AlertCircle className="mx-auto h-6 w-6 text-muted-foreground" aria-hidden="true" />
-            <p className="mt-3 text-sm font-medium text-foreground">This video could not be loaded.</p>
+            <AlertCircle
+              className="mx-auto h-6 w-6 text-muted-foreground"
+              aria-hidden="true"
+            />
+            <p className="mt-3 text-sm font-medium text-foreground">
+              This video could not be loaded.
+            </p>
           </div>
         </div>
       ) : null}

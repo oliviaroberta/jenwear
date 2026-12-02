@@ -1,4 +1,4 @@
-import { getSanityConfig } from "../config.js";
+import { getSanityConfig, isDevLogging } from "../config.js";
 
 function buildSanityQueryUrl(query) {
   const { projectId, dataset, apiVersion } = getSanityConfig();
@@ -109,7 +109,9 @@ async function fetchSanityQuery(query) {
   const result = await response.json();
 
   if (!response.ok) {
-    throw new Error(result?.error?.description || result?.message || "Sanity request failed.");
+    throw new Error(
+      result?.error?.description || result?.message || "Sanity request failed.",
+    );
   }
 
   return result?.result || [];
@@ -120,7 +122,8 @@ export async function handleSanityCatalog(req) {
     return { status: 405, body: { message: "Method not allowed." } };
   }
 
-  const { projectId, dataset, apiVersion } = buildSanityQueryUrl(categoriesQuery);
+  const { projectId, dataset, apiVersion } =
+    buildSanityQueryUrl(categoriesQuery);
 
   try {
     const [categories, products] = await Promise.all([
@@ -155,7 +158,7 @@ export async function handleSanityCatalog(req) {
 
     console.error("[sanity/catalog] fetch failed", errorDetails);
 
-    const isDevelopment = process.env.NODE_ENV !== "production";
+    const isDevelopment = isDevLogging();
 
     return {
       status: 500,

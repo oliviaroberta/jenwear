@@ -22,8 +22,15 @@ function logDev(message: string, details?: unknown) {
   console.info(`[sanity/gallery] ${message}`, details);
 }
 
-function isGalleryPayload(payload: unknown): payload is Required<Pick<GalleryPayload, "gallery">> {
-  return Boolean(payload && typeof payload === "object" && !Array.isArray(payload) && Array.isArray((payload as GalleryPayload).gallery));
+function isGalleryPayload(
+  payload: unknown,
+): payload is Required<Pick<GalleryPayload, "gallery">> {
+  return Boolean(
+    payload &&
+    typeof payload === "object" &&
+    !Array.isArray(payload) &&
+    Array.isArray((payload as GalleryPayload).gallery),
+  );
 }
 
 function sortGalleryItems(items: GalleryItem[]) {
@@ -48,20 +55,37 @@ async function fetchGalleryFromApi() {
 
   if (!response.ok) {
     const errorPayload = payload as GalleryPayload;
-    throw new Error(errorPayload.message || errorPayload.error || "Unable to load the gallery.");
+    throw new Error(
+      errorPayload.message ||
+        errorPayload.error ||
+        "Unable to load the gallery.",
+    );
   }
 
   if (!isGalleryPayload(payload)) {
     const errorPayload = payload as GalleryPayload;
-    throw new Error(errorPayload.message || errorPayload.error || "Sanity gallery API returned an invalid payload.");
+    throw new Error(
+      errorPayload.message ||
+        errorPayload.error ||
+        "Sanity gallery API returned an invalid payload.",
+    );
   }
 
-  return sortGalleryItems(payload.gallery.map(mapSanityGalleryItem).filter((item): item is GalleryItem => Boolean(item)));
+  return sortGalleryItems(
+    payload.gallery
+      .map(mapSanityGalleryItem)
+      .filter((item): item is GalleryItem => Boolean(item)),
+  );
 }
 
 async function fetchGalleryFromBrowserSanity() {
-  const items = await sanityClient.fetch<SanityGalleryItem[]>(galleryItemsQuery);
-  return sortGalleryItems((items || []).map(mapSanityGalleryItem).filter((item): item is GalleryItem => Boolean(item)));
+  const items =
+    await sanityClient.fetch<SanityGalleryItem[]>(galleryItemsQuery);
+  return sortGalleryItems(
+    (items || [])
+      .map(mapSanityGalleryItem)
+      .filter((item): item is GalleryItem => Boolean(item)),
+  );
 }
 
 export async function fetchGalleryItems() {
@@ -77,7 +101,10 @@ export async function fetchGalleryItems() {
         galleryItemsCache = apiGallery;
         return apiGallery;
       } catch (apiError) {
-        logDev("Local gallery API route failed, trying direct browser Sanity fetch.", apiError instanceof Error ? apiError.message : apiError);
+        logDev(
+          "Local gallery API route failed, trying direct browser Sanity fetch.",
+          apiError instanceof Error ? apiError.message : apiError,
+        );
       }
 
       try {
@@ -86,7 +113,10 @@ export async function fetchGalleryItems() {
         galleryItemsCache = browserGallery;
         return browserGallery;
       } catch (browserError) {
-        logDev("Direct browser gallery fetch failed. Returning an empty gallery.", browserError instanceof Error ? browserError.message : browserError);
+        logDev(
+          "Direct browser gallery fetch failed. Returning an empty gallery.",
+          browserError instanceof Error ? browserError.message : browserError,
+        );
         galleryItemsCache = [];
         return [];
       }

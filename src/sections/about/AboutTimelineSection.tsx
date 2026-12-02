@@ -1,4 +1,11 @@
-import { Gem, Heart, Sparkles, Stars, Watch, type LucideIcon } from "lucide-react";
+import {
+  Gem,
+  Heart,
+  Sparkles,
+  Stars,
+  Watch,
+  type LucideIcon,
+} from "lucide-react";
 import { businessContent } from "@/business";
 import { FadeIn } from "@/components/common/FadeIn";
 import { SectionHeading } from "@/components/common/SectionHeading";
@@ -33,8 +40,12 @@ export function AboutTimelineSection() {
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-accent">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h3 className="mt-5 text-lg leading-tight text-foreground">{offer.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{offer.description}</p>
+              <h3 className="mt-5 text-lg leading-tight text-foreground">
+                {offer.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                {offer.description}
+              </p>
             </FadeIn>
           );
         })}

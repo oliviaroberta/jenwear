@@ -19,7 +19,9 @@ export function CheckoutSuccessPage() {
       <section className="container-page py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-3xl rounded-card border border-border bg-surface p-8 shadow-card sm:p-10">
           <CheckCircle2 className="h-12 w-12 text-primary" />
-          <h2 className="mt-6 text-3xl text-foreground">{businessContent.copy.checkoutSuccess.thankYou}</h2>
+          <h2 className="mt-6 text-3xl text-foreground">
+            {businessContent.copy.checkoutSuccess.thankYou}
+          </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
             {businessContent.copy.checkoutSuccess.followUp}
           </p>
@@ -27,25 +29,44 @@ export function CheckoutSuccessPage() {
           {lastCheckout ? (
             <div className="mt-8 grid gap-6 rounded-card border border-border bg-background p-6 sm:grid-cols-2">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Reference</p>
-                <p className="mt-2 font-semibold text-foreground">{lastCheckout.reference}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                  Reference
+                </p>
+                <p className="mt-2 font-semibold text-foreground">
+                  {lastCheckout.reference}
+                </p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Order total</p>
-                <p className="mt-2 font-semibold text-foreground">{formatGhs(lastCheckout.amount)}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                  Order total
+                </p>
+                <p className="mt-2 font-semibold text-foreground">
+                  {formatGhs(lastCheckout.amount)}
+                </p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Payment status</p>
-                <p className="mt-2 font-semibold capitalize text-foreground">{lastCheckout.status ?? "success"}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                  Payment status
+                </p>
+                <p className="mt-2 font-semibold capitalize text-foreground">
+                  {lastCheckout.status ?? "success"}
+                </p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Payment channel</p>
-                <p className="mt-2 font-semibold capitalize text-foreground">{lastCheckout.payment?.channel ?? "Paystack"}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                  Payment channel
+                </p>
+                <p className="mt-2 font-semibold capitalize text-foreground">
+                  {lastCheckout.payment?.channel ?? "Paystack"}
+                </p>
               </div>
               <div className="sm:col-span-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Delivery to</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                  Delivery to
+                </p>
                 <p className="mt-2 text-foreground">
-                  {lastCheckout.customer.firstName} {lastCheckout.customer.lastName}
+                  {lastCheckout.customer.firstName}{" "}
+                  {lastCheckout.customer.lastName}
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   {lastCheckout.customer.address}, {lastCheckout.customer.city}

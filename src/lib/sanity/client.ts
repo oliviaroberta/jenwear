@@ -1,4 +1,4 @@
-import {createClient} from "@sanity/client";
+import { createClient } from "@sanity/client";
 
 /**
  * Reads a required VITE_ variable and fails with a clear message when it is
@@ -14,9 +14,18 @@ function requireEnv(name: string, value: string | undefined): string {
   return trimmed;
 }
 
-const projectId = requireEnv("VITE_SANITY_PROJECT_ID", import.meta.env["VITE_SANITY_PROJECT_ID"]);
-const dataset = requireEnv("VITE_SANITY_DATASET", import.meta.env["VITE_SANITY_DATASET"]);
-const apiVersion = requireEnv("VITE_SANITY_API_VERSION", import.meta.env["VITE_SANITY_API_VERSION"]);
+const projectId = requireEnv(
+  "VITE_SANITY_PROJECT_ID",
+  import.meta.env["VITE_SANITY_PROJECT_ID"],
+);
+const dataset = requireEnv(
+  "VITE_SANITY_DATASET",
+  import.meta.env["VITE_SANITY_DATASET"],
+);
+const apiVersion = requireEnv(
+  "VITE_SANITY_API_VERSION",
+  import.meta.env["VITE_SANITY_API_VERSION"],
+);
 
 export const sanityConfig = {
   projectId,

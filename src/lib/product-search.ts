@@ -15,17 +15,27 @@ export function matchesProductSearch(service: ServiceItem, query: string) {
   }
 
   const haystack = normalizeSearchText(
-    [service.name, service.category || "", service.description, service.searchText || ""].join(" "),
+    [
+      service.name,
+      service.category || "",
+      service.description,
+      service.searchText || "",
+    ].join(" "),
   );
 
   return haystack.includes(normalizedQuery);
 }
 
-export function searchProducts<T extends ServiceItem>(products: T[], query: string) {
+export function searchProducts<T extends ServiceItem>(
+  products: T[],
+  query: string,
+) {
   const normalizedQuery = normalizeProductSearchQuery(query);
   if (!normalizedQuery) {
     return [];
   }
 
-  return products.filter((product) => matchesProductSearch(product, normalizedQuery));
+  return products.filter((product) =>
+    matchesProductSearch(product, normalizedQuery),
+  );
 }

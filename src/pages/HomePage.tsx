@@ -32,9 +32,12 @@ export function HomePage() {
   };
 
   const hasCategories = categoryCards.length > 0;
-  const hasNewCollection = products.some((product) => product.newArrival === true);
+  const hasNewCollection = products.some(
+    (product) => product.newArrival === true,
+  );
   const hasFeaturedProducts =
-    content.featuredProductCards.length > 0 || products.some((product) => product.featured);
+    content.featuredProductCards.length > 0 ||
+    products.some((product) => product.featured);
   const hasReviews = reviews.length > 0;
 
   const categoriesTone = hasCategories ? nextTone() : "light";
@@ -77,13 +80,18 @@ export function HomePage() {
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <PrimaryButton to="/services">{config.primaryCta.label || businessConfig.primaryCta.label}</PrimaryButton>
+                <PrimaryButton to="/services">
+                  {config.primaryCta.label || businessConfig.primaryCta.label}
+                </PrimaryButton>
               </div>
 
               {hero.trustIndicators.length > 0 ? (
                 <ul className="mt-10 flex flex-wrap gap-3 text-xs uppercase tracking-[0.14em] text-muted-foreground">
                   {hero.trustIndicators.map((indicator) => (
-                    <li key={indicator} className="rounded-full border border-border px-3 py-2">
+                    <li
+                      key={indicator}
+                      className="rounded-full border border-border px-3 py-2"
+                    >
                       {indicator}
                     </li>
                   ))}
@@ -93,7 +101,11 @@ export function HomePage() {
 
             <FadeIn>
               <div className="mx-auto w-full max-w-md overflow-hidden rounded-image border border-border shadow-card lg:max-w-lg">
-                <img src={hero.image} alt={hero.imageAlt} className="aspect-[4/4.6] w-full object-cover" />
+                <img
+                  src={hero.image}
+                  alt={hero.imageAlt}
+                  className="aspect-[4/4.6] w-full object-cover"
+                />
               </div>
             </FadeIn>
           </div>

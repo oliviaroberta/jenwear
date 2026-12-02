@@ -61,7 +61,10 @@ export function ProductSearchPanel({
     };
   }, [onClose, open]);
 
-  const matches = useMemo(() => searchProducts(products, trimmedQuery), [products, trimmedQuery]);
+  const matches = useMemo(
+    () => searchProducts(products, trimmedQuery),
+    [products, trimmedQuery],
+  );
   const visibleMatches = matches.slice(0, 6);
   const hasQuery = query.trim().length > 0;
 
@@ -104,7 +107,10 @@ export function ProductSearchPanel({
           <div className="border-b border-border/70 p-4 sm:p-5">
             <div className="flex items-center gap-3">
               <div className="flex min-w-0 flex-1 items-center gap-3 rounded-full border border-border bg-background px-4 py-3">
-                <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                <Search
+                  className="h-4 w-4 shrink-0 text-muted-foreground"
+                  aria-hidden="true"
+                />
                 <input
                   ref={inputRef}
                   type="search"
@@ -139,9 +145,13 @@ export function ProductSearchPanel({
 
           <div className="max-h-[70vh] overflow-y-auto p-4 sm:p-5">
             {!trimmedQuery ? (
-              <p className="text-sm text-muted-foreground">Start typing to search the collection.</p>
+              <p className="text-sm text-muted-foreground">
+                Start typing to search the collection.
+              </p>
             ) : visibleMatches.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No products found. Try another search.</p>
+              <p className="text-sm text-muted-foreground">
+                No products found. Try another search.
+              </p>
             ) : (
               <div className="space-y-3">
                 <ul className="space-y-3">
@@ -170,7 +180,9 @@ export function ProductSearchPanel({
                               </span>
                             ) : null}
                           </div>
-                          <h3 className="mt-2 truncate text-base font-semibold text-foreground sm:text-lg">{product.name}</h3>
+                          <h3 className="mt-2 truncate text-base font-semibold text-foreground sm:text-lg">
+                            {product.name}
+                          </h3>
                           {product.category ? (
                             <p className="mt-1 text-xs uppercase tracking-[0.16em] text-muted-foreground">
                               {product.category}
@@ -179,9 +191,13 @@ export function ProductSearchPanel({
                         </div>
                         <div className="text-right">
                           {product.onSale && product.originalPrice ? (
-                            <p className="text-xs text-muted-foreground line-through">{product.originalPrice}</p>
+                            <p className="text-xs text-muted-foreground line-through">
+                              {product.originalPrice}
+                            </p>
                           ) : null}
-                          <p className="text-sm font-semibold text-primary sm:text-base">{product.price}</p>
+                          <p className="text-sm font-semibold text-primary sm:text-base">
+                            {product.price}
+                          </p>
                         </div>
                       </Link>
                     </li>

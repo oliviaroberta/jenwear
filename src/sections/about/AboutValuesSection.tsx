@@ -21,8 +21,12 @@ export function AboutValuesSection() {
 
           <FadeIn>
             <p className="eyebrow">{copy.valuesEyebrow}</p>
-            <h2 className="mt-4 text-3xl leading-tight text-foreground sm:text-4xl">{copy.valuesHeading}</h2>
-            <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">{copy.valuesText}</p>
+            <h2 className="mt-4 text-3xl leading-tight text-foreground sm:text-4xl">
+              {copy.valuesHeading}
+            </h2>
+            <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              {copy.valuesText}
+            </p>
           </FadeIn>
         </div>
       </div>

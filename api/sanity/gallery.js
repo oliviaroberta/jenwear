@@ -1,7 +1,7 @@
-import { getSanityConfig } from "../config.js";
+import { getSanityConfig, isDevLogging } from "../config.js";
 
 function buildSanityQueryUrl(query) {
-  const {projectId, dataset, apiVersion} = getSanityConfig();
+  const { projectId, dataset, apiVersion } = getSanityConfig();
   const queryParams = new URLSearchParams({
     query,
     returnQuery: "false",
@@ -76,7 +76,7 @@ const galleryQuery = `
 `;
 
 async function fetchSanityQuery(query) {
-  const {url} = buildSanityQueryUrl(query);
+  const { url } = buildSanityQueryUrl(query);
   const response = await fetch(url, {
     headers: {
       Accept: "application/json",
@@ -85,7 +85,9 @@ async function fetchSanityQuery(query) {
 
   const result = await response.json();
   if (!response.ok) {
-    throw new Error(result?.error?.description || result?.message || "Sanity request failed.");
+    throw new Error(
+      result?.error?.description || result?.message || "Sanity request failed.",
+    );
   }
 
   return result?.result || [];
@@ -93,10 +95,10 @@ async function fetchSanityQuery(query) {
 
 export async function handleSanityGallery(req) {
   if (req.method !== "GET") {
-    return {status: 405, body: {message: "Method not allowed."}};
+    return { status: 405, body: { message: "Method not allowed." } };
   }
 
-  const {projectId, dataset, apiVersion} = buildSanityQueryUrl(galleryQuery);
+  const { projectId, dataset, apiVersion } = buildSanityQueryUrl(galleryQuery);
 
   try {
     const gallery = await fetchSanityQuery(galleryQuery);
@@ -127,7 +129,7 @@ export async function handleSanityGallery(req) {
 
     console.error("[sanity/gallery] fetch failed", errorDetails);
 
-    const isDevelopment = process.env.NODE_ENV !== "production";
+    const isDevelopment = isDevLogging();
 
     return {
       status: 500,

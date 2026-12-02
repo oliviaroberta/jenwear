@@ -120,10 +120,16 @@ type StorefrontCatalog = {
 let storefrontCatalogCache: StorefrontCatalog | null = null;
 let storefrontCatalogPromise: Promise<StorefrontCatalog> | null = null;
 
-export function buildImageUrl(image?: SanityImage, width = 1200, height?: number) {
+export function buildImageUrl(
+  image?: SanityImage,
+  width = 1200,
+  height?: number,
+) {
   if (!image?.asset?._id) return image?.asset?.url || "";
 
-  const builder = urlFor(image as Record<string, unknown>).width(width).auto("format");
+  const builder = urlFor(image as Record<string, unknown>)
+    .width(width)
+    .auto("format");
   return height ? builder.height(height).fit("crop").url() : builder.url();
 }
 
@@ -149,7 +155,9 @@ export function mapSanityVideo(video?: SanityVideo): MediaVideo | undefined {
           posterAlt: video.posterImage.alt?.trim() || accessibilityLabel,
         }
       : {}),
-    ...(video.videoFile?.asset?.mimeType ? { mimeType: video.videoFile.asset.mimeType } : {}),
+    ...(video.videoFile?.asset?.mimeType
+      ? { mimeType: video.videoFile.asset.mimeType }
+      : {}),
     ...(video.videoFile?.asset?.originalFilename
       ? { originalFilename: video.videoFile.asset.originalFilename }
       : {}),
@@ -158,40 +166,64 @@ export function mapSanityVideo(video?: SanityVideo): MediaVideo | undefined {
   };
 }
 
-export function mapSanityCategory(category: SanityCategory): StorefrontCategory {
+export function mapSanityCategory(
+  category: SanityCategory,
+): StorefrontCategory {
   return {
     id: category._id,
     name: category.title,
     image: buildImageUrl(category.image, 900, 1080),
-    description: category.shortDescription?.trim() || businessContent.copy.services.collectionDescriptionFallback,
+    description:
+      category.shortDescription?.trim() ||
+      businessContent.copy.services.collectionDescriptionFallback,
     sortOrder: category.sortOrder ?? 0,
     ...(category.slug ? { slug: category.slug } : {}),
   };
 }
 
 export function mapSanityProduct(product: SanityProduct): StorefrontProduct {
-  const price = resolveEffectivePrice(product.price, product.onSale, product.salePrice);
+  const price = resolveEffectivePrice(
+    product.price,
+    product.onSale,
+    product.salePrice,
+  );
   const description =
-    product.fullDescription?.trim() || product.shortDescription?.trim() || businessContent.copy.product.descriptionFallback;
-  const searchText = [product.shortDescription?.trim(), product.fullDescription?.trim()].filter(Boolean).join(" ");
+    product.fullDescription?.trim() ||
+    product.shortDescription?.trim() ||
+    businessContent.copy.product.descriptionFallback;
+  const searchText = [
+    product.shortDescription?.trim(),
+    product.fullDescription?.trim(),
+  ]
+    .filter(Boolean)
+    .join(" ");
   const image = buildImageUrl(product.mainImage, 1200, 900);
-  const category = product.category?.title || businessContent.copy.product.categoryFallback;
+  const category =
+    product.category?.title || businessContent.copy.product.categoryFallback;
 
   return {
     id: product._id,
     name: product.name,
     category,
     featured: Boolean(product.featured),
-    ...(typeof product.sortOrder === "number" ? { sortOrder: product.sortOrder } : {}),
+    ...(typeof product.sortOrder === "number"
+      ? { sortOrder: product.sortOrder }
+      : {}),
     ...(product.newArrival ? { newArrival: true } : {}),
-    ...(product.launchDate?.trim() ? { launchDate: product.launchDate.trim() } : {}),
+    ...(product.launchDate?.trim()
+      ? { launchDate: product.launchDate.trim() }
+      : {}),
     price: price.label,
     amount: price.amount,
     ...(price.onSale
       ? {
           onSale: true,
-          ...(typeof price.originalAmount === "number" ? { originalAmount: price.originalAmount } : {}),
-          ...(price.originalLabel ? { originalPrice: price.originalLabel } : {}),
+          ...(typeof price.originalAmount === "number"
+            ? { originalAmount: price.originalAmount }
+            : {}),
+          ...(price.originalLabel
+            ? { originalPrice: price.originalLabel }
+            : {}),
         }
       : {}),
     image,
@@ -209,7 +241,9 @@ export function mapSanityProduct(product: SanityProduct): StorefrontProduct {
   };
 }
 
-export function mapSanityGalleryItem(item: SanityGalleryItem): GalleryItem | null {
+export function mapSanityGalleryItem(
+  item: SanityGalleryItem,
+): GalleryItem | null {
   const mediaType = item.mediaType === "Video" ? "Video" : "Image";
   const image = buildImageUrl(item.image, 1200, 1200);
   const video = mapSanityVideo(item.video);
@@ -237,14 +271,28 @@ export function mapSanityGalleryItem(item: SanityGalleryItem): GalleryItem | nul
     ...(video ? { video } : {}),
     alt,
     ...(item.caption?.trim() ? { caption: item.caption.trim() } : {}),
-    ...(item.customerName?.trim() ? { customerName: item.customerName.trim() } : {}),
-    ...(item.category?.title?.trim() ? { categoryName: item.category.title.trim() } : {}),
-    ...(item.category?.slug?.trim() ? { categorySlug: item.category.slug.trim() } : {}),
-    ...(item.product?.name?.trim() ? { productName: item.product.name.trim() } : {}),
-    ...(item.product?._id?.trim() ? { productId: item.product._id.trim() } : {}),
-    ...(item.product?.slug?.trim() ? { productSlug: item.product.slug.trim() } : {}),
+    ...(item.customerName?.trim()
+      ? { customerName: item.customerName.trim() }
+      : {}),
+    ...(item.category?.title?.trim()
+      ? { categoryName: item.category.title.trim() }
+      : {}),
+    ...(item.category?.slug?.trim()
+      ? { categorySlug: item.category.slug.trim() }
+      : {}),
+    ...(item.product?.name?.trim()
+      ? { productName: item.product.name.trim() }
+      : {}),
+    ...(item.product?._id?.trim()
+      ? { productId: item.product._id.trim() }
+      : {}),
+    ...(item.product?.slug?.trim()
+      ? { productSlug: item.product.slug.trim() }
+      : {}),
     ...(item.featured ? { featured: true } : {}),
-    ...(typeof item.sortOrder === "number" ? { sortOrder: item.sortOrder } : {}),
+    ...(typeof item.sortOrder === "number"
+      ? { sortOrder: item.sortOrder }
+      : {}),
   };
 }
 
@@ -255,12 +303,17 @@ function mapCatalog(categories: SanityCategory[], products: SanityProduct[]) {
   };
 }
 
-function isCatalogPayload(payload: unknown): payload is Required<Pick<CatalogPayload, "categories" | "products">> {
+function isCatalogPayload(
+  payload: unknown,
+): payload is Required<Pick<CatalogPayload, "categories" | "products">> {
   if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
     return false;
   }
 
-  return Array.isArray((payload as CatalogPayload).categories) && Array.isArray((payload as CatalogPayload).products);
+  return (
+    Array.isArray((payload as CatalogPayload).categories) &&
+    Array.isArray((payload as CatalogPayload).products)
+  );
 }
 
 function assertStorefrontCatalog(catalog: StorefrontCatalog, source: string) {
@@ -286,7 +339,11 @@ async function fetchCatalogFromApi() {
 
   if (!response.ok) {
     const errorPayload = payload as CatalogPayload;
-    throw new Error(errorPayload.message || errorPayload.error || "Unable to load Sanity catalog.");
+    throw new Error(
+      errorPayload.message ||
+        errorPayload.error ||
+        "Unable to load Sanity catalog.",
+    );
   }
 
   if (!isCatalogPayload(payload)) {
@@ -298,7 +355,10 @@ async function fetchCatalogFromApi() {
     );
   }
 
-  return assertStorefrontCatalog(mapCatalog(payload.categories, payload.products), "Sanity catalog API");
+  return assertStorefrontCatalog(
+    mapCatalog(payload.categories, payload.products),
+    "Sanity catalog API",
+  );
 }
 
 async function fetchCatalogFromBrowserSanity() {
@@ -324,7 +384,10 @@ export async function fetchStorefrontCatalog() {
         storefrontCatalogCache = apiCatalog;
         return apiCatalog;
       } catch (apiError) {
-        logDev("Local API route failed, trying direct browser Sanity fetch.", apiError instanceof Error ? apiError.message : apiError);
+        logDev(
+          "Local API route failed, trying direct browser Sanity fetch.",
+          apiError instanceof Error ? apiError.message : apiError,
+        );
       }
 
       try {
@@ -334,7 +397,10 @@ export async function fetchStorefrontCatalog() {
         storefrontCatalogCache = browserCatalog;
         return browserCatalog;
       } catch (browserError) {
-        logDev("Direct browser Sanity fetch failed.", browserError instanceof Error ? browserError.message : browserError);
+        logDev(
+          "Direct browser Sanity fetch failed.",
+          browserError instanceof Error ? browserError.message : browserError,
+        );
         const emptyCatalog = {
           categories: [],
           products: [],

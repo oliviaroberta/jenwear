@@ -67,7 +67,8 @@ export const productType = defineType({
       type: 'text',
       rows: 3,
       description: 'Short supporting text for cards and previews.',
-      validation: (rule) => rule.max(220).warning('Short descriptions work best under 220 characters.'),
+      validation: (rule) =>
+        rule.max(220).warning('Short descriptions work best under 220 characters.'),
     }),
     defineField({
       name: 'fullDescription',

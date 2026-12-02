@@ -11,8 +11,12 @@ function compareNewArrivals(
   first: { launchDate?: string; name: string; sortOrder?: number },
   second: { launchDate?: string; name: string; sortOrder?: number },
 ) {
-  const firstDate = first.launchDate ? Date.parse(first.launchDate) : Number.NEGATIVE_INFINITY;
-  const secondDate = second.launchDate ? Date.parse(second.launchDate) : Number.NEGATIVE_INFINITY;
+  const firstDate = first.launchDate
+    ? Date.parse(first.launchDate)
+    : Number.NEGATIVE_INFINITY;
+  const secondDate = second.launchDate
+    ? Date.parse(second.launchDate)
+    : Number.NEGATIVE_INFINITY;
 
   if (firstDate !== secondDate) {
     return secondDate - firstDate;
@@ -27,7 +31,11 @@ function compareNewArrivals(
   return first.name.localeCompare(second.name);
 }
 
-export function NewCollectionSection({ tone = "dark" }: { tone?: SectionTone }) {
+export function NewCollectionSection({
+  tone = "dark",
+}: {
+  tone?: SectionTone;
+}) {
   const { products } = useStorefrontData();
   const newArrivals = products
     .filter((product) => product.newArrival === true)
@@ -39,7 +47,9 @@ export function NewCollectionSection({ tone = "dark" }: { tone?: SectionTone }) 
   }
 
   return (
-    <section className={`border-t border-border ${tone === "light" ? "bg-surface/60" : "bg-background"}`}>
+    <section
+      className={`border-t border-border ${tone === "light" ? "bg-surface/60" : "bg-background"}`}
+    >
       <div className="container-page py-16 sm:py-20 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
@@ -47,11 +57,18 @@ export function NewCollectionSection({ tone = "dark" }: { tone?: SectionTone }) 
             title={businessContent.copy.home.newCollectionHeading}
             description={businessContent.copy.home.newCollectionDescription}
           />
-          <TextLink to="/services?collection=new">{businessContent.copy.home.newCollectionCta}</TextLink>
+          <TextLink to="/services?collection=new">
+            {businessContent.copy.home.newCollectionCta}
+          </TextLink>
         </div>
         <ul className="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:pb-0 xl:grid-cols-4">
           {newArrivals.map((service, index) => (
-            <FadeIn as="li" key={service.id} delay={index * 90} className="h-full min-w-[78%] snap-start sm:min-w-0">
+            <FadeIn
+              as="li"
+              key={service.id}
+              delay={index * 90}
+              className="h-full min-w-[78%] snap-start sm:min-w-0"
+            >
               <ServiceCard service={service} />
             </FadeIn>
           ))}

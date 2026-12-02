@@ -1,4 +1,4 @@
-import {Minus, Plus} from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 
 type QuantitySelectorProps = {
   value: number;
@@ -20,7 +20,9 @@ export function QuantitySelector({
   compact = false,
 }: QuantitySelectorProps) {
   return (
-    <div className={`inline-flex items-center rounded-full border border-border bg-background p-1 ${compact ? "" : "shadow-card/20"}`}>
+    <div
+      className={`inline-flex items-center rounded-full border border-border bg-background p-1 ${compact ? "" : "shadow-card/20"}`}
+    >
       <button
         type="button"
         onClick={onDecrease}
@@ -30,7 +32,9 @@ export function QuantitySelector({
       >
         <Minus className="h-4 w-4" />
       </button>
-      <span className="min-w-10 text-center text-sm font-semibold text-foreground">{value}</span>
+      <span className="min-w-10 text-center text-sm font-semibold text-foreground">
+        {value}
+      </span>
       <button
         type="button"
         onClick={onIncrease}

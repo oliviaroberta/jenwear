@@ -18,7 +18,9 @@ export function WhyChooseUsSection({ tone = "dark" }: { tone?: SectionTone }) {
   const { content } = useSiteContent();
 
   return (
-    <section className={`border-y border-border ${tone === "light" ? "bg-surface/60" : "bg-background"}`}>
+    <section
+      className={`border-y border-border ${tone === "light" ? "bg-surface/60" : "bg-background"}`}
+    >
       <div className="container-page py-16 sm:py-20 lg:py-24">
         <SectionHeading
           eyebrow={businessContent.copy.home.whyEyebrow}
@@ -37,8 +39,12 @@ export function WhyChooseUsSection({ tone = "dark" }: { tone?: SectionTone }) {
                 className="rounded-card border border-border bg-surface p-7"
               >
                 <Icon className="h-5 w-5 text-accent" aria-hidden="true" />
-                <h3 className="mt-5 text-lg text-foreground">{benefit.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{benefit.description}</p>
+                <h3 className="mt-5 text-lg text-foreground">
+                  {benefit.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {benefit.description}
+                </p>
               </FadeIn>
             );
           })}

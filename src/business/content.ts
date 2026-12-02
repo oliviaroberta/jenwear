@@ -55,7 +55,8 @@ export const businessContent: BusinessContent = {
     },
     notFound: {
       title: "This page could not be found",
-      description: "The page you were looking for is no longer here. Return to Jenwear.",
+      description:
+        "The page you were looking for is no longer here. Return to Jenwear.",
       metaTitle: "Page Not Found | Jenwear",
       metaDescription: "The page you requested could not be found.",
     },
@@ -71,9 +72,18 @@ export const businessContent: BusinessContent = {
       "TODO: about paragraph 3.",
     ],
     highlights: [
-      { title: "TODO: highlight 1", description: "TODO: highlight 1 description" },
-      { title: "TODO: highlight 2", description: "TODO: highlight 2 description" },
-      { title: "TODO: highlight 3", description: "TODO: highlight 3 description" },
+      {
+        title: "TODO: highlight 1",
+        description: "TODO: highlight 1 description",
+      },
+      {
+        title: "TODO: highlight 2",
+        description: "TODO: highlight 2 description",
+      },
+      {
+        title: "TODO: highlight 3",
+        description: "TODO: highlight 3 description",
+      },
     ],
     values: [
       { title: "TODO: value 1", description: "TODO: value 1 description" },
@@ -82,7 +92,11 @@ export const businessContent: BusinessContent = {
       { title: "TODO: value 4", description: "TODO: value 4 description" },
     ],
     milestones: [
-      { year: "TODO", title: "TODO: milestone", description: "TODO: milestone description" },
+      {
+        year: "TODO",
+        title: "TODO: milestone",
+        description: "TODO: milestone description",
+      },
     ],
   },
 
@@ -155,9 +169,21 @@ export const businessContent: BusinessContent = {
       offersEyebrow: "What We Offer",
       offersHeading: "TODO: offers heading",
       offers: [
-        { title: "TODO: offer 1", description: "TODO: offer 1 description", icon: "sparkles" },
-        { title: "TODO: offer 2", description: "TODO: offer 2 description", icon: "heart" },
-        { title: "TODO: offer 3", description: "TODO: offer 3 description", icon: "stars" },
+        {
+          title: "TODO: offer 1",
+          description: "TODO: offer 1 description",
+          icon: "sparkles",
+        },
+        {
+          title: "TODO: offer 2",
+          description: "TODO: offer 2 description",
+          icon: "heart",
+        },
+        {
+          title: "TODO: offer 3",
+          description: "TODO: offer 3 description",
+          icon: "stars",
+        },
       ],
       valuesEyebrow: "Brand Belief",
       valuesHeading: "TODO: values heading",
@@ -179,7 +205,8 @@ export const businessContent: BusinessContent = {
         "Follow these quick steps to place your order, pay securely and confirm delivery with ease.",
       newCollectionEyebrow: "New Arrivals",
       newCollectionHeading: "New Arrivals",
-      newCollectionDescription: "The latest additions to the Jenwear collection.",
+      newCollectionDescription:
+        "The latest additions to the Jenwear collection.",
       newCollectionCta: "Shop New Arrivals",
     },
     contact: {
@@ -190,25 +217,32 @@ export const businessContent: BusinessContent = {
       shopCta: "Shop the Collection",
       faqEyebrow: "Frequently Asked",
       faqHeading: "Questions we answer before you order",
-      faqDescription: "Everything from product selection to payment and delivery is clarified upfront so shopping stays simple.",
-      enquiryFailure: "We couldn’t send your enquiry right now. Please try again or contact us on WhatsApp.",
+      faqDescription:
+        "Everything from product selection to payment and delivery is clarified upfront so shopping stays simple.",
+      enquiryFailure:
+        "We couldn’t send your enquiry right now. Please try again or contact us on WhatsApp.",
     },
     services: {
-      newArrivalsHint: "You are viewing the newest additions. Combine the New Arrivals view with category filters or search.",
-      categoryHint: "Move through the collection by category and search directly for the products you want.",
+      newArrivalsHint:
+        "You are viewing the newest additions. Combine the New Arrivals view with category filters or search.",
+      categoryHint:
+        "Move through the collection by category and search directly for the products you want.",
       collectionDescriptionFallback: "Explore this collection.",
     },
     sale: {
       title: "Current offers",
-      description: "Shop in-stock products currently available at a reduced price.",
+      description:
+        "Shop in-stock products currently available at a reduced price.",
       emptyTitle: "No sale products are available right now.",
       emptyDescription: "Please check back soon for the next offers.",
     },
     checkoutSuccess: {
       heading: "Payment completed successfully",
-      description: "Your Paystack payment has been submitted and your order details are now on record.",
+      description:
+        "Your Paystack payment has been submitted and your order details are now on record.",
       thankYou: "Thank you for shopping with Jenwear.",
-      followUp: "Keep your payment reference for follow-up if needed. We will use your delivery details to process the order.",
+      followUp:
+        "Keep your payment reference for follow-up if needed. We will use your delivery details to process the order.",
     },
     product: {
       categoryFallback: "Uncategorized",
@@ -216,10 +250,13 @@ export const businessContent: BusinessContent = {
       qualityTitle: "Quality",
       qualityText: "Selected to deliver a finish that fits the Jenwear style.",
       checkoutTitle: "Checkout and delivery flow",
-      checkoutText: "Add this item to cart, complete secure checkout, and confirm delivery details on the website.",
+      checkoutText:
+        "Add this item to cart, complete secure checkout, and confirm delivery details on the website.",
       helpTitle: "Need product help?",
-      helpText: "Use the WhatsApp button or contact page if you want help before placing your order.",
-      orderMessage: (productName: string) => `Hello, I would like to order ${productName} from Jenwear.`,
+      helpText:
+        "Use the WhatsApp button or contact page if you want help before placing your order.",
+      orderMessage: (productName: string) =>
+        `Hello, I would like to order ${productName} from Jenwear.`,
     },
   },
 };

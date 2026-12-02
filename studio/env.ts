@@ -14,7 +14,9 @@ export function getStudioProject() {
   }
 
   if (!dataset || dataset.startsWith('TODO')) {
-    throw new Error('SANITY_STUDIO_DATASET is not set. Copy studio/.env.example to studio/.env and add the dataset name.')
+    throw new Error(
+      'SANITY_STUDIO_DATASET is not set. Copy studio/.env.example to studio/.env and add the dataset name.',
+    )
   }
 
   return {projectId, dataset}

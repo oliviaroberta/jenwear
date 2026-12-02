@@ -56,7 +56,8 @@ function GalleryVideoPreview({
 export function GalleryPage() {
   const [items, setItems] = useState<GalleryItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [activeMediaFilter, setActiveMediaFilter] = useState<MediaFilter>("All");
+  const [activeMediaFilter, setActiveMediaFilter] =
+    useState<MediaFilter>("All");
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const { reviews } = useReviewData();
@@ -83,7 +84,10 @@ export function GalleryPage() {
     const seen = new Set<string>();
     return items
       .filter((item) => item.categoryName)
-      .map((item) => ({ name: item.categoryName!, slug: item.categorySlug || item.categoryName! }))
+      .map((item) => ({
+        name: item.categoryName!,
+        slug: item.categorySlug || item.categoryName!,
+      }))
       .filter((item) => {
         const key = item.slug.trim().toLowerCase();
         if (seen.has(key)) return false;
@@ -104,7 +108,9 @@ export function GalleryPage() {
       const matchesCategory =
         activeCategory === "All"
           ? true
-          : (item.categorySlug || item.categoryName || "").trim().toLowerCase() === activeCategory.trim().toLowerCase();
+          : (item.categorySlug || item.categoryName || "")
+              .trim()
+              .toLowerCase() === activeCategory.trim().toLowerCase();
 
       return matchesMedia && matchesCategory;
     });
@@ -135,23 +141,25 @@ export function GalleryPage() {
           <div className="rounded-card border border-border bg-surface p-6 shadow-card sm:p-8">
             <div className="flex flex-col gap-6">
               <div className="flex flex-wrap gap-3">
-                {(["All", "Images", "Videos"] as MediaFilter[]).map((filter) => {
-                  const active = filter === activeMediaFilter;
-                  return (
-                    <button
-                      key={filter}
-                      type="button"
-                      onClick={() => setActiveMediaFilter(filter)}
-                      className={`rounded-full border px-5 py-3 text-sm font-semibold transition-all duration-200 ${
-                        active
-                          ? "border-primary bg-primary text-primary-foreground shadow-card"
-                          : "border-primary/40 bg-primary/12 text-foreground shadow-card/30 hover:-translate-y-1 hover:border-accent hover:bg-primary hover:text-primary-foreground hover:shadow-hover"
-                      }`}
-                    >
-                      {filter}
-                    </button>
-                  );
-                })}
+                {(["All", "Images", "Videos"] as MediaFilter[]).map(
+                  (filter) => {
+                    const active = filter === activeMediaFilter;
+                    return (
+                      <button
+                        key={filter}
+                        type="button"
+                        onClick={() => setActiveMediaFilter(filter)}
+                        className={`rounded-full border px-5 py-3 text-sm font-semibold transition-all duration-200 ${
+                          active
+                            ? "border-primary bg-primary text-primary-foreground shadow-card"
+                            : "border-primary/40 bg-primary/12 text-foreground shadow-card/30 hover:-translate-y-1 hover:border-accent hover:bg-primary hover:text-primary-foreground hover:shadow-hover"
+                        }`}
+                      >
+                        {filter}
+                      </button>
+                    );
+                  },
+                )}
               </div>
 
               {categoryOptions.length > 0 ? (
@@ -237,25 +245,41 @@ export function GalleryPage() {
 
                     <div className="flex flex-1 flex-col p-4">
                       <p className="eyebrow">{item.mediaType}</p>
-                      <h2 className="mt-2 text-lg text-foreground">{item.title}</h2>
+                      <h2 className="mt-2 text-lg text-foreground">
+                        {item.title}
+                      </h2>
                       {item.caption ? (
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.caption}</p>
+                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                          {item.caption}
+                        </p>
                       ) : null}
 
                       <div className="mt-3 flex flex-wrap gap-3 text-sm text-muted-foreground">
-                        {item.customerName ? <span>{item.customerName}</span> : null}
-                        {item.categoryName ? <span>{item.categoryName}</span> : null}
-                        {item.productName ? <span>{item.productName}</span> : null}
+                        {item.customerName ? (
+                          <span>{item.customerName}</span>
+                        ) : null}
+                        {item.categoryName ? (
+                          <span>{item.categoryName}</span>
+                        ) : null}
+                        {item.productName ? (
+                          <span>{item.productName}</span>
+                        ) : null}
                       </div>
 
                       <div className="mt-auto flex flex-wrap gap-4 pt-4">
                         {item.categoryName ? (
-                          <TextLink to={`/services?category=${encodeURIComponent(item.categoryName)}`} className="text-xs">
+                          <TextLink
+                            to={`/services?category=${encodeURIComponent(item.categoryName)}`}
+                            className="text-xs"
+                          >
                             Shop {item.categoryName}
                           </TextLink>
                         ) : null}
                         {item.productId ? (
-                          <TextLink to={`/services/${item.productId}`} className="text-xs">
+                          <TextLink
+                            to={`/services/${item.productId}`}
+                            className="text-xs"
+                          >
                             View product
                           </TextLink>
                         ) : null}

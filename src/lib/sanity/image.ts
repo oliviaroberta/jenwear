@@ -1,5 +1,5 @@
 import { createImageUrlBuilder } from "@sanity/image-url";
-import {sanityConfig} from "./client";
+import { sanityConfig } from "./client";
 
 const builder = createImageUrlBuilder({
   projectId: sanityConfig.projectId,
