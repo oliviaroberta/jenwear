@@ -18,11 +18,11 @@
   // Non-secret production values. Secrets are NOT stored here: use `npx wrangler secret put <NAME>`.
   // Replace every TODO before deploying. The Worker refuses to run API calls while a value is TODO.
   "vars": {
-    "VITE_SANITY_PROJECT_ID": "TODO_sanity_project_id",
+    "VITE_SANITY_PROJECT_ID": "4f7lkf65",
     "VITE_SANITY_DATASET": "production",
     "VITE_SANITY_API_VERSION": "2026-08-10",
     "SITE_URL": "TODO_https://your-production-domain",
-    "AIRTABLE_BASE_ID": "TODO_airtable_base_id",
+    "AIRTABLE_BASE_ID": "appS6uKeGVNYzaCuc",
     "AIRTABLE_TABLE_NAME": "Orders",
     "AIRTABLE_ENQUIRIES_TABLE_NAME": "Enquiries",
     "DEV_LOGGING": "false",

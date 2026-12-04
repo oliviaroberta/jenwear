@@ -57,7 +57,7 @@ function RouteMeta() {
     const absoluteUrl = (value: string) =>
       new URL(value, window.location.origin).toString();
     const canonicalUrl = absoluteUrl(location.pathname);
-    const brandImage = absoluteUrl(businessConfig.logo);
+    const brandImage = absoluteUrl(businessConfig.ogImage);
 
     const ensureMeta = (selector: string, attrs: Record<string, string>) => {
       let element = document.head.querySelector(
@@ -96,7 +96,7 @@ function RouteMeta() {
     );
     ensureMeta('meta[name="theme-color"]', {
       name: "theme-color",
-    }).setAttribute("content", theme.colors.primary);
+    }).setAttribute("content", theme.colors.background);
     ensureMeta('meta[property="og:site_name"]', {
       property: "og:site_name",
     }).setAttribute("content", businessConfig.businessName);
@@ -132,17 +132,7 @@ function RouteMeta() {
       "href",
       canonicalUrl,
     );
-    ensureLink('link[rel="icon"]', {
-      rel: "icon",
-      type: "image/png",
-    }).setAttribute("href", businessConfig.logo);
-    ensureLink('link[rel="shortcut icon"]', {
-      rel: "shortcut icon",
-      type: "image/png",
-    }).setAttribute("href", businessConfig.logo);
-    ensureLink('link[rel="apple-touch-icon"]', {
-      rel: "apple-touch-icon",
-    }).setAttribute("href", businessConfig.logo);
+    // Favicons and app icons are static tags in index.html (they never change per route).
   }, [location.pathname]);
 
   return null;

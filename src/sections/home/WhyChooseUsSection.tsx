@@ -19,7 +19,7 @@ export function WhyChooseUsSection({ tone = "dark" }: { tone?: SectionTone }) {
 
   return (
     <section
-      className={`border-y border-border ${tone === "light" ? "bg-surface/60" : "bg-background"}`}
+      className={`border-y border-border ${tone === "light" ? "bg-secondary" : "bg-background"}`}
     >
       <div className="container-page py-16 sm:py-20 lg:py-24">
         <SectionHeading

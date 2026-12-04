@@ -91,7 +91,14 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
         }`}
       >
         <div className="flex items-center justify-between border-b border-border px-6 py-5">
-          <span className="font-heading text-lg">
+          <span className="flex items-center gap-3 font-heading text-lg">
+            <img
+              src={businessConfig.logo}
+              alt={businessConfig.businessName}
+              width={36}
+              height={36}
+              className="h-9 w-auto object-contain"
+            />
             {businessConfig.businessName}
           </span>
           <button

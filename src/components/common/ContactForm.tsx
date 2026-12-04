@@ -66,7 +66,7 @@ function validate(values: Fields): Errors {
 }
 
 const fieldClass =
-  "w-full rounded-button border bg-surface px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 transition-colors focus:border-primary focus:outline-none md:text-sm";
+  "w-full rounded-button border bg-surface px-4 py-3 text-base text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary focus:outline-none md:text-sm";
 
 /** Frontend-only contact form. No backend is connected by design. */
 export function ContactForm() {
@@ -209,7 +209,7 @@ export function ContactForm() {
             aria-describedby={
               errors[field.key] ? `${field.key}-error` : undefined
             }
-            className={`${fieldClass} ${errors[field.key] ? "border-destructive" : "border-border"}`}
+            className={`${fieldClass} ${errors[field.key] ? "border-destructive" : "border-input"}`}
           />
           {errors[field.key] ? (
             <p
@@ -239,7 +239,7 @@ export function ContactForm() {
           onChange={(event) => update("message", event.target.value)}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : undefined}
-          className={`${fieldClass} resize-y ${errors.message ? "border-destructive" : "border-border"}`}
+          className={`${fieldClass} resize-y ${errors.message ? "border-destructive" : "border-input"}`}
         />
         {errors.message ? (
           <p
@@ -258,8 +258,8 @@ export function ContactForm() {
 
       <p aria-live="polite" className="min-h-5 text-xs text-muted-foreground">
         {sentMessage ? (
-          <span className="inline-flex items-center gap-2 text-foreground">
-            <Check className="h-4 w-4 text-accent" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 text-success">
+            <Check className="h-4 w-4 text-success" aria-hidden="true" />
             {sentMessage}
           </span>
         ) : submitError ? (

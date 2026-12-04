@@ -19,7 +19,7 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <header
-      className={`border-b border-border ${tone === "light" ? "bg-surface/60" : "bg-background"}`}
+      className={`border-b border-border ${tone === "light" ? "bg-secondary" : "bg-background"}`}
     >
       <div
         className={`container-page ${compact ? "py-8 sm:py-9 lg:py-10" : "py-16 sm:py-20 lg:py-24"}`}

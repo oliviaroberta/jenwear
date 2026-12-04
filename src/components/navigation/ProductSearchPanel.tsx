@@ -170,12 +170,12 @@ export function ProductSearchPanel({
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
                             {product.onSale ? (
-                              <span className="inline-flex rounded-full border border-primary/30 bg-surface/94 px-2.5 py-0.5 text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-foreground">
+                              <span className="inline-flex rounded-full bg-foreground px-2.5 py-0.5 text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-primary-foreground">
                                 Sale
                               </span>
                             ) : null}
                             {product.newArrival ? (
-                              <span className="inline-flex rounded-full bg-foreground px-2.5 py-0.5 text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-primary-foreground">
+                              <span className="inline-flex rounded-full border border-foreground bg-background px-2.5 py-0.5 text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-foreground">
                                 New
                               </span>
                             ) : null}

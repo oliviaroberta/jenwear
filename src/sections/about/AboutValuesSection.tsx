@@ -5,7 +5,7 @@ export function AboutValuesSection() {
   const copy = businessContent.copy.about;
 
   return (
-    <section className="border-y border-border bg-surface/60">
+    <section className="border-y border-border">
       <div className="container-page py-16 sm:py-20 lg:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <FadeIn>

@@ -140,7 +140,7 @@ export function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-surface/60">
+      <section>
         <div className="container-page py-16 sm:py-20 lg:py-24">
           {!hasAnyProducts ? (
             <div>

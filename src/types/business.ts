@@ -17,7 +17,12 @@ export type CallToAction = {
 export type BusinessConfig = {
   businessName: string;
   tagline: string;
+  /** Black logo mark, for light backgrounds. */
   logo: string;
+  /** White logo mark, for dark backgrounds. */
+  logoOnDark: string;
+  /** Social share image path, 1200x630. */
+  ogImage: string;
   phone: string;
   whatsapp: string;
   email: string;
@@ -41,15 +46,44 @@ export type BusinessConfig = {
 
 export type ThemeConfig = {
   colors: {
-    primary: string;
-    primaryForeground: string;
-    secondary: string;
-    accent: string;
+    /** Page background. */
     background: string;
+    /** Cards, image panels and muted surfaces. */
     surface: string;
+    /** Alternate section background (cream). */
+    secondary: string;
+    /** Image placeholders and image panels (nude). */
+    nude: string;
+    /** Main text colour. */
     text: string;
+    /** Primary buttons: background. */
+    primary: string;
+    /** Primary buttons: text. */
+    primaryForeground: string;
+    /** Primary button hover background. */
+    primaryHover: string;
+    /** Secondary text. */
     mutedText: string;
+    /** Decorative accent: thin lines, active underline, small icons, badges. */
+    accent: string;
+    /** Accent text: links, eyebrow labels. */
+    accentText: string;
+    /** Dividers and card borders. */
     border: string;
+    /** Form field borders. */
+    input: string;
+    /** Focus rings. */
+    ring: string;
+    /** Footer background. */
+    footer: string;
+    /** Footer text. */
+    footerForeground: string;
+    /** Footer muted text. */
+    footerMuted: string;
+    /** Errors and validation messages. */
+    destructive: string;
+    /** Success confirmations. */
+    success: string;
   };
   fonts: {
     heading: string;

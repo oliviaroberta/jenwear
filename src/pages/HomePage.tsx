@@ -23,7 +23,7 @@ export function HomePage() {
     { label: "Instagram", href: config.socialLinks.instagram, Icon: Instagram },
     { label: "TikTok", href: config.socialLinks.tiktok, Icon: Music2 },
   ].filter((item) => Boolean(item.href));
-  const sectionTones: SectionTone[] = ["light", "dark"];
+  const sectionTones: SectionTone[] = ["dark", "dark"];
   let sectionIndex = 0;
   const nextTone = (): SectionTone => {
     const tone = sectionTones[sectionIndex % 2] ?? "light";
@@ -43,9 +43,9 @@ export function HomePage() {
   const categoriesTone = hasCategories ? nextTone() : "light";
   const newCollectionTone = hasNewCollection ? nextTone() : "light";
   const featuredTone = hasFeaturedProducts ? nextTone() : "light";
-  const whyTone = nextTone();
+  const whyTone: SectionTone = "light";
   const reviewsTone = hasReviews ? nextTone() : "light";
-  const howToOrderTone = nextTone();
+  const howToOrderTone: SectionTone = "light";
 
   return (
     <>

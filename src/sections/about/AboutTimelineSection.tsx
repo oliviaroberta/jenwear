@@ -23,7 +23,8 @@ export function AboutTimelineSection() {
   const copy = businessContent.copy.about;
 
   return (
-    <section className="container-page py-16 sm:py-20 lg:py-24">
+    <section className="bg-secondary">
+      <div className="container-page py-16 sm:py-20 lg:py-24">
       <SectionHeading eyebrow={copy.offersEyebrow} title={copy.offersHeading} />
 
       <ul className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-5">
@@ -37,7 +38,7 @@ export function AboutTimelineSection() {
               delay={index * 70}
               className="rounded-card border border-border bg-surface p-6 shadow-card"
             >
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-accent">
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-nude text-accent">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="mt-5 text-lg leading-tight text-foreground">
@@ -50,6 +51,7 @@ export function AboutTimelineSection() {
           );
         })}
       </ul>
+      </div>
     </section>
   );
 }

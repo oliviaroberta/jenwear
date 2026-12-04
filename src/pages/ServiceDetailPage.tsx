@@ -226,7 +226,7 @@ export function ServiceDetailPage() {
       </section>
 
       {related.length > 0 ? (
-        <section className="border-t border-border bg-surface/60">
+        <section className="border-t border-border">
           <div className="container-page py-16 sm:py-20">
             <div className="flex items-end justify-between gap-6">
               <div>

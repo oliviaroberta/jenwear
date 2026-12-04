@@ -7,7 +7,7 @@ export function AboutWhySection() {
   const copy = businessContent.copy.about;
 
   return (
-    <section className="border-t border-border bg-surface/60">
+    <section className="border-t border-border">
       <div className="container-page py-16 sm:py-20 lg:py-24">
         <SectionHeading eyebrow={copy.whyEyebrow} title={copy.whyHeading} />
 

@@ -72,9 +72,10 @@ export function Navbar() {
               >
                 <img
                   src={businessConfig.logo}
-                  alt=""
-                  aria-hidden="true"
-                  className="h-12 w-12 object-contain sm:h-14 sm:w-14"
+                  alt={businessConfig.businessName}
+                  width={56}
+                  height={56}
+                  className="h-12 w-auto object-contain sm:h-14"
                 />
                 <span className="flex flex-col leading-none">
                   <span className="whitespace-nowrap font-heading text-lg tracking-tight sm:text-2xl">
@@ -100,7 +101,7 @@ export function Navbar() {
                       >
                         <button
                           type="button"
-                          className={`relative inline-flex items-center gap-2 pb-1 text-sm font-medium tracking-wide transition-all duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:bg-primary after:transition-transform after:duration-200 hover:-translate-y-0.5 hover:text-primary ${
+                          className={`relative inline-flex items-center gap-2 pb-1 text-sm font-medium tracking-wide transition-all duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:bg-accent after:transition-transform after:duration-200 hover:-translate-y-0.5 hover:text-primary ${
                             location.pathname === "/services"
                               ? "text-primary after:scale-x-100"
                               : "text-foreground after:scale-x-0"
@@ -147,7 +148,7 @@ export function Navbar() {
                           to={item.path}
                           end={item.path === "/"}
                           className={({ isActive }) =>
-                            `relative pb-1 text-sm font-medium tracking-wide transition-all duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:bg-primary after:transition-transform after:duration-200 hover:-translate-y-0.5 hover:text-primary ${
+                            `relative pb-1 text-sm font-medium tracking-wide transition-all duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:bg-accent after:transition-transform after:duration-200 hover:-translate-y-0.5 hover:text-primary ${
                               isActive
                                 ? "text-primary after:scale-x-100"
                                 : "text-foreground after:scale-x-0"

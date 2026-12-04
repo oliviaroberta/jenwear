@@ -9,8 +9,13 @@ import type { BusinessConfig } from "@/types/business";
 export const businessConfig: BusinessConfig = {
   businessName: "Jenwear",
   tagline: "TODO: Jenwear tagline",
-  // Placeholder image. Replace with the Jenwear logo in public/ or src/assets/.
-  logo: "/placeholders/logo.svg",
+  // The one place the logo is set. Files live in public/brand/.
+  // logo: black mark, for white and light backgrounds (navbar, mobile menu, about).
+  logo: "/brand/jenwear-mark-black.png",
+  // logoOnDark: white mark, for black or dark backgrounds.
+  logoOnDark: "/brand/jenwear-mark-white.png",
+  // Social share image (Open Graph and Twitter). Must be 1200x630.
+  ogImage: "/brand/og-image.png",
   phone: "TODO: phone number(s), separated by /",
   whatsapp: "TODO: WhatsApp number in international format, e.g. 233XXXXXXXXX",
   email: "TODO: contact email",

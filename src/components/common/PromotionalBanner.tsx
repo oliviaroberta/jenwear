@@ -8,7 +8,7 @@ export function PromotionalBanner({
 }) {
   return (
     <section className="container-page py-12 sm:py-16">
-      <div className="relative overflow-hidden rounded-card border border-border bg-secondary/20">
+      <div className="relative overflow-hidden rounded-card border border-border bg-nude">
         {promotion.backgroundImage ? (
           <img
             src={promotion.backgroundImage}

@@ -136,7 +136,7 @@ export function GalleryPage() {
         </div>
       </header>
 
-      <section className="bg-surface/60">
+      <section>
         <div className="container-page py-16 sm:py-20 lg:py-24">
           <div className="rounded-card border border-border bg-surface p-6 shadow-card sm:p-8">
             <div className="flex flex-col gap-6">
@@ -224,7 +224,7 @@ export function GalleryPage() {
                               label={item.video.accessibilityLabel}
                             />
                           ) : (
-                            <div className="aspect-[4/4.35] w-full bg-secondary/40" />
+                            <div className="aspect-[4/4.35] w-full bg-nude" />
                           )
                         ) : item.image ? (
                           <img

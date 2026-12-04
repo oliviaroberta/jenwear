@@ -45,7 +45,7 @@ export function ServiceCard({
             <div className="absolute left-3 top-3 flex flex-col gap-1.5">
               {service.onSale ? (
                 <span
-                  className={`inline-flex rounded-full border border-primary/30 bg-surface/94 font-semibold uppercase tracking-[0.18em] text-foreground ${
+                  className={`inline-flex rounded-full bg-foreground font-semibold uppercase tracking-[0.18em] text-primary-foreground ${
                     compact
                       ? "px-2.5 py-0.5 text-[0.55rem]"
                       : "px-3 py-1 text-[0.65rem]"
@@ -56,7 +56,7 @@ export function ServiceCard({
               ) : null}
               {service.newArrival ? (
                 <span
-                  className={`inline-flex rounded-full bg-foreground font-semibold uppercase tracking-[0.18em] text-primary-foreground ${
+                  className={`inline-flex rounded-full border border-foreground bg-background font-semibold uppercase tracking-[0.18em] text-foreground ${
                     compact
                       ? "px-2.5 py-0.5 text-[0.55rem]"
                       : "px-3 py-1 text-[0.65rem]"
@@ -80,7 +80,7 @@ export function ServiceCard({
             } ${
               added
                 ? "border-primary bg-primary text-primary-foreground shadow-hover"
-                : "border-white/70 bg-white/92 text-foreground hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-hover"
+                : "border-border bg-surface/92 text-foreground hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-hover"
             }`}
           >
             {added ? (

@@ -19,7 +19,7 @@ export function SalePage() {
         stylizedTitle
       />
 
-      <section className="bg-surface/60">
+      <section>
         <div className="container-page py-16 sm:py-20 lg:py-24">
           {saleProducts.length === 0 ? (
             <EmptyState

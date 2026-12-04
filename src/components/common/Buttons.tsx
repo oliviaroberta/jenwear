@@ -73,7 +73,7 @@ export function PrimaryButton({ className, fullWidth, ...props }: BaseProps) {
       {...props}
       className={cn(
         base,
-        "bg-primary text-primary-foreground shadow-card hover:-translate-y-0.5 hover:bg-accent hover:shadow-hover",
+        "bg-primary text-primary-foreground shadow-card hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-hover",
         fullWidth && "w-full",
         className,
       )}
@@ -87,7 +87,7 @@ export function SecondaryButton({ className, fullWidth, ...props }: BaseProps) {
       {...props}
       className={cn(
         base,
-        "border border-primary/40 bg-surface text-foreground shadow-card/30 hover:-translate-y-0.5 hover:border-primary hover:bg-secondary hover:shadow-card",
+        "border border-primary bg-transparent text-foreground hover:-translate-y-0.5 hover:bg-secondary",
         fullWidth && "w-full",
         className,
       )}
@@ -100,7 +100,7 @@ export function TextLink({ className, children, ...props }: BaseProps) {
     <Shell
       {...props}
       className={cn(
-        "group inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 transition-all duration-200 hover:translate-x-0.5 hover:text-accent",
+        "group inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 transition-all duration-200 hover:translate-x-0.5 hover:text-accent-text",
         className,
       )}
     >

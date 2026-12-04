@@ -9,12 +9,8 @@ export default defineCliConfig({
     dataset,
   },
   deployment: {
-    /**
-     * Enable auto-updates for studios.
-     * Learn more at https://www.sanity.io/docs/studio/latest-version-of-sanity#k47faf43faf56
-     *
-     * No appId is set here. Run `npx sanity deploy` once for Jenwear and the CLI will create a new studio app.
-     */
+
+    appId: 'huy88u5py4mwq319pdq3o7t4',
     autoUpdates: true,
   },
 })

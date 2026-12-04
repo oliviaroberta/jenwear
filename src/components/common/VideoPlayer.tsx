@@ -153,7 +153,7 @@ export function VideoPlayer({
         <button
           type="button"
           onClick={() => setCanLoad(true)}
-          className="group relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden bg-secondary/30"
+          className="group relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden bg-nude"
           aria-label={`Play ${video.title || video.accessibilityLabel}`}
         >
           {video.posterImage ? (
@@ -184,7 +184,7 @@ export function VideoPlayer({
           poster={video.posterImage}
           aria-label={video.accessibilityLabel}
           className={cn(
-            "aspect-[4/5] w-full bg-black object-cover",
+            "aspect-[4/5] w-full bg-foreground object-cover",
             videoClassName,
           )}
           onCanPlay={() => {

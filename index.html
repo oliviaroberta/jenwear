@@ -4,12 +4,34 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- TODO: add the Jenwear brand font <link> here once chosen (see src/business/theme.ts). -->
-    <!-- TODO: Jenwear meta description and social share (og:) tags. Route-level tags are set in src/App.tsx. -->
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <!-- TODO: replace favicon.svg with the Jenwear logo mark. -->
-    <meta name="theme-color" content="#6B6B6B" />
-    <!-- TODO: keep in sync with theme.colors.primary in src/business/theme.ts. -->
+
+    <!-- Favicons and app icons. Generated from public/brand/jenwear-logo-white.PNG. -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <!-- Keep theme-color in sync with theme.colors.background in src/business/theme.ts (App.tsx sets it per route). -->
+
     <title>Jenwear</title>
+    <meta name="description" content="Shop Jenwear online." />
+
+    <!-- Social share tags. Crawlers do not run JavaScript, so these must be absolute URLs.
+         TODO: replace https://TODO-your-domain with the production domain (same as SITE_URL). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jenwear" />
+    <meta property="og:title" content="Jenwear" />
+    <meta property="og:description" content="Shop Jenwear online." />
+    <meta property="og:image" content="https://TODO-your-domain/brand/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Jenwear" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Jenwear" />
+    <meta name="twitter:description" content="Shop Jenwear online." />
+    <meta name="twitter:image" content="https://TODO-your-domain/brand/og-image.png" />
+    <meta name="twitter:image:alt" content="Jenwear" />
   </head>
   <body>
     <div id="root"></div>

@@ -13,7 +13,7 @@ export function CartButton({ className = "" }: { className?: string }) {
     >
       <ShoppingBag className="h-5 w-5" aria-hidden="true" />
       {itemCount > 0 ? (
-        <span className="absolute -right-1.5 -top-1.5 inline-flex min-w-5 items-center justify-center rounded-full bg-accent px-1.5 py-0.5 text-[0.65rem] font-semibold text-primary-foreground">
+        <span className="absolute -right-1.5 -top-1.5 inline-flex min-w-5 items-center justify-center rounded-full bg-accent px-1.5 py-0.5 text-[0.65rem] font-semibold text-foreground">
           {itemCount}
         </span>
       ) : null}

@@ -16,7 +16,7 @@ export function ContactDetailsSection() {
   ].filter((item) => Boolean(item.value));
 
   return (
-    <section className="bg-surface/60">
+    <section>
       <div className="container-page py-16 sm:py-20 lg:py-24">
         <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
           <div>

@@ -19,7 +19,7 @@ export function AboutHeroSection() {
           </FadeIn>
 
           <FadeIn>
-            <div className="overflow-hidden rounded-image border border-border bg-surface shadow-card">
+            <div className="overflow-hidden rounded-image border border-border bg-nude shadow-card">
               <img
                 src={businessContent.hero.image}
                 alt={copy.heroImageAlt}

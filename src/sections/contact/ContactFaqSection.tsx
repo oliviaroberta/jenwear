@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/common/SectionHeading";
 export function ContactFaqSection() {
   return (
     <>
-      <section className="border-t border-border bg-secondary/20">
+      <section className="border-t border-border">
         <div className="container-page py-16 sm:py-20 lg:py-24">
           <SectionHeading
             eyebrow={businessContent.copy.contact.faqEyebrow}
