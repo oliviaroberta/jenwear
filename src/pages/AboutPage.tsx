@@ -1,13 +1,15 @@
+import { AboutBrandStatementSection } from "@/sections/about/AboutBrandStatementSection";
+import { AboutCtaSection } from "@/sections/about/AboutCtaSection";
+import { AboutStandForSection } from "@/sections/about/AboutStandForSection";
 import { AboutStorySection } from "@/sections/about/AboutStorySection";
-import { AboutTimelineSection } from "@/sections/about/AboutTimelineSection";
-import { AboutValuesSection } from "@/sections/about/AboutValuesSection";
 
 export function AboutPage() {
   return (
     <>
       <AboutStorySection />
-      <AboutValuesSection />
-      <AboutTimelineSection />
+      <AboutBrandStatementSection />
+      <AboutStandForSection />
+      <AboutCtaSection />
     </>
   );
 }

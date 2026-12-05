@@ -74,11 +74,13 @@ export function CheckoutPage() {
 
       const checkoutRequestItems = items.map((item) => ({
         id: item.product.id,
+        ...(item.size ? { size: item.size } : {}),
         quantity: item.quantity,
       }));
 
       const checkoutSummaryItems = items.map((item) => ({
         id: item.product.id,
+        ...(item.size ? { size: item.size } : {}),
         name: item.product.name,
         quantity: item.quantity,
         amount: item.product.amount,
@@ -169,41 +171,41 @@ export function CheckoutPage() {
           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
             <div className="rounded-card border border-border bg-surface p-6 shadow-card sm:p-8">
               <div className="grid gap-5 sm:grid-cols-2">
-                <label className="space-y-2 text-sm font-medium text-foreground">
+                <label className="space-y-2 text-xs font-medium uppercase tracking-[0.12em] text-foreground">
                   <span>First name</span>
                   <input
                     value={values.firstName}
                     onChange={(event) =>
                       onChange("firstName", event.target.value)
                     }
-                    className="w-full rounded-button border border-border bg-background px-4 py-3 text-base text-foreground focus:border-primary focus:outline-none md:text-sm"
+                    className="w-full rounded-button border border-input bg-background px-4 py-3 text-base text-foreground focus:border-ring focus:outline-none md:text-sm"
                   />
                 </label>
-                <label className="space-y-2 text-sm font-medium text-foreground">
+                <label className="space-y-2 text-xs font-medium uppercase tracking-[0.12em] text-foreground">
                   <span>Last name</span>
                   <input
                     value={values.lastName}
                     onChange={(event) =>
                       onChange("lastName", event.target.value)
                     }
-                    className="w-full rounded-button border border-border bg-background px-4 py-3 text-base text-foreground focus:border-primary focus:outline-none md:text-sm"
+                    className="w-full rounded-button border border-input bg-background px-4 py-3 text-base text-foreground focus:border-ring focus:outline-none md:text-sm"
                   />
                 </label>
-                <label className="space-y-2 text-sm font-medium text-foreground">
+                <label className="space-y-2 text-xs font-medium uppercase tracking-[0.12em] text-foreground">
                   <span>Email</span>
                   <input
                     type="email"
                     value={values.email}
                     onChange={(event) => onChange("email", event.target.value)}
-                    className="w-full rounded-button border border-border bg-background px-4 py-3 text-base text-foreground focus:border-primary focus:outline-none md:text-sm"
+                    className="w-full rounded-button border border-input bg-background px-4 py-3 text-base text-foreground focus:border-ring focus:outline-none md:text-sm"
                   />
                 </label>
-                <label className="space-y-2 text-sm font-medium text-foreground">
+                <label className="space-y-2 text-xs font-medium uppercase tracking-[0.12em] text-foreground">
                   <span>Phone</span>
                   <input
                     value={values.phone}
                     onChange={(event) => onChange("phone", event.target.value)}
-                    className="w-full rounded-button border border-border bg-background px-4 py-3 text-base text-foreground focus:border-primary focus:outline-none md:text-sm"
+                    className="w-full rounded-button border border-input bg-background px-4 py-3 text-base text-foreground focus:border-ring focus:outline-none md:text-sm"
                   />
                 </label>
                 <label className="space-y-2 text-sm font-medium text-foreground sm:col-span-2">
@@ -213,7 +215,7 @@ export function CheckoutPage() {
                     onChange={(event) =>
                       onChange("address", event.target.value)
                     }
-                    className="w-full rounded-button border border-border bg-background px-4 py-3 text-base text-foreground focus:border-primary focus:outline-none md:text-sm"
+                    className="w-full rounded-button border border-input bg-background px-4 py-3 text-base text-foreground focus:border-ring focus:outline-none md:text-sm"
                   />
                 </label>
                 <label className="space-y-2 text-sm font-medium text-foreground sm:col-span-2">
@@ -221,7 +223,7 @@ export function CheckoutPage() {
                   <input
                     value={values.city}
                     onChange={(event) => onChange("city", event.target.value)}
-                    className="w-full rounded-button border border-border bg-background px-4 py-3 text-base text-foreground focus:border-primary focus:outline-none md:text-sm"
+                    className="w-full rounded-button border border-input bg-background px-4 py-3 text-base text-foreground focus:border-ring focus:outline-none md:text-sm"
                   />
                 </label>
                 <label className="space-y-2 text-sm font-medium text-foreground sm:col-span-2">
@@ -230,7 +232,7 @@ export function CheckoutPage() {
                     value={values.notes}
                     onChange={(event) => onChange("notes", event.target.value)}
                     rows={4}
-                    className="w-full rounded-card border border-border bg-background px-4 py-3 text-base text-foreground focus:border-primary focus:outline-none md:text-sm"
+                    className="w-full rounded-card border border-input bg-background px-4 py-3 text-base text-foreground focus:border-ring focus:outline-none md:text-sm"
                   />
                 </label>
               </div>
@@ -269,7 +271,7 @@ export function CheckoutPage() {
 
         {items.length === 0 ? (
           <div className="mt-8 text-center">
-            <PrimaryButton to="/services">Browse Products</PrimaryButton>
+            <PrimaryButton to="/shop">Browse Products</PrimaryButton>
           </div>
         ) : null}
       </section>

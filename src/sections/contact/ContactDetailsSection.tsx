@@ -3,17 +3,25 @@ import { PrimaryButton, SecondaryButton } from "@/components/common/Buttons";
 import { ContactForm } from "@/components/common/ContactForm";
 import { SocialLinks } from "@/components/common/SocialLinks";
 import { buildMailtoUrl, buildTelUrl } from "@/lib/site-settings";
+import { whatsappLink } from "@/lib/whatsapp";
 import { useSiteContent } from "@/store/SiteContentContext";
 
 export function ContactDetailsSection() {
   const { config } = useSiteContent();
   const phoneNumbers = config.phoneNumbers;
+  const hasWhatsApp = Boolean(config.whatsapp) && !config.whatsapp.includes("TODO");
+  // Phone, WhatsApp, email, location, hours. Any item with an empty or TODO value is hidden.
   const detailItems = [
-    { label: "Phone", value: config.phone },
+    { label: "Phone", value: config.phone, href: undefined },
+    {
+      label: "WhatsApp",
+      value: hasWhatsApp ? "Chat on WhatsApp" : "",
+      href: hasWhatsApp ? whatsappLink(undefined, config.whatsapp) : undefined,
+    },
     { label: "Email", value: config.email, href: buildMailtoUrl(config.email) },
-    { label: "Address", value: config.address, href: config.mapUrl },
-    { label: "Opening hours", value: config.openingHours },
-  ].filter((item) => Boolean(item.value));
+    { label: "Location", value: config.address, href: config.mapUrl },
+    { label: "Opening hours", value: config.openingHours, href: undefined },
+  ].filter((item) => Boolean(item.value) && !(item.value ?? "").includes("TODO"));
 
   return (
     <section>
@@ -68,7 +76,7 @@ export function ContactDetailsSection() {
             </dl>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <PrimaryButton to="/services">
+              <PrimaryButton to="/shop">
                 {businessContent.copy.contact.shopCta}
               </PrimaryButton>
               {config.mapUrl ? (
@@ -76,7 +84,7 @@ export function ContactDetailsSection() {
               ) : null}
             </div>
 
-            <SocialLinks className="mt-8" />
+            <SocialLinks className="mt-8" iconSize="h-[26px] w-[26px]" />
           </div>
 
           <div className="rounded-card border border-border bg-surface p-6 shadow-card sm:p-8">

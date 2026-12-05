@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { businessConfig, businessContent, theme } from "@/business";
 import { MainLayout } from "@/layouts/MainLayout";
 import { AboutPage } from "@/pages/AboutPage";
@@ -34,7 +34,7 @@ function RouteMeta() {
                 metaTitle: `Sale | ${businessConfig.businessName}`,
                 metaDescription: `Shop current sale products from ${businessConfig.businessName}.`,
               }
-            : location.pathname === "/gallery"
+            : location.pathname === "/client-cam"
               ? businessContent.pages.gallery
               : location.pathname === "/checkout/success"
                 ? {
@@ -45,8 +45,8 @@ function RouteMeta() {
                   ? businessContent.pages.home
                   : location.pathname === "/about"
                     ? businessContent.pages.about
-                    : location.pathname === "/services" ||
-                        location.pathname.startsWith("/services/")
+                    : location.pathname === "/shop" ||
+                        location.pathname.startsWith("/shop/")
                       ? businessContent.pages.services
                       : location.pathname === "/contact"
                         ? businessContent.pages.contact
@@ -138,6 +138,18 @@ function RouteMeta() {
   return null;
 }
 
+/** Old /services URLs redirect to /shop, keeping any path segment and query string (filters, search). */
+function LegacyRedirect() {
+  const { serviceId } = useParams();
+  const { search } = useLocation();
+  return (
+    <Navigate
+      to={`/shop${serviceId ? `/${serviceId}` : ""}${search}`}
+      replace
+    />
+  );
+}
+
 export function App() {
   return (
     <>
@@ -147,9 +159,13 @@ export function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/sale" element={<SalePage />} />
-          <Route path="/gallery" element={<GalleryPage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
+          <Route path="/client-cam" element={<GalleryPage />} />
+          <Route path="/gallery" element={<Navigate to="/client-cam" replace />} />
+          <Route path="/shop" element={<ServicesPage />} />
+          <Route path="/shop/:serviceId" element={<ServiceDetailPage />} />
+          <Route path="/services" element={<LegacyRedirect />} />
+          <Route path="/new-in" element={<Navigate to="/shop" replace />} />
+          <Route path="/services/:serviceId" element={<LegacyRedirect />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/checkout/success" element={<CheckoutSuccessPage />} />

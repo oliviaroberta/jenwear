@@ -20,7 +20,7 @@ export function CartSummary({
       <ul className="mt-6 space-y-4">
         {items.map((item) => (
           <li
-            key={item.product.id}
+            key={item.key}
             className="flex items-start gap-4 border-b border-border pb-4 last:border-b-0 last:pb-0"
           >
             <img
@@ -30,6 +30,7 @@ export function CartSummary({
             />
             <div className="min-w-0 flex-1">
               <p className="font-medium text-foreground">{item.product.name}</p>
+              {item.size ? <p className="mt-1 text-xs uppercase tracking-[0.12em] text-muted-foreground">Size {item.size}</p> : null}
               <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                 <span>{item.quantity} x</span>
                 {item.product.onSale && item.product.originalPrice ? (
@@ -45,17 +46,17 @@ export function CartSummary({
                     compact
                     value={item.quantity}
                     onDecrease={() =>
-                      onUpdateQuantity(item.product.id, item.quantity - 1)
+                      onUpdateQuantity(item.key, item.quantity - 1)
                     }
                     onIncrease={() =>
-                      onUpdateQuantity(item.product.id, item.quantity + 1)
+                      onUpdateQuantity(item.key, item.quantity + 1)
                     }
                     label={item.product.name}
                   />
                   {onRemoveItem ? (
                     <button
                       type="button"
-                      onClick={() => onRemoveItem(item.product.id)}
+                      onClick={() => onRemoveItem(item.key)}
                       className="inline-flex items-center gap-1 text-xs font-semibold text-foreground/75 transition-colors hover:text-destructive"
                     >
                       <Trash2 className="h-3.5 w-3.5" />

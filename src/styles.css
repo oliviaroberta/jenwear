@@ -45,10 +45,15 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-text: var(--accent-text);
   --color-nude: var(--nude);
+  --color-placeholder: var(--placeholder);
   --color-primary-hover: var(--primary-hover);
+  --color-hairline: var(--hairline);
   --color-footer: var(--footer);
   --color-footer-foreground: var(--footer-foreground);
   --color-footer-muted: var(--footer-muted);
+  --color-footer-text: var(--footer-text);
+  --color-footer-subtle: var(--footer-subtle);
+  --color-footer-divider: var(--footer-divider);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
@@ -141,13 +146,9 @@
   background: var(--background);
 }
 
-.footer-blend {
-  background: var(--footer);
-}
-
 @utility eyebrow {
-  font-size: 0.6875rem;
-  letter-spacing: 0.22em;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--color-accent-text);
   font-weight: 500;
@@ -161,4 +162,11 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Italic accent word inside a heading, e.g. "Beauty, *made* plush". Set by the <AccentText> helper. */
+@utility accent-word {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-accent-text);
 }

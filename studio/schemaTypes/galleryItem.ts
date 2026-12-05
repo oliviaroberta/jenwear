@@ -94,6 +94,12 @@ export const galleryItemType = defineType({
       description: 'Use when the media was submitted by a customer.',
     }),
     defineField({
+      name: 'instagramHandle',
+      title: 'Instagram handle',
+      type: 'string',
+      description: 'Optional. Without the @, for example "ama.styles". Shown and linked on the Client Cam.',
+    }),
+    defineField({
       name: 'featured',
       title: 'Featured',
       type: 'boolean',

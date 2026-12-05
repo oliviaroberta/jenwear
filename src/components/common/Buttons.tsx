@@ -16,7 +16,7 @@ type BaseProps = {
 };
 
 const base =
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-button px-6 py-3 text-sm font-medium tracking-wide transition-all duration-200 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-button px-7 py-3.5 text-[13px] font-semibold uppercase tracking-[0.12em] transition-all duration-200 disabled:pointer-events-none disabled:opacity-50";
 
 function Shell({
   to,
@@ -73,7 +73,7 @@ export function PrimaryButton({ className, fullWidth, ...props }: BaseProps) {
       {...props}
       className={cn(
         base,
-        "bg-primary text-primary-foreground shadow-card hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-hover",
+        "bg-primary text-primary-foreground hover:bg-primary-hover",
         fullWidth && "w-full",
         className,
       )}
@@ -87,7 +87,7 @@ export function SecondaryButton({ className, fullWidth, ...props }: BaseProps) {
       {...props}
       className={cn(
         base,
-        "border border-primary bg-transparent text-foreground hover:-translate-y-0.5 hover:bg-secondary",
+        "border border-primary bg-transparent text-primary hover:bg-primary hover:text-primary-foreground",
         fullWidth && "w-full",
         className,
       )}
@@ -100,11 +100,11 @@ export function TextLink({ className, children, ...props }: BaseProps) {
     <Shell
       {...props}
       className={cn(
-        "group inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 transition-all duration-200 hover:translate-x-0.5 hover:text-accent-text",
+        "group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-primary transition-all duration-200 hover:text-accent-text",
         className,
       )}
     >
-      <span className="border-b border-primary/40 pb-0.5 group-hover:border-accent">
+      <span className="border-b border-primary/40 pb-0.5 group-hover:border-accent-text">
         {children}
       </span>
       <ArrowRight

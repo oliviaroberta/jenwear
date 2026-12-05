@@ -30,7 +30,7 @@ export function CartPage() {
               <ul className="divide-y divide-border">
                 {items.map((item) => (
                   <li
-                    key={item.product.id}
+                    key={item.key}
                     className="grid gap-5 p-5 sm:grid-cols-[120px_1fr_auto] sm:items-center sm:p-6"
                   >
                     <img
@@ -43,6 +43,7 @@ export function CartPage() {
                       <h2 className="mt-2 text-2xl text-foreground">
                         {item.product.name}
                       </h2>
+                      {item.size ? <p className="mt-1 text-xs uppercase tracking-[0.12em] text-muted-foreground">Size {item.size}</p> : null}
                       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                         {item.product.description}
                       </p>
@@ -61,10 +62,10 @@ export function CartPage() {
                       <QuantitySelector
                         value={item.quantity}
                         onDecrease={() =>
-                          updateQuantity(item.product.id, item.quantity - 1)
+                          updateQuantity(item.key, item.quantity - 1)
                         }
                         onIncrease={() =>
-                          updateQuantity(item.product.id, item.quantity + 1)
+                          updateQuantity(item.key, item.quantity + 1)
                         }
                         label={item.product.name}
                       />
@@ -73,7 +74,7 @@ export function CartPage() {
                       </p>
                       <button
                         type="button"
-                        onClick={() => removeItem(item.product.id)}
+                        onClick={() => removeItem(item.key)}
                         className="inline-flex items-center gap-2 text-sm font-semibold text-foreground/75 transition-colors hover:text-destructive"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -90,7 +91,7 @@ export function CartPage() {
               <PrimaryButton to="/checkout" fullWidth>
                 Proceed to Checkout
               </PrimaryButton>
-              <SecondaryButton to="/services" fullWidth>
+              <SecondaryButton to="/shop" fullWidth>
                 Continue Shopping
               </SecondaryButton>
             </div>
@@ -99,7 +100,7 @@ export function CartPage() {
 
         {items.length === 0 ? (
           <div className="mt-8 text-center">
-            <PrimaryButton to="/services">Browse Products</PrimaryButton>
+            <PrimaryButton to="/shop">Browse Products</PrimaryButton>
           </div>
         ) : null}
       </section>

@@ -10,11 +10,11 @@ export const businessContent: BusinessContent = {
   announcement: "TODO: announcement bar text",
 
   hero: {
-    eyebrow: "TODO: hero eyebrow",
-    heading: "TODO: hero heading",
-    text: "TODO: hero introduction text describing what Jenwear sells.",
-    image: "/placeholders/hero.svg",
-    imageAlt: "TODO: hero image description",
+    eyebrow: "Welcome to Jenwear",
+    heading: "Effortless, made *beautiful*",
+    text: "Discover dresses, sets and everyday essentials, thoughtfully chosen for the modern woman who values quality, comfort and quiet confidence.",
+    image: "/brand/hero-campaign.jpg",
+    imageAlt: "Three models in fitted sleeveless dresses in black, nude and chocolate brown",
     trustIndicators: [],
   },
 
@@ -40,11 +40,11 @@ export const businessContent: BusinessContent = {
       metaDescription: "TODO: shop page meta description",
     },
     gallery: {
-      eyebrow: "Gallery",
-      title: "TODO: gallery page title",
-      description: "TODO: gallery page description",
-      metaTitle: "Gallery | Jenwear",
-      metaDescription: "TODO: gallery page meta description",
+      eyebrow: "Client Cam",
+      title: "Client Cam",
+      description: "Our Jenwear girls, styled their way.",
+      metaTitle: "Client Cam | Jenwear",
+      metaDescription: "Photos and videos of Jenwear customers wearing her clothes.",
     },
     contact: {
       eyebrow: "Contact",
@@ -62,68 +62,30 @@ export const businessContent: BusinessContent = {
     },
   },
 
-  about: {
-    eyebrow: "Our Story",
-    heading: "TODO: about heading",
-    image: "/placeholders/about.svg",
-    paragraphs: [
-      "TODO: about paragraph 1 (founder story and what Jenwear sells).",
-      "TODO: about paragraph 2.",
-      "TODO: about paragraph 3.",
-    ],
-    highlights: [
-      {
-        title: "TODO: highlight 1",
-        description: "TODO: highlight 1 description",
-      },
-      {
-        title: "TODO: highlight 2",
-        description: "TODO: highlight 2 description",
-      },
-      {
-        title: "TODO: highlight 3",
-        description: "TODO: highlight 3 description",
-      },
-    ],
-    values: [
-      { title: "TODO: value 1", description: "TODO: value 1 description" },
-      { title: "TODO: value 2", description: "TODO: value 2 description" },
-      { title: "TODO: value 3", description: "TODO: value 3 description" },
-      { title: "TODO: value 4", description: "TODO: value 4 description" },
-    ],
-    milestones: [
-      {
-        year: "TODO",
-        title: "TODO: milestone",
-        description: "TODO: milestone description",
-      },
-    ],
-  },
-
   benefits: [
     {
       id: "benefit-1",
       icon: "sparkles",
-      title: "TODO: benefit 1 title",
-      description: "TODO: benefit 1 description",
+      title: "Quality you can feel",
+      description: "Every piece is carefully chosen for its fabric, fit and finish, so it looks beautiful and lasts.",
     },
     {
       id: "benefit-2",
       icon: "heart",
-      title: "TODO: benefit 2 title",
-      description: "TODO: benefit 2 description",
+      title: "Effortless style",
+      description: "Versatile designs that move easily from workdays to weekends, so getting dressed feels simple.",
     },
     {
       id: "benefit-3",
       icon: "clock",
-      title: "TODO: benefit 3 title",
-      description: "TODO: benefit 3 description",
+      title: "Fast, reliable delivery",
+      description: "Orders are packed with care and delivered quickly to your door, anywhere in [DELIVERY AREAS].",
     },
     {
       id: "benefit-4",
       icon: "truck",
-      title: "TODO: benefit 4 title",
-      description: "TODO: benefit 4 description",
+      title: "Easy, secure checkout",
+      description: "Pay safely with card or mobile money through Paystack, or order directly on WhatsApp.",
     },
   ],
 
@@ -154,60 +116,62 @@ export const businessContent: BusinessContent = {
   },
 
   copy: {
+    clientCam: {
+      heading: "Client Cam",
+      tagline: "Our Jenwear girls, styled their way.",
+      emptyTitle: "Client photos coming soon",
+      ctaHeading: "Wearing Jenwear?",
+      ctaText: "Tag @jenwear on Instagram or send us your photo on WhatsApp to be featured.",
+    },
+    footer: {
+      tagline: "Effortless pieces, thoughtfully chosen for the modern woman.",
+    },
     about: {
-      heroEyebrow: "About Jenwear",
-      heroHeading: "TODO: about hero heading",
-      heroText: "TODO: about hero text",
-      heroImageAlt: "TODO: about hero image description",
       storyEyebrow: "Our Story",
       storyHeading: "Meet Jenwear",
       storyParagraphs: [
-        "TODO: story paragraph 1",
-        "TODO: story paragraph 2",
-        "TODO: story paragraph 3",
+        "Jenwear began with a simple idea: every woman deserves clothes that make getting dressed feel easy and beautiful. What started as [how it started, e.g. a small collection shared with friends] has grown into a boutique for women who love effortless, elegant style.",
+        "Every piece is chosen with care, from the fabric and fit to the finishing details, so you can wear it with confidence, whether it's a busy weekday or a special occasion.",
       ],
-      offersEyebrow: "What We Offer",
-      offersHeading: "TODO: offers heading",
-      offers: [
+      // Leave empty to show the placeholder frame. Add a Jenwear photo path to replace it.
+      storyImage: "",
+      storyImageLabel: "Photo of [founder] or the collection",
+      founderName: "[Founder name]",
+      founderTitle: "Founder",
+      brandStatement:
+        "We believe style should feel effortless, and that the right outfit can change how you feel about your whole day.",
+      valuesEyebrow: "Our values",
+      valuesHeading: "What we stand for",
+      values: [
         {
-          title: "TODO: offer 1",
-          description: "TODO: offer 1 description",
-          icon: "sparkles",
+          title: "Thoughtful quality",
+          description: "Fabrics and finishes chosen to look beautiful and last.",
         },
         {
-          title: "TODO: offer 2",
-          description: "TODO: offer 2 description",
-          icon: "heart",
+          title: "Effortless style",
+          description: "Versatile pieces that work for every part of your day.",
         },
         {
-          title: "TODO: offer 3",
-          description: "TODO: offer 3 description",
-          icon: "stars",
+          title: "Care in every order",
+          description: "From packing to delivery, every order is handled with attention.",
         },
       ],
-      valuesEyebrow: "Brand Belief",
-      valuesHeading: "TODO: values heading",
-      valuesText: "TODO: brand belief paragraph",
-      whyEyebrow: "Why Jenwear?",
-      whyHeading: "TODO: why Jenwear heading",
-      whyReasons: [
-        { title: "TODO: reason 1", description: "TODO: reason 1 description" },
-        { title: "TODO: reason 2", description: "TODO: reason 2 description" },
-        { title: "TODO: reason 3", description: "TODO: reason 3 description" },
-      ],
+      ctaHeading: "Find your next favourite piece",
+      ctaText: "Explore the collection or see how our customers style Jenwear.",
+      ctaShop: "Shop the collection",
+      ctaClientCam: "See Client Cam",
     },
     home: {
       whyEyebrow: "Why Jenwear?",
-      whyHeading: "TODO: homepage why heading",
+      whyHeading: "Made to make you feel good",
       howToOrderEyebrow: "How to Order",
       howToOrderHeading: "Ordering through the website is simple and direct",
       howToOrderDescription:
         "Follow these quick steps to place your order, pay securely and confirm delivery with ease.",
-      newCollectionEyebrow: "New Arrivals",
-      newCollectionHeading: "New Arrivals",
-      newCollectionDescription:
-        "The latest additions to the Jenwear collection.",
-      newCollectionCta: "Shop New Arrivals",
+      newCollectionEyebrow: "",
+      newCollectionHeading: "New in",
+      newCollectionDescription: "",
+      newCollectionCta: "Shop all",
     },
     contact: {
       detailsEyebrow: "Contact Details",
@@ -223,8 +187,6 @@ export const businessContent: BusinessContent = {
         "We couldn’t send your enquiry right now. Please try again or contact us on WhatsApp.",
     },
     services: {
-      newArrivalsHint:
-        "You are viewing the newest additions. Combine the New Arrivals view with category filters or search.",
       categoryHint:
         "Move through the collection by category and search directly for the products you want.",
       collectionDescriptionFallback: "Explore this collection.",
@@ -255,8 +217,10 @@ export const businessContent: BusinessContent = {
       helpTitle: "Need product help?",
       helpText:
         "Use the WhatsApp button or contact page if you want help before placing your order.",
-      orderMessage: (productName: string) =>
-        `Hello, I would like to order ${productName} from Jenwear.`,
+      orderMessage: (productName: string, size?: string) =>
+        size
+          ? `Hello, I would like to order ${productName} in size ${size} from Jenwear.`
+          : `Hello, I would like to order ${productName} from Jenwear.`,
     },
   },
 };

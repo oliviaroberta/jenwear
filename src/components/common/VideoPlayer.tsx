@@ -153,7 +153,7 @@ export function VideoPlayer({
         <button
           type="button"
           onClick={() => setCanLoad(true)}
-          className="group relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden bg-nude"
+          className="group relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden bg-placeholder"
           aria-label={`Play ${video.title || video.accessibilityLabel}`}
         >
           {video.posterImage ? (
@@ -167,7 +167,7 @@ export function VideoPlayer({
             className="absolute inset-0 bg-foreground/16"
             aria-hidden="true"
           />
-          <span className="relative inline-flex items-center gap-2 rounded-full bg-surface/94 px-4 py-2 text-sm font-semibold text-foreground shadow-card">
+          <span className="relative inline-flex items-center gap-2 rounded-none bg-surface/94 px-4 py-2 text-sm font-semibold text-foreground shadow-card">
             <PlayCircle className="h-4 w-4" aria-hidden="true" />
             Play video
           </span>

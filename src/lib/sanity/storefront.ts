@@ -54,6 +54,7 @@ export type SanityProduct = {
   shortDescription?: string;
   fullDescription?: string;
   inStock?: boolean;
+  sizes?: { size?: string; inStock?: boolean }[];
   featured?: boolean;
   newArrival?: boolean;
   launchDate?: string;
@@ -72,6 +73,7 @@ export type SanityGalleryItem = {
   video?: SanityVideo;
   caption?: string;
   customerName?: string;
+  instagramHandle?: string;
   category?: {
     title?: string;
     slug?: string;
@@ -206,6 +208,14 @@ export function mapSanityProduct(product: SanityProduct): StorefrontProduct {
     name: product.name,
     category,
     featured: Boolean(product.featured),
+    ...(product.slug ? { slug: product.slug } : {}),
+    inStock: product.inStock !== false,
+    sizes: (product.sizes || [])
+      .filter((item) => Boolean(item?.size?.trim()))
+      .map((item) => ({
+        size: (item.size || "").trim(),
+        inStock: item.inStock !== false,
+      })),
     ...(typeof product.sortOrder === "number"
       ? { sortOrder: product.sortOrder }
       : {}),
@@ -245,14 +255,17 @@ export function mapSanityGalleryItem(
   item: SanityGalleryItem,
 ): GalleryItem | null {
   const mediaType = item.mediaType === "Video" ? "Video" : "Image";
-  const image = buildImageUrl(item.image, 1200, 1200);
+  // Width only, so the photo keeps its natural portrait or landscape shape.
+  const image = buildImageUrl(item.image, 900);
   const video = mapSanityVideo(item.video);
+  const customerName = item.customerName?.trim() || "";
   const alt =
     item.image?.alt?.trim() ||
     item.video?.posterImage?.alt?.trim() ||
     video?.accessibilityLabel ||
+    (customerName ? `Customer ${customerName} wearing Jenwear` : "") ||
     item.title?.trim() ||
-    "Gallery item";
+    "Client Cam photo";
 
   if (mediaType === "Image" && !image) {
     return null;
@@ -273,6 +286,9 @@ export function mapSanityGalleryItem(
     ...(item.caption?.trim() ? { caption: item.caption.trim() } : {}),
     ...(item.customerName?.trim()
       ? { customerName: item.customerName.trim() }
+      : {}),
+    ...(item.instagramHandle?.trim()
+      ? { instagramHandle: item.instagramHandle.trim().replace(/^@/, "") }
       : {}),
     ...(item.category?.title?.trim()
       ? { categoryName: item.category.title.trim() }

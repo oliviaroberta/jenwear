@@ -52,7 +52,9 @@ export type ThemeConfig = {
     surface: string;
     /** Alternate section background (cream). */
     secondary: string;
-    /** Image placeholders and image panels (nude). */
+    /** Image backgrounds and placeholders (very light). */
+    placeholder: string;
+    /** Nude detail colour: lines, outlines, badges, quote marks. */
     nude: string;
     /** Main text colour. */
     text: string;
@@ -74,12 +76,20 @@ export type ThemeConfig = {
     input: string;
     /** Focus rings. */
     ring: string;
+    /** Hairline divider (shop filter bar). */
+    hairline: string;
     /** Footer background. */
     footer: string;
     /** Footer text. */
     footerForeground: string;
     /** Footer muted text. */
     footerMuted: string;
+    /** Footer body text. */
+    footerText: string;
+    /** Footer secondary text (brand line, opening hours). */
+    footerSubtle: string;
+    /** Footer divider line. */
+    footerDivider: string;
     /** Errors and validation messages. */
     destructive: string;
     /** Success confirmations. */
@@ -100,9 +110,22 @@ export type ThemeConfig = {
   };
 };
 
+export type ProductSize = {
+  size: string;
+  inStock: boolean;
+};
+
 export type ServiceItem = {
   id: string;
+  /** URL slug from Sanity. Used for /shop/:slug links. */
+  slug?: string;
   name: string;
+  /** False when the product is sold out (stock 0). */
+  inStock?: boolean;
+  /** Extra product images. The second one shows on hover (desktop). */
+  galleryImages?: { image: string; alt: string }[];
+  /** Optional sizes. When present, a size must be chosen before adding to cart. */
+  sizes?: ProductSize[];
   description: string;
   searchText?: string;
   price: string;
@@ -140,6 +163,7 @@ export type GalleryItem = {
   video?: MediaVideo;
   caption?: string;
   customerName?: string;
+  instagramHandle?: string;
   categoryName?: string;
   categorySlug?: string;
   productId?: string;
@@ -174,16 +198,6 @@ export type FAQItem = {
 export type Highlight = {
   title: string;
   description: string;
-};
-
-export type AboutContent = {
-  eyebrow?: string;
-  heading: string;
-  paragraphs: string[];
-  image: string;
-  highlights: Highlight[];
-  values: Highlight[];
-  milestones: { year: string; title: string; description: string }[];
 };
 
 export type PromotionContent = {
@@ -228,37 +242,44 @@ export type BusinessContent = {
     contact: PageIntro;
     notFound: PageIntro;
   };
-  about: AboutContent;
   benefits: BenefitItem[];
   faqs: FAQItem[];
   promotion: PromotionContent;
   copy: SiteCopy;
 };
 
-export type OfferIcon = "sparkles" | "heart" | "watch" | "stars" | "gem";
-
 /**
  * All customer-facing UI copy that is not a page-level intro.
  * Lives in src/business so the client only edits one folder.
  */
 export type SiteCopy = {
+  clientCam: {
+    heading: string;
+    tagline: string;
+    emptyTitle: string;
+    ctaHeading: string;
+    ctaText: string;
+  };
+  footer: {
+    /** Short brand line under the footer logo. */
+    tagline: string;
+  };
   about: {
-    heroEyebrow: string;
-    heroHeading: string;
-    heroText: string;
-    heroImageAlt: string;
     storyEyebrow: string;
     storyHeading: string;
     storyParagraphs: string[];
-    offersEyebrow: string;
-    offersHeading: string;
-    offers: { title: string; description: string; icon: OfferIcon }[];
+    storyImage: string;
+    storyImageLabel: string;
+    founderName: string;
+    founderTitle: string;
+    brandStatement: string;
     valuesEyebrow: string;
     valuesHeading: string;
-    valuesText: string;
-    whyEyebrow: string;
-    whyHeading: string;
-    whyReasons: Highlight[];
+    values: Highlight[];
+    ctaHeading: string;
+    ctaText: string;
+    ctaShop: string;
+    ctaClientCam: string;
   };
   home: {
     whyEyebrow: string;
@@ -282,7 +303,6 @@ export type SiteCopy = {
     enquiryFailure: string;
   };
   services: {
-    newArrivalsHint: string;
     categoryHint: string;
     collectionDescriptionFallback: string;
   };
@@ -308,6 +328,6 @@ export type SiteCopy = {
     helpTitle: string;
     helpText: string;
     /** WhatsApp pre-filled message when ordering a specific product. */
-    orderMessage: (productName: string) => string;
+    orderMessage: (productName: string, size?: string) => string;
   };
 };

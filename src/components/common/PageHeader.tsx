@@ -1,10 +1,14 @@
+import { AccentText } from "@/components/common/AccentText";
+
 type PageHeaderProps = {
   eyebrow?: string | undefined;
   title: string;
   description?: string | undefined;
+  /** Kept for compatibility. Every header is white in the Soft Luxe style. */
   tone?: "light" | "dark";
   compact?: boolean;
   compactTitle?: boolean;
+  /** Kept for compatibility. Titles are always set in the heading face. */
   stylizedTitle?: boolean;
 };
 
@@ -12,35 +16,28 @@ export function PageHeader({
   eyebrow,
   title,
   description,
-  tone = "light",
   compact = false,
   compactTitle = false,
-  stylizedTitle = false,
 }: PageHeaderProps) {
   return (
-    <header
-      className={`border-b border-border ${tone === "light" ? "bg-secondary" : "bg-background"}`}
-    >
+    <header className="bg-background">
       <div
-        className={`container-page ${compact ? "py-8 sm:py-9 lg:py-10" : "py-16 sm:py-20 lg:py-24"}`}
+        className={`container-page text-center ${compact ? "py-10 sm:py-12 lg:py-14" : "py-16 sm:py-20 lg:py-24"}`}
       >
-        <div className="max-w-3xl">
+        <div className="mx-auto max-w-3xl">
           {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
           <h1
-            className={`mt-4 text-foreground ${
-              stylizedTitle
-                ? "font-heading italic leading-[0.96] tracking-[0.01em]"
-                : "leading-[1.1]"
-            } ${
+            className={`mt-4 font-heading font-semibold leading-[1.05] text-foreground ${
               compactTitle
-                ? "text-[1.9rem] sm:text-[2.3rem] lg:text-[2.8rem]"
-                : "text-4xl sm:text-5xl lg:text-6xl"
+                ? "text-[2.2rem] sm:text-[2.6rem] lg:text-[3rem]"
+                : "text-[2.6rem] sm:text-[3.4rem] lg:text-[3.75rem]"
             }`}
           >
-            {title}
+            <AccentText text={title} />
           </h1>
+          <span className="mx-auto mt-6 block h-px w-12 bg-accent" aria-hidden="true" />
           {description ? (
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               {description}
             </p>
           ) : null}

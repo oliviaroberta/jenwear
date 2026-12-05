@@ -17,6 +17,7 @@ export function buildThemeCss(): string {
   --primary-hover:${colors.primaryHover};
   --secondary:${colors.secondary};
   --nude:${colors.nude};
+  --placeholder:${colors.placeholder};
   --secondary-foreground:${colors.text};
   --accent:${colors.accent};
   --accent-foreground:${colors.text};
@@ -30,9 +31,13 @@ export function buildThemeCss(): string {
   --card-foreground:${colors.text};
   --popover:${colors.surface};
   --popover-foreground:${colors.text};
+  --hairline:${colors.hairline};
   --footer:${colors.footer};
   --footer-foreground:${colors.footerForeground};
   --footer-muted:${colors.footerMuted};
+  --footer-text:${colors.footerText};
+  --footer-subtle:${colors.footerSubtle};
+  --footer-divider:${colors.footerDivider};
   --destructive:${colors.destructive};
   --destructive-foreground:${colors.primaryForeground};
   --success:${colors.success};

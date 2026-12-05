@@ -74,7 +74,7 @@ export function ProductSearchPanel({
     if (nextQuery) {
       params.set("search", nextQuery);
     }
-    navigate(`/services${params.toString() ? `?${params.toString()}` : ""}`);
+    navigate(`/shop${params.toString() ? `?${params.toString()}` : ""}`);
     onClose();
   };
 
@@ -106,7 +106,7 @@ export function ProductSearchPanel({
         >
           <div className="border-b border-border/70 p-4 sm:p-5">
             <div className="flex items-center gap-3">
-              <div className="flex min-w-0 flex-1 items-center gap-3 rounded-full border border-border bg-background px-4 py-3">
+              <div className="flex min-w-0 flex-1 items-center gap-3 rounded-none border border-border bg-background px-4 py-3">
                 <Search
                   className="h-4 w-4 shrink-0 text-muted-foreground"
                   aria-hidden="true"
@@ -125,7 +125,7 @@ export function ProductSearchPanel({
                     type="button"
                     onClick={handleClear}
                     aria-label="Clear search"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-none text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -136,7 +136,7 @@ export function ProductSearchPanel({
                 type="button"
                 onClick={onClose}
                 aria-label="Close search"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-border bg-background text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-primary-foreground"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -158,7 +158,7 @@ export function ProductSearchPanel({
                   {visibleMatches.map((product) => (
                     <li key={product.id}>
                       <Link
-                        to={`/services/${product.id}`}
+                        to={`/shop/${product.slug || product.id}`}
                         onClick={onClose}
                         className="flex items-center gap-4 rounded-card border border-border bg-background p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:shadow-card"
                       >
@@ -170,12 +170,12 @@ export function ProductSearchPanel({
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
                             {product.onSale ? (
-                              <span className="inline-flex rounded-full bg-foreground px-2.5 py-0.5 text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-primary-foreground">
+                              <span className="inline-flex rounded-none bg-foreground px-2.5 py-0.5 text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-primary-foreground">
                                 Sale
                               </span>
                             ) : null}
                             {product.newArrival ? (
-                              <span className="inline-flex rounded-full border border-foreground bg-background px-2.5 py-0.5 text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-foreground">
+                              <span className="inline-flex rounded-none border border-foreground bg-background px-2.5 py-0.5 text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-foreground">
                                 New
                               </span>
                             ) : null}
@@ -208,7 +208,7 @@ export function ProductSearchPanel({
                   <button
                     type="button"
                     onClick={openResultsPage}
-                    className="inline-flex rounded-full border border-primary/30 bg-primary/12 px-4 py-2 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-primary hover:text-primary-foreground"
+                    className="inline-flex rounded-none border border-accent bg-placeholder px-4 py-2 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-primary hover:text-primary-foreground"
                   >
                     View all results
                   </button>

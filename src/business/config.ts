@@ -10,14 +10,15 @@ export const businessConfig: BusinessConfig = {
   businessName: "Jenwear",
   tagline: "TODO: Jenwear tagline",
   // The one place the logo is set. Files live in public/brand/.
-  // logo: black mark, for white and light backgrounds (navbar, mobile menu, about).
-  logo: "/brand/jenwear-mark-black.png",
+  // logo: black logo, for white and light backgrounds (navbar, mobile menu, about).
+  logo: "/brand/jenwear-logo-black.png",
   // logoOnDark: white mark, for black or dark backgrounds.
   logoOnDark: "/brand/jenwear-mark-white.png",
   // Social share image (Open Graph and Twitter). Must be 1200x630.
   ogImage: "/brand/og-image.png",
   phone: "TODO: phone number(s), separated by /",
-  whatsapp: "TODO: WhatsApp number in international format, e.g. 233XXXXXXXXX",
+  // Placeholder number. Replace with the real WhatsApp number in international format (no + or spaces).
+  whatsapp: "233000000000",
   email: "TODO: contact email",
   address: "TODO: business address or 'Online store based in Ghana'",
   openingHours: "TODO: opening hours",
@@ -30,15 +31,15 @@ export const businessConfig: BusinessConfig = {
 
   navigation: [
     { label: "Home", path: "/" },
-    { label: "Shop", path: "/services" },
-    { label: "Gallery", path: "/gallery" },
+    { label: "Shop", path: "/shop" },
+    { label: "Client Cam", path: "/client-cam" },
     { label: "About", path: "/about" },
     { label: "Contact", path: "/contact" },
   ],
 
   primaryCta: {
     label: "Shop Now",
-    href: "/services",
+    href: "/shop",
   },
 
   secondaryCta: {

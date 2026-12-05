@@ -47,43 +47,35 @@ function toPesewas(amountCedis) {
 
 function normalizeCartItems(items) {
   if (!Array.isArray(items) || items.length === 0) {
-    throw new Error(
-      "Your cart is empty. Please add products before checking out.",
-    );
+    throw new Error("Your cart is empty. Please add products before checking out.");
   }
 
-  const quantitiesById = new Map();
+  // Same product in two sizes is two lines. Key by product ID plus size.
+  const linesByKey = new Map();
 
   for (const item of items) {
     const id = typeof item?.id === "string" ? item.id.trim() : "";
+    const size = typeof item?.size === "string" ? item.size.trim() : "";
     const quantity = Number(item?.quantity);
 
     if (!id) {
-      throw new Error(
-        "One or more cart items could not be identified. Please refresh and try again.",
-      );
+      throw new Error("One or more cart items could not be identified. Please refresh and try again.");
     }
 
-    if (
-      !Number.isInteger(quantity) ||
-      quantity < MIN_QUANTITY ||
-      quantity > MAX_QUANTITY
-    ) {
-      throw new Error(
-        "One or more cart quantities are invalid. Please review your cart and try again.",
-      );
+    if (!Number.isInteger(quantity) || quantity < MIN_QUANTITY || quantity > MAX_QUANTITY) {
+      throw new Error("One or more cart quantities are invalid. Please review your cart and try again.");
     }
 
-    quantitiesById.set(
+    const key = size ? `${id}::${size}` : id;
+    const existing = linesByKey.get(key);
+    linesByKey.set(key, {
       id,
-      Math.min(MAX_QUANTITY, (quantitiesById.get(id) || 0) + quantity),
-    );
+      ...(size ? { size } : {}),
+      quantity: Math.min(MAX_QUANTITY, (existing?.quantity || 0) + quantity),
+    });
   }
 
-  return Array.from(quantitiesById.entries()).map(([id, quantity]) => ({
-    id,
-    quantity,
-  }));
+  return Array.from(linesByKey.values());
 }
 
 async function fetchPublishedProductsByIds(ids) {
@@ -98,7 +90,8 @@ async function fetchPublishedProductsByIds(ids) {
       price,
       onSale,
       salePrice,
-      inStock
+      inStock,
+      "sizes": sizes[]{ size, inStock }
     }
   `;
 
@@ -122,44 +115,48 @@ async function fetchPublishedProductsByIds(ids) {
 }
 
 function buildVerifiedItems(requestedItems, products) {
-  const productsById = new Map(
-    products.map((product) => [product._id, product]),
-  );
+  const productsById = new Map(products.map((product) => [product._id, product]));
 
   return requestedItems.map((item) => {
     const product = productsById.get(item.id);
     if (!product) {
-      throw new Error(
-        "One or more products are unavailable right now. Please refresh your cart and try again.",
-      );
+      throw new Error("One or more products are unavailable right now. Please refresh your cart and try again.");
     }
 
+    const productName = product.name || "A selected product";
+
     if (product.inStock !== true) {
-      throw new Error(
-        `"${product.name || "A selected product"}" is currently out of stock.`,
-      );
+      throw new Error(`"${productName}" is currently out of stock.`);
+    }
+
+    // Sizes come only from Sanity. A product with sizes needs an in-stock size to be chosen.
+    const sizes = Array.isArray(product.sizes) ? product.sizes : [];
+    let size;
+    if (sizes.length > 0) {
+      if (!item.size) {
+        throw new Error(`Please choose a size for "${productName}" before checking out.`);
+      }
+      const chosen = sizes.find((entry) => entry?.size === item.size);
+      if (!chosen || chosen.inStock !== true) {
+        throw new Error(`Size ${item.size} of "${productName}" is no longer available. Please choose another size.`);
+      }
+      size = chosen.size;
     }
 
     const effectivePriceCedis = resolveEffectivePriceCedis(product);
     if (effectivePriceCedis === null) {
-      throw new Error(
-        `"${product.name || "A selected product"}" has an invalid price and cannot be checked out right now.`,
-      );
+      throw new Error(`"${productName}" has an invalid price and cannot be checked out right now.`);
     }
 
     const amount = toPesewas(effectivePriceCedis);
     if (!Number.isInteger(amount) || amount <= 0) {
-      throw new Error(
-        `"${product.name || "A selected product"}" has an invalid payable amount.`,
-      );
+      throw new Error(`"${productName}" has an invalid payable amount.`);
     }
 
     return {
       id: product._id,
-      name:
-        typeof product.name === "string" && product.name.trim()
-          ? product.name.trim()
-          : "Product",
+      name: typeof product.name === "string" && product.name.trim() ? product.name.trim() : "Product",
+      ...(size ? { size } : {}),
       quantity: item.quantity,
       amount,
     };

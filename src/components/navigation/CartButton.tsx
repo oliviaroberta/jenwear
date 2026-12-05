@@ -9,11 +9,11 @@ export function CartButton({ className = "" }: { className?: string }) {
     <Link
       to="/cart"
       aria-label={`View cart${itemCount ? ` with ${itemCount} item${itemCount === 1 ? "" : "s"}` : ""}`}
-      className={`relative inline-flex h-11 w-11 items-center justify-center rounded-button border border-border bg-surface/90 text-foreground shadow-card/30 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-card ${className}`}
+      className={`relative inline-flex h-11 w-11 items-center justify-center text-foreground transition-colors duration-200 hover:text-accent-text ${className}`}
     >
       <ShoppingBag className="h-5 w-5" aria-hidden="true" />
       {itemCount > 0 ? (
-        <span className="absolute -right-1.5 -top-1.5 inline-flex min-w-5 items-center justify-center rounded-full bg-accent px-1.5 py-0.5 text-[0.65rem] font-semibold text-foreground">
+        <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] font-semibold text-foreground">
           {itemCount}
         </span>
       ) : null}

@@ -66,7 +66,7 @@ function validate(values: Fields): Errors {
 }
 
 const fieldClass =
-  "w-full rounded-button border bg-surface px-4 py-3 text-base text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary focus:outline-none md:text-sm";
+  "w-full rounded-button border bg-surface px-4 py-3 text-base text-foreground placeholder:text-muted-foreground transition-colors focus:border-ring focus:outline-none md:text-sm";
 
 /** Frontend-only contact form. No backend is connected by design. */
 export function ContactForm() {
@@ -193,7 +193,7 @@ export function ContactForm() {
         <div key={field.key}>
           <label
             htmlFor={field.key}
-            className="mb-2 block text-xs uppercase tracking-[0.16em] text-muted-foreground"
+            className="mb-2 block text-xs uppercase tracking-[0.12em] text-muted-foreground"
           >
             {field.label}
           </label>
@@ -226,7 +226,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="message"
-          className="mb-2 block text-xs uppercase tracking-[0.16em] text-muted-foreground"
+          className="mb-2 block text-xs uppercase tracking-[0.12em] text-muted-foreground"
         >
           Message
         </label>

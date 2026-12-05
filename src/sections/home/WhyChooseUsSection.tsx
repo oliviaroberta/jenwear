@@ -1,11 +1,10 @@
 import { Clock, Heart, Sparkles, Truck, type LucideIcon } from "lucide-react";
 import { businessContent } from "@/business";
-import { SectionHeading } from "@/components/common/SectionHeading";
 import { FadeIn } from "@/components/common/FadeIn";
+import { FeatureColumns } from "@/components/common/FeatureColumns";
+import { SectionHeading } from "@/components/common/SectionHeading";
 import { useSiteContent } from "@/store/SiteContentContext";
 import type { BenefitItem } from "@/types/business";
-
-type SectionTone = "light" | "dark";
 
 const icons: Record<BenefitItem["icon"], LucideIcon> = {
   sparkles: Sparkles,
@@ -14,41 +13,29 @@ const icons: Record<BenefitItem["icon"], LucideIcon> = {
   truck: Truck,
 };
 
-export function WhyChooseUsSection({ tone = "dark" }: { tone?: SectionTone }) {
+export function WhyChooseUsSection() {
   const { content } = useSiteContent();
 
   return (
-    <section
-      className={`border-y border-border ${tone === "light" ? "bg-secondary" : "bg-background"}`}
-    >
-      <div className="container-page py-16 sm:py-20 lg:py-24">
-        <SectionHeading
-          eyebrow={businessContent.copy.home.whyEyebrow}
-          title={businessContent.copy.home.whyHeading}
-          align="center"
-        />
-
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {content.whyChooseUsItems.map((benefit, index) => {
-            const Icon = icons[benefit.icon];
-            return (
-              <FadeIn
-                as="li"
-                key={benefit.id}
-                delay={index * 80}
-                className="rounded-card border border-border bg-surface p-7"
-              >
-                <Icon className="h-5 w-5 text-accent" aria-hidden="true" />
-                <h3 className="mt-5 text-lg text-foreground">
-                  {benefit.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {benefit.description}
-                </p>
-              </FadeIn>
-            );
-          })}
-        </ul>
+    <section className="bg-background py-14 sm:py-20 lg:py-24">
+      <div className="container-page">
+        <FadeIn>
+          <SectionHeading
+            eyebrow={businessContent.copy.home.whyEyebrow}
+            title={businessContent.copy.home.whyHeading}
+          />
+          <FeatureColumns
+            items={content.whyChooseUsItems.map((benefit) => {
+              const Icon = icons[benefit.icon];
+              return {
+                key: benefit.id,
+                marker: <Icon className="h-4 w-4" aria-hidden="true" />,
+                title: benefit.title,
+                description: benefit.description,
+              };
+            })}
+          />
+        </FadeIn>
       </div>
     </section>
   );

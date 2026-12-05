@@ -78,12 +78,11 @@ function formatItems(items) {
   return items
     .map((item) => {
       const name = typeof item?.name === "string" ? item.name : "Item";
+      const size = typeof item?.size === "string" && item.size.trim() ? ` – ${item.size.trim()}` : "";
       const quantity = Number(item?.quantity) || 1;
       const amount = Number(item?.amount);
-      const amountText = Number.isFinite(amount)
-        ? ` - ${BRAND.currency} ${(amount / 100).toFixed(2)}`
-        : "";
-      return `${name} x${quantity}${amountText}`;
+      const amountText = Number.isFinite(amount) ? ` - ${BRAND.currency} ${(amount / 100).toFixed(2)}` : "";
+      return `${name}${size} × ${quantity}${amountText}`;
     })
     .join("\n");
 }

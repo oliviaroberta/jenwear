@@ -9,7 +9,9 @@ import {
 } from "@/components/common/Buttons";
 import { QuantitySelector } from "@/components/common/QuantitySelector";
 import { businessContent } from "@/business";
+import { whatsappLink } from "@/lib/whatsapp";
 import { useCart } from "@/store/CartContext";
+import { useSiteContent } from "@/store/SiteContentContext";
 import { useStorefrontData } from "@/store/StorefrontDataContext";
 
 type MediaItem = {
@@ -23,20 +25,25 @@ export function ServiceDetailPage() {
   const navigate = useNavigate();
   const { addItem } = useCart();
   const { products } = useStorefrontData();
+  const { config } = useSiteContent();
   const [added, setAdded] = useState(false);
   const [quantity, setQuantity] = useState(1);
+  const [selectedSize, setSelectedSize] = useState<string | undefined>(undefined);
   const [activeMediaId, setActiveMediaId] = useState<string>("primary-image");
 
-  const service = products.find((item) => item.id === serviceId);
+  // The URL uses the Sanity slug. The ID is accepted too, for older links.
+  const service = products.find(
+    (item) => item.slug === serviceId || item.id === serviceId,
+  );
   const related = useMemo(
     () =>
       products
         .filter(
           (item) =>
-            item.id !== serviceId && item.category === service?.category,
+            item.id !== service?.id && item.category === service?.category,
         )
         .slice(0, 3),
-    [products, service, serviceId],
+    [products, service],
   );
 
   const mediaItems = useMemo<MediaItem[]>(() => {
@@ -59,26 +66,40 @@ export function ServiceDetailPage() {
   const activeMedia =
     mediaItems.find((item) => item.id === activeMediaId) || mediaItems[0];
 
+  const sizes = service?.sizes ?? [];
+  const hasSizes = sizes.length > 0;
+  const soldOut = service?.inStock === false;
+  const needsSize = hasSizes && !selectedSize;
+  const canBuy = !soldOut && !needsSize;
+  const hasWhatsApp = Boolean(config.whatsapp) && !config.whatsapp.startsWith("TODO");
+
   useEffect(() => {
     setAdded(false);
-  }, [quantity, service?.id]);
+  }, [quantity, service?.id, selectedSize]);
+
+  useEffect(() => {
+    setSelectedSize(undefined);
+    setQuantity(1);
+  }, [service?.id]);
 
   useEffect(() => {
     setActiveMediaId(mediaItems[0]?.id || "primary-image");
   }, [mediaItems]);
 
   if (!service) {
-    return <Navigate to="/services" replace />;
+    return <Navigate to="/shop" replace />;
   }
 
   const handleAddToCart = () => {
-    addItem(service.id, quantity);
+    if (!canBuy) return;
+    addItem(service.id, quantity, selectedSize);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1800);
   };
 
   const handleBuyNow = () => {
-    addItem(service.id, quantity);
+    if (!canBuy) return;
+    addItem(service.id, quantity, selectedSize);
     navigate("/checkout");
   };
 
@@ -86,7 +107,7 @@ export function ServiceDetailPage() {
     <>
       <section className="container-page py-8 sm:py-10 lg:py-12">
         <div className="mb-5">
-          <TextLink to="/services">Back to Shop</TextLink>
+          <TextLink to="/shop">Back to Shop</TextLink>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[0.82fr_1fr] lg:items-start lg:gap-8">
@@ -151,6 +172,50 @@ export function ServiceDetailPage() {
               {service.description}
             </p>
 
+            {hasSizes ? (
+              <div className="mt-6">
+                <div className="flex items-baseline justify-between gap-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground">
+                    Size
+                  </p>
+                  {selectedSize ? (
+                    <p className="text-xs text-muted-foreground">Selected: {selectedSize}</p>
+                  ) : null}
+                </div>
+                <div
+                  role="radiogroup"
+                  aria-label="Choose a size"
+                  className="mt-3 flex flex-wrap gap-2"
+                >
+                  {sizes.map((entry) => {
+                    const selected = entry.size === selectedSize;
+                    return (
+                      <button
+                        key={entry.size}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        disabled={!entry.inStock}
+                        onClick={() => setSelectedSize(entry.size)}
+                        className={`min-w-[3.25rem] border px-3 py-2.5 text-sm font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:text-muted-foreground disabled:line-through ${
+                          selected
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-input bg-background text-foreground hover:border-primary"
+                        }`}
+                      >
+                        {entry.size}
+                      </button>
+                    );
+                  })}
+                </div>
+                {needsSize && !soldOut ? (
+                  <p className="mt-3 text-xs text-muted-foreground">
+                    Choose a size to add this piece to your cart.
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
+
             <div className="mt-5 flex items-center justify-between gap-4 rounded-card border border-border bg-surface p-3.5">
               <div>
                 <p className="text-sm font-semibold text-foreground">
@@ -172,17 +237,39 @@ export function ServiceDetailPage() {
               />
             </div>
 
+            {soldOut ? (
+              <p className="mt-5 text-sm font-semibold text-foreground">This piece is sold out.</p>
+            ) : null}
+
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <PrimaryButton onClick={handleAddToCart} className="w-full">
-                {added ? "Added to Cart" : "Add to Cart"}
+              <PrimaryButton
+                onClick={handleAddToCart}
+                disabled={!canBuy}
+                className="w-full disabled:cursor-not-allowed disabled:bg-accent disabled:text-foreground"
+              >
+                {soldOut ? "Sold out" : added ? "Added to Cart" : "Add to Cart"}
               </PrimaryButton>
               <SecondaryButton
                 onClick={handleBuyNow}
-                className="w-full border-primary bg-primary/12 font-semibold shadow-card/40 hover:-translate-y-1 hover:border-accent hover:bg-primary hover:text-primary-foreground hover:shadow-hover"
+                disabled={!canBuy}
+                className="w-full disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Buy Now
               </SecondaryButton>
             </div>
+
+            {hasWhatsApp ? (
+              <div className="mt-5">
+                <TextLink
+                  href={whatsappLink(
+                    businessContent.copy.product.orderMessage(service.name, selectedSize),
+                    config.whatsapp,
+                  )}
+                >
+                  Order on WhatsApp
+                </TextLink>
+              </div>
+            ) : null}
 
             <div className="mt-5 rounded-card border border-border bg-surface p-4 shadow-card">
               <ul className="space-y-3">
@@ -236,7 +323,7 @@ export function ServiceDetailPage() {
                 </h2>
               </div>
               <TextLink
-                to={`/services?category=${encodeURIComponent(service.category || "")}`}
+                to={`/shop?category=${encodeURIComponent(service.category || "")}`}
               >
                 See more
               </TextLink>

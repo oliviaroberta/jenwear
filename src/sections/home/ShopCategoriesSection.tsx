@@ -1,63 +1,48 @@
+import { Link } from "react-router-dom";
+import { CategoryTileSkeleton } from "@/components/common/Skeletons";
 import { FadeIn } from "@/components/common/FadeIn";
 import { SectionHeading } from "@/components/common/SectionHeading";
-import { TextLink } from "@/components/common/Buttons";
 import { useStorefrontData } from "@/store/StorefrontDataContext";
 
-type SectionTone = "light" | "dark";
+/** Category tiles from Sanity. 2 per row on phones, 4 on desktop. Hidden when there are none. */
+export function ShopCategoriesSection() {
+  const { categoryCards, isLoading } = useStorefrontData();
 
-export function ShopCategoriesSection({
-  tone = "light",
-}: {
-  tone?: SectionTone;
-}) {
-  const { categoryCards } = useStorefrontData();
-  const displayCategories = categoryCards;
-
-  if (displayCategories.length === 0) {
+  if (!isLoading && categoryCards.length === 0) {
     return null;
   }
 
   return (
-    <section
-      className={`border-t border-border ${tone === "light" ? "bg-secondary" : "bg-background"}`}
-    >
-      <div className="container-page py-16 sm:py-20 lg:py-24">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading eyebrow="Shop by Category" />
-          <TextLink to="/services">View all products</TextLink>
-        </div>
-        <ul className="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:pb-0 xl:grid-cols-4">
-          {displayCategories.map((category, index) => (
-            <FadeIn
-              as="li"
-              key={category.id}
-              delay={index * 90}
-              className="h-full min-w-[78%] snap-start sm:min-w-0"
-            >
-              <article className="group flex h-full flex-col overflow-hidden rounded-card border border-border bg-surface shadow-card transition-transform duration-300 hover:-translate-y-1 hover:shadow-hover">
-                <div className="overflow-hidden">
-                  <img
-                    src={category.image}
-                    alt={category.name}
-                    loading="lazy"
-                    className="aspect-[4/4.8] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <p className="eyebrow">{category.name}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    {category.description}
-                  </p>
-                  <TextLink
-                    to={`/services?category=${encodeURIComponent(category.name)}`}
-                    className="mt-auto pt-5"
+    <section className="bg-background py-14 sm:py-20 lg:py-24">
+      <div className="container-page">
+        <FadeIn>
+          <SectionHeading title="Shop by Category" />
+        </FadeIn>
+        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+          {isLoading
+            ? Array.from({ length: 4 }).map((_, index) => (
+                <li key={index}>
+                  <CategoryTileSkeleton />
+                </li>
+              ))
+            : categoryCards.map((category, index) => (
+                <FadeIn as="li" key={category.id} delay={index * 90}>
+                  <Link
+                    to={`/shop?category=${encodeURIComponent(category.name)}`}
+                    className="group relative block overflow-hidden bg-placeholder"
                   >
-                    Shop {category.name}
-                  </TextLink>
-                </div>
-              </article>
-            </FadeIn>
-          ))}
+                    <img
+                      src={category.image}
+                      alt={category.name}
+                      loading="lazy"
+                      className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <span className="absolute bottom-4 left-1/2 inline-flex w-[80%] -translate-x-1/2 items-center justify-center border border-accent bg-background px-2 py-2 text-center font-heading text-[1.05rem] font-semibold leading-tight text-foreground sm:bottom-7 sm:w-auto sm:min-w-[60%] sm:px-6 sm:py-3 sm:text-[1.5rem]">
+                      {category.name}
+                    </span>
+                  </Link>
+                </FadeIn>
+              ))}
         </ul>
       </div>
     </section>

@@ -76,7 +76,7 @@ export function CheckoutSuccessPage() {
           ) : null}
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <PrimaryButton to="/services">Continue Shopping</PrimaryButton>
+            <PrimaryButton to="/shop">Continue Shopping</PrimaryButton>
             <SecondaryButton to="/">Return Home</SecondaryButton>
           </div>
         </div>

@@ -48,7 +48,7 @@ const galleryQuery = `
     _type == "galleryItem" &&
     visible == true &&
     !(_id in path("drafts.**"))
-  ] | order(coalesce(sortOrder, 0) asc, title asc) {
+  ] | order(coalesce(sortOrder, 0) asc, _createdAt desc) {
     _id,
     title,
     "slug": slug.current,
@@ -61,6 +61,7 @@ const galleryQuery = `
     },
     caption,
     customerName,
+    instagramHandle,
     category->{
       title,
       "slug": slug.current

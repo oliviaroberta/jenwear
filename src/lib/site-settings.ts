@@ -22,9 +22,15 @@ export function normalizePhoneNumber(phone: string) {
 }
 
 export function normalizeWhatsAppNumber(phone?: string | null) {
-  const digits = (phone || "").replace(/\D/g, "");
+  // A TODO placeholder is not a number. Returning "" lets callers hide WhatsApp until it is set.
+  const candidate = phone?.trim() ? phone : businessConfig.whatsapp;
+  if (!candidate || candidate.includes("TODO")) {
+    return "";
+  }
+
+  const digits = candidate.replace(/D/g, "");
   if (!digits) {
-    return businessConfig.whatsapp;
+    return "";
   }
 
   const countryCode = businessConfig.countryCode;

@@ -21,13 +21,13 @@ export function QuantitySelector({
 }: QuantitySelectorProps) {
   return (
     <div
-      className={`inline-flex items-center rounded-full border border-border bg-background p-1 ${compact ? "" : "shadow-card/20"}`}
+      className={`inline-flex items-center rounded-none border border-border bg-background p-1 ${compact ? "" : "shadow-card/20"}`}
     >
       <button
         type="button"
         onClick={onDecrease}
         disabled={value <= min}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-colors hover:bg-secondary"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-none text-foreground transition-colors hover:bg-secondary"
         aria-label={`Decrease quantity of ${label}`}
       >
         <Minus className="h-4 w-4" />
@@ -39,7 +39,7 @@ export function QuantitySelector({
         type="button"
         onClick={onIncrease}
         disabled={value >= max}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-colors hover:bg-secondary"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-none text-foreground transition-colors hover:bg-secondary"
         aria-label={`Increase quantity of ${label}`}
       >
         <Plus className="h-4 w-4" />

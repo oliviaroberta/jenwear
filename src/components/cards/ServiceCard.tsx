@@ -4,6 +4,19 @@ import { Link, useNavigate } from "react-router-dom";
 import type { ServiceItem } from "@/types/business";
 import { useCart } from "@/store/CartContext";
 
+/** Small white badge with a nude border (New / Sale / Sold out), top-left of the image. */
+function Badge({ children, compact }: { children: string; compact: boolean }) {
+  return (
+    <span
+      className={`inline-flex border border-accent bg-background font-medium uppercase tracking-[0.12em] text-accent-text ${
+        compact ? "px-2 py-0.5 text-[10px]" : "px-2.5 py-1 text-[11px]"
+      }`}
+    >
+      {children}
+    </span>
+  );
+}
+
 export function ServiceCard({
   service,
   compact = false,
@@ -15,56 +28,65 @@ export function ServiceCard({
   const { addItem } = useCart();
   const [added, setAdded] = useState(false);
 
+  const soldOut = service.inStock === false;
+  const hasSizes = (service.sizes?.length ?? 0) > 0;
+  const productPath = `/shop/${service.slug || service.id}`;
+  const secondImage = service.galleryImages?.[0];
+
   const handleAddToCart = () => {
+    // Products with sizes need a size chosen first, so go to the product page.
+    if (hasSizes) {
+      navigate(productPath);
+      return;
+    }
     addItem(service.id);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1800);
   };
 
   const handleBuyNow = () => {
+    if (hasSizes) {
+      navigate(productPath);
+      return;
+    }
     addItem(service.id);
     navigate("/checkout");
   };
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-card border border-border bg-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-hover">
-      <Link
-        to={`/services/${service.id}`}
-        className="group flex flex-1 flex-col text-left"
-      >
-        <div className="relative">
+    <article
+      className={`flex h-full flex-col bg-background text-center transition-transform duration-300 hover:-translate-y-1 ${
+        soldOut ? "opacity-60" : ""
+      }`}
+    >
+      <Link to={productPath} className="group flex flex-1 flex-col">
+        <div className="relative bg-placeholder">
           <img
             src={service.image}
             alt={service.name}
             loading="lazy"
-            className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] ${
-              compact ? "aspect-[4/3.25]" : "aspect-[4/2.7]"
-            }`}
+            className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
-          {service.onSale || service.newArrival ? (
-            <div className="absolute left-3 top-3 flex flex-col gap-1.5">
-              {service.onSale ? (
-                <span
-                  className={`inline-flex rounded-full bg-foreground font-semibold uppercase tracking-[0.18em] text-primary-foreground ${
-                    compact
-                      ? "px-2.5 py-0.5 text-[0.55rem]"
-                      : "px-3 py-1 text-[0.65rem]"
-                  }`}
-                >
-                  Sale
-                </span>
-              ) : null}
-              {service.newArrival ? (
-                <span
-                  className={`inline-flex rounded-full border border-foreground bg-background font-semibold uppercase tracking-[0.18em] text-foreground ${
-                    compact
-                      ? "px-2.5 py-0.5 text-[0.55rem]"
-                      : "px-3 py-1 text-[0.65rem]"
-                  }`}
-                >
-                  New
-                </span>
-              ) : null}
+          {/* Desktop only: crossfade to the second image on hover. */}
+          {secondImage ? (
+            <img
+              src={secondImage.image}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              className="absolute inset-0 hidden h-full w-full object-cover opacity-0 transition-opacity duration-500 md:block md:group-hover:opacity-100"
+            />
+          ) : null}
+          {/* Thin white inset outline, 12px inside the image edge. */}
+          <div
+            className="pointer-events-none absolute inset-3 border border-background"
+            aria-hidden="true"
+          />
+          {service.onSale || service.newArrival || soldOut ? (
+            <div className="absolute left-4 top-4 flex flex-col items-start gap-1.5">
+              {soldOut ? <Badge compact={compact}>Sold out</Badge> : null}
+              {service.onSale ? <Badge compact={compact}>Sale</Badge> : null}
+              {service.newArrival ? <Badge compact={compact}>New</Badge> : null}
             </div>
           ) : null}
           <button
@@ -74,69 +96,64 @@ export function ServiceCard({
               event.stopPropagation();
               handleAddToCart();
             }}
-            aria-label={`Add ${service.name} to cart`}
-            className={`absolute right-3 top-3 inline-flex items-center justify-center rounded-full border shadow-card transition-all duration-200 active:scale-95 ${
+            disabled={soldOut}
+            aria-label={
+              soldOut
+                ? `${service.name} is sold out`
+                : `Add ${service.name} to cart`
+            }
+            className={`absolute right-4 top-4 inline-flex items-center justify-center border transition-colors duration-200 disabled:cursor-not-allowed ${
               compact ? "h-9 w-9" : "h-10 w-10"
             } ${
               added
-                ? "border-primary bg-primary text-primary-foreground shadow-hover"
-                : "border-border bg-surface/92 text-foreground hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-hover"
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-accent bg-background text-foreground hover:bg-primary hover:text-primary-foreground"
             }`}
           >
             {added ? (
-              <Check
-                className={`${compact ? "h-3.5 w-3.5" : "h-4 w-4"}`}
-                aria-hidden="true"
-              />
+              <Check className="h-4 w-4" aria-hidden="true" />
             ) : (
-              <ShoppingBag
-                className={`${compact ? "h-3.5 w-3.5" : "h-4 w-4"}`}
-                aria-hidden="true"
-              />
+              <ShoppingBag className="h-4 w-4" aria-hidden="true" />
             )}
           </button>
         </div>
+
         <div
-          className={`flex flex-1 flex-col ${compact ? "p-3.5 sm:p-4" : "p-4 sm:p-5"}`}
+          className={`flex flex-1 flex-col items-center ${compact ? "px-3 pt-4" : "px-4 pt-5 sm:px-5"}`}
         >
           {service.category ? (
             <p className="eyebrow hidden sm:block">{service.category}</p>
           ) : null}
           <h3
-            className={`mt-1 truncate leading-tight text-foreground ${compact ? "text-sm sm:text-base" : "text-base sm:mt-2 sm:text-xl"}`}
+            className={`font-heading font-semibold leading-tight text-foreground ${
+              compact ? "text-lg sm:text-xl" : "mt-2 text-xl sm:text-[1.5rem]"
+            }`}
           >
             {service.name}
           </h3>
           <div
-            className={`mt-2 flex items-center gap-2 ${compact ? "text-[0.72rem] sm:text-xs" : "text-xs sm:text-sm"}`}
+            className={`mt-3 flex flex-wrap items-center justify-center gap-3 ${compact ? "text-xs" : "text-[13px]"}`}
           >
             {service.onSale && service.originalPrice ? (
-              <span className="font-medium text-muted-foreground line-through">
+              <span className="text-muted-foreground line-through">
                 {service.originalPrice}
               </span>
             ) : null}
-            <span className="font-semibold text-primary sm:font-medium">
+            <span className="inline-flex rounded-full border border-accent px-3 py-1 font-semibold text-foreground">
               {service.price}
             </span>
           </div>
         </div>
       </Link>
 
-      <div
-        className={
-          compact
-            ? "px-3.5 pb-3.5 sm:px-4 sm:pb-4"
-            : "px-4 pb-4 sm:px-5 sm:pb-5"
-        }
-      >
+      <div className={compact ? "px-3 pb-4 pt-4" : "px-4 pb-5 pt-5 sm:px-5"}>
         <button
           type="button"
           onClick={handleBuyNow}
-          className={`w-full cursor-pointer rounded-button border border-primary bg-primary/12 font-semibold text-foreground shadow-card/40 transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:bg-primary hover:text-primary-foreground hover:shadow-hover ${
-            compact ? "px-3 py-2 text-xs sm:text-sm" : "px-4 py-2.5 text-sm"
-          }`}
+          disabled={soldOut}
+          className="w-full cursor-pointer bg-primary px-4 py-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors duration-200 hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-accent disabled:text-foreground"
         >
-          Buy Now
+          {soldOut ? "Sold out" : "Buy Now"}
         </button>
       </div>
     </article>

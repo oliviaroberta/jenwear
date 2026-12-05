@@ -11,11 +11,16 @@ import { useStorefrontData } from "./StorefrontDataContext";
 
 type CartEntry = {
   id: string;
+  /** Chosen size. Undefined for products without sizes. */
+  size?: string;
   quantity: number;
 };
 
 type CartLine = {
+  /** Unique per product and size. The same product in two sizes is two lines. */
+  key: string;
   product: ServiceItem;
+  size?: string;
   quantity: number;
   lineTotal: number;
 };
@@ -38,6 +43,7 @@ type CheckoutSession = {
   customer: CheckoutFormValues;
   items: Array<{
     id: string;
+    size?: string;
     name: string;
     quantity: number;
     amount: number;
@@ -53,9 +59,9 @@ type CartContextValue = {
   items: CartLine[];
   itemCount: number;
   subtotal: number;
-  addItem: (productId: string, quantity?: number) => void;
-  removeItem: (productId: string) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
+  addItem: (productId: string, quantity?: number, size?: string) => void;
+  removeItem: (lineKey: string) => void;
+  updateQuantity: (lineKey: string, quantity: number) => void;
   clearCart: () => void;
   lastCheckout: CheckoutSession | null;
   setLastCheckout: (checkout: CheckoutSession | null) => void;
@@ -67,6 +73,11 @@ const MIN_QUANTITY = 1;
 const MAX_QUANTITY = 99;
 
 const CartContext = createContext<CartContextValue | null>(null);
+
+/** Stable key for a cart line: product ID, plus the size when there is one. */
+export function cartLineKey(productId: string, size?: string) {
+  return size ? `${productId}::${size}` : productId;
+}
 
 function readJson<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;
@@ -114,7 +125,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (!product) continue;
 
       lines.push({
+        key: cartLineKey(entry.id, entry.size),
         product,
+        ...(entry.size ? { size: entry.size } : {}),
         quantity: entry.quantity,
         lineTotal: product.amount * entry.quantity,
       });
@@ -131,13 +144,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
       items,
       itemCount,
       subtotal,
-      addItem: (productId, quantity = 1) => {
+      addItem: (productId, quantity = 1, size) => {
         setEntries((current) => {
           const nextQuantity = clampQuantity(quantity);
-          const existing = current.find((entry) => entry.id === productId);
+          const key = cartLineKey(productId, size);
+          const existing = current.find(
+            (entry) => cartLineKey(entry.id, entry.size) === key,
+          );
           if (existing) {
             return current.map((entry) =>
-              entry.id === productId
+              cartLineKey(entry.id, entry.size) === key
                 ? {
                     ...entry,
                     quantity: clampQuantity(entry.quantity + nextQuantity),
@@ -145,17 +161,26 @@ export function CartProvider({ children }: { children: ReactNode }) {
                 : entry,
             );
           }
-          return [...current, { id: productId, quantity: nextQuantity }];
+          return [
+            ...current,
+            {
+              id: productId,
+              ...(size ? { size } : {}),
+              quantity: nextQuantity,
+            },
+          ];
         });
       },
-      removeItem: (productId) =>
+      removeItem: (lineKey) =>
         setEntries((current) =>
-          current.filter((entry) => entry.id !== productId),
+          current.filter(
+            (entry) => cartLineKey(entry.id, entry.size) !== lineKey,
+          ),
         ),
-      updateQuantity: (productId, quantity) =>
+      updateQuantity: (lineKey, quantity) =>
         setEntries((current) =>
           current.map((entry) =>
-            entry.id === productId
+            cartLineKey(entry.id, entry.size) === lineKey
               ? { ...entry, quantity: clampQuantity(quantity) }
               : entry,
           ),

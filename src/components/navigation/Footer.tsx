@@ -1,114 +1,157 @@
-import { NavLink } from "react-router-dom";
-import { Mail, MapPin, Phone } from "lucide-react";
+import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { businessContent } from "@/business";
 import { SocialLinks } from "@/components/common/SocialLinks";
+import { Wordmark } from "@/components/common/Wordmark";
 import { buildMailtoUrl, buildTelUrl } from "@/lib/site-settings";
+import { whatsappLink } from "@/lib/whatsapp";
 import { useSiteContent } from "@/store/SiteContentContext";
+
+/** True only for real values. Empty values and TODO placeholders never reach the live site. */
+function hasValue(value?: string | null): value is string {
+  return Boolean(value && value.trim() && !value.includes("TODO"));
+}
+
+function FooterHeading({ children }: { children: ReactNode }) {
+  return (
+    <h2 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
+      {children}
+    </h2>
+  );
+}
+
+const linkClass =
+  "text-sm text-footer-text transition-colors duration-200 hover:text-accent";
 
 export function Footer() {
   const year = new Date().getFullYear();
   const { config } = useSiteContent();
-  const phoneNumbers = config.phoneNumbers;
+  const phoneNumbers = config.phoneNumbers.filter(hasValue);
+  const hasContact =
+    phoneNumbers.length > 0 ||
+    hasValue(config.whatsapp) ||
+    hasValue(config.email) ||
+    hasValue(config.address) ||
+    hasValue(config.openingHours);
+  const hasSocial =
+    hasValue(config.socialLinks.instagram) || hasValue(config.socialLinks.tiktok);
 
   return (
-    <footer className="footer-blend border-t border-footer-muted/25 text-footer-foreground">
-      <div className="container-page grid gap-8 py-10 sm:py-12 lg:grid-cols-[1.4fr_1fr_1.2fr]">
-        <div className="max-w-sm">
-          <img
-            src={config.logoOnDark}
-            alt={config.businessName}
-            width={64}
-            height={64}
-            className="mb-4 h-16 w-auto object-contain"
-          />
-          <p className="font-heading text-2xl font-semibold text-footer-foreground">
-            {config.businessName}
+    <footer className="bg-footer text-footer-text">
+      <div className="container-page grid grid-cols-1 gap-10 gap-x-10 pb-10 pt-12 sm:grid-cols-2 sm:pt-14 lg:grid-cols-4 lg:pb-12 lg:pt-16">
+        {/* Brand */}
+        <div>
+          <Wordmark variant="light" size="sm" />
+          <p className="mt-5 max-w-[260px] text-[14px] leading-[1.7] text-footer-subtle">
+            {businessContent.copy.footer.tagline}
           </p>
-          <p className="mt-2 text-sm font-medium leading-relaxed text-footer-foreground/85">
-            {config.tagline}.
-          </p>
-          <SocialLinks className="mt-5" />
         </div>
 
-        <nav aria-label="Footer">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-footer-foreground">
-            Explore
-          </h2>
-          <ul className="mt-4 space-y-2.5">
-            {config.navigation.map((item) => (
-              <li key={item.path}>
-                <NavLink
-                  to={item.path}
-                  end={item.path === "/"}
-                  className={({ isActive }) =>
-                    `inline-flex items-center border-b border-transparent pb-0.5 text-sm font-semibold transition-all duration-200 hover:translate-x-0.5 hover:border-footer-foreground hover:text-footer-foreground ${isActive ? "text-footer-foreground" : "text-footer-foreground/85"}`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              </li>
-            ))}
+        {/* Shop */}
+        <nav aria-label="Shop">
+          <FooterHeading>Shop</FooterHeading>
+          <ul className="mt-5 flex flex-col gap-3">
+            <li>
+              <Link to="/shop" className={linkClass}>
+                All products
+              </Link>
+            </li>
+            <li>
+              <Link to="/sale" className={linkClass}>
+                Sale
+              </Link>
+            </li>
+            <li>
+              <Link to="/client-cam" className={linkClass}>
+                Client Cam
+              </Link>
+            </li>
           </ul>
         </nav>
 
-        <div>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-footer-foreground">
-            Visit &amp; Contact
-          </h2>
-          <ul className="mt-4 space-y-3 text-sm text-footer-foreground">
-            <li className="flex gap-3">
-              <MapPin
-                className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                aria-hidden="true"
-              />
-              <span className="font-medium text-footer-foreground/85">
-                {config.address}
-              </span>
+        {/* Help */}
+        <nav aria-label="Help">
+          <FooterHeading>Help</FooterHeading>
+          <ul className="mt-5 flex flex-col gap-3">
+            <li>
+              <Link to="/about" className={linkClass}>
+                About us
+              </Link>
             </li>
-            <li className="flex gap-3">
-              <Phone
-                className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                aria-hidden="true"
-              />
-              <div className="flex flex-col gap-1">
-                {phoneNumbers.map((phone) => (
-                  <a
-                    key={phone}
-                    className="inline-flex w-fit items-center border-b border-transparent pb-0.5 font-semibold transition-all duration-200 hover:translate-x-0.5 hover:border-footer-foreground hover:text-footer-foreground"
-                    href={buildTelUrl(phone)}
-                  >
-                    {phone}
-                  </a>
-                ))}
-              </div>
+            <li>
+              <Link to="/contact" className={linkClass}>
+                Contact
+              </Link>
             </li>
-            <li className="flex gap-3">
-              <Mail
-                className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                aria-hidden="true"
-              />
-              <a
-                className="inline-flex w-fit items-center border-b border-transparent pb-0.5 font-semibold transition-all duration-200 hover:translate-x-0.5 hover:border-footer-foreground hover:text-footer-foreground"
-                href={buildMailtoUrl(config.email)}
-              >
-                {config.email}
-              </a>
+            <li>
+              {/* TODO: point to a Delivery & returns page once it exists. Until then it links to Contact. */}
+              <Link to="/contact" className={linkClass}>
+                Delivery &amp; returns
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact#faq" className={linkClass}>
+                FAQs
+              </Link>
             </li>
           </ul>
-          {config.openingHours ? (
-            <p className="mt-4 text-sm font-medium leading-relaxed text-footer-foreground/85">
-              {config.openingHours}
-            </p>
-          ) : null}
-        </div>
+        </nav>
+
+        {/* Get in touch: each line hidden when its value is empty or TODO. Social logos sit below. */}
+        {hasContact || hasSocial ? (
+          <div>
+            <FooterHeading>Get in touch</FooterHeading>
+            {hasContact ? (
+              <ul className="mt-5 flex flex-col gap-3 text-[14px] leading-[1.7] text-footer-text">
+                {phoneNumbers.map((phone) => (
+                  <li key={phone}>
+                    <a href={buildTelUrl(phone)} className={linkClass}>
+                      {phone}
+                    </a>
+                  </li>
+                ))}
+                {hasValue(config.whatsapp) ? (
+                  <li>
+                    <a
+                      href={whatsappLink(undefined, config.whatsapp)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      Chat on WhatsApp
+                    </a>
+                  </li>
+                ) : null}
+                {hasValue(config.email) ? (
+                  <li>
+                    <a href={buildMailtoUrl(config.email)} className={linkClass}>
+                      {config.email}
+                    </a>
+                  </li>
+                ) : null}
+                {hasValue(config.address) ? (
+                  <li className="text-footer-subtle">{config.address}</li>
+                ) : null}
+                {hasValue(config.openingHours) ? (
+                  <li className="text-footer-subtle">{config.openingHours}</li>
+                ) : null}
+              </ul>
+            ) : null}
+            {hasSocial ? (
+              <SocialLinks
+                tone="light"
+                iconSize="h-[26px] w-[26px]"
+                className="mt-6"
+              />
+            ) : null}
+          </div>
+        ) : null}
       </div>
 
-      <div className="border-t border-footer-muted/25">
-        <div className="container-page py-3 text-center">
-          <p className="text-xs font-medium text-footer-foreground/85">
-            Copyright {year} {config.copyright}
-          </p>
-          <p className="mt-2 text-[0.7rem] font-medium tracking-[0.08em] text-footer-muted">
-            Created by Olivia-Roberta
+      <div className="border-t border-footer-divider">
+        <div className="container-page flex flex-col items-center justify-between gap-3 pb-24 pt-[22px] sm:pb-7 text-center text-xs text-footer-muted sm:flex-row sm:text-left">
+          <p>
+            © {year} {config.businessName}. All rights reserved.
           </p>
         </div>
       </div>

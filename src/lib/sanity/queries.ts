@@ -47,6 +47,7 @@ const productFields = `
   shortDescription,
   fullDescription,
   inStock,
+  "sizes": sizes[]{ size, inStock },
   featured,
   newArrival,
   launchDate,
@@ -74,8 +75,7 @@ export const categoriesQuery = `
 export const productsQuery = `
   *[
     _type == "product" &&
-    !(_id in path("drafts.**")) &&
-    inStock == true
+    !(_id in path("drafts.**"))
   ] | order(coalesce(sortOrder, 0) asc, name asc) {
     ${productFields}
   }

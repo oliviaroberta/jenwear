@@ -140,6 +140,34 @@ export const productType = defineType({
         }),
     }),
     defineField({
+      name: 'sizes',
+      title: 'Sizes',
+      type: 'array',
+      description: 'Optional. Add the sizes this piece comes in and whether each one is in stock. Leave empty for one-size pieces.',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'productSize',
+          fields: [
+            defineField({
+              name: 'size',
+              title: 'Size',
+              type: 'string',
+              description: 'For example S, M, L, XL or 8, 10, 12.',
+              validation: (rule) => rule.required(),
+            }),
+            defineField({name: 'inStock', title: 'In stock', type: 'boolean', initialValue: true}),
+          ],
+          preview: {
+            select: {title: 'size', inStock: 'inStock'},
+            prepare({title, inStock}) {
+              return {title, subtitle: inStock === false ? 'Out of stock' : 'In stock'}
+            },
+          },
+        }),
+      ],
+    }),
+    defineField({
       name: 'sortOrder',
       title: 'Sort order',
       type: 'number',

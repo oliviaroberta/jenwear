@@ -1,41 +1,47 @@
-import { Facebook, Instagram, Music2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useSiteContent } from "@/store/SiteContentContext";
+import { SocialIconLink, type SocialKind } from "./SocialIcons";
 
-export function SocialLinks({ className }: { className?: string }) {
+function isReal(value?: string | null): value is string {
+  return Boolean(value && value.trim() && !value.includes("TODO"));
+}
+
+/**
+ * Instagram and TikTok brand logos, 14px apart. Links that are empty or TODO are hidden.
+ * WhatsApp is not shown here: it has its own text link and the floating button.
+ */
+export function SocialLinks({
+  className,
+  tone = "dark",
+  iconSize,
+}: {
+  className?: string;
+  tone?: "dark" | "light";
+  iconSize?: string;
+}) {
   const { config } = useSiteContent();
-  const { socialLinks } = config;
-  const items = [
-    {
-      key: "instagram",
-      label: "Instagram",
-      href: socialLinks.instagram,
-      Icon: Instagram,
-    },
-    { key: "tiktok", label: "TikTok", href: socialLinks.tiktok, Icon: Music2 },
-    {
-      key: "facebook",
-      label: "Facebook",
-      href: socialLinks.facebook,
-      Icon: Facebook,
-    },
-  ].filter((item) => Boolean(item.href));
+  const items: { kind: SocialKind; href: string }[] = [];
+
+  if (isReal(config.socialLinks.instagram)) {
+    items.push({ kind: "instagram", href: config.socialLinks.instagram });
+  }
+  if (isReal(config.socialLinks.tiktok)) {
+    items.push({ kind: "tiktok", href: config.socialLinks.tiktok });
+  }
 
   if (items.length === 0) return null;
 
   return (
-    <ul className={cn("flex items-center gap-3", className)}>
-      {items.map(({ key, label, href, Icon }) => (
-        <li key={key}>
-          <a
+    <ul className={cn("flex items-center gap-[14px]", className)}>
+      {items.map(({ kind, href }) => (
+        <li key={kind}>
+          <SocialIconLink
+            kind={kind}
             href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${config.businessName} on ${label}`}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-button border border-border bg-surface/90 text-foreground shadow-card/30 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-card"
-          >
-            <Icon className="h-4 w-4" aria-hidden="true" />
-          </a>
+            businessName={config.businessName}
+            tone={tone}
+            {...(iconSize ? { iconSize } : {})}
+          />
         </li>
       ))}
     </ul>
