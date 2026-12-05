@@ -1,4 +1,5 @@
 import { getSanityConfig, isDevLogging } from "../config.js";
+import { galleryItemsQuery } from "./queries.js";
 
 function buildSanityQueryUrl(query) {
   const { projectId, dataset, apiVersion } = getSanityConfig();
@@ -15,66 +16,6 @@ function buildSanityQueryUrl(query) {
   };
 }
 
-const imageFields = `
-  alt,
-  hotspot,
-  crop,
-  asset->{
-    _id,
-    url
-  }
-`;
-
-const videoFields = `
-  title,
-  accessibilityLabel,
-  autoplay,
-  loop,
-  videoFile{
-    asset->{
-      _id,
-      url,
-      mimeType,
-      originalFilename
-    }
-  },
-  posterImage{
-    ${imageFields}
-  }
-`;
-
-const galleryQuery = `
-  *[
-    _type == "galleryItem" &&
-    visible == true &&
-    !(_id in path("drafts.**"))
-  ] | order(coalesce(sortOrder, 0) asc, _createdAt desc) {
-    _id,
-    title,
-    "slug": slug.current,
-    mediaType,
-    image{
-      ${imageFields}
-    },
-    video{
-      ${videoFields}
-    },
-    caption,
-    customerName,
-    instagramHandle,
-    category->{
-      title,
-      "slug": slug.current
-    },
-    product->{
-      _id,
-      name,
-      "slug": slug.current
-    },
-    featured,
-    sortOrder
-  }
-`;
 
 async function fetchSanityQuery(query) {
   const { url } = buildSanityQueryUrl(query);
@@ -99,10 +40,10 @@ export async function handleSanityGallery(req) {
     return { status: 405, body: { message: "Method not allowed." } };
   }
 
-  const { projectId, dataset, apiVersion } = buildSanityQueryUrl(galleryQuery);
+  const { projectId, dataset, apiVersion } = buildSanityQueryUrl(galleryItemsQuery);
 
   try {
-    const gallery = await fetchSanityQuery(galleryQuery);
+    const gallery = await fetchSanityQuery(galleryItemsQuery);
 
     return {
       status: 200,

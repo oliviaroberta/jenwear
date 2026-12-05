@@ -28,7 +28,7 @@ export function ClientCamStripSection() {
   }
 
   return (
-    <section className="bg-background py-14 sm:py-20 lg:py-24">
+    <section className="bg-background section-space">
       <div className="container-page">
         <FadeIn>
           <SectionHeading title="Client Cam" />
@@ -36,7 +36,7 @@ export function ClientCamStripSection() {
             <TextLink to="/client-cam">See more</TextLink>
           </div>
         </FadeIn>
-        <ul className="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:pb-0 lg:grid-cols-6">
+        <ul className="mt-6 sm:mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:pb-0 lg:grid-cols-6">
           {items.map((item) => (
             <li key={item.id} className="min-w-[60%] snap-start sm:min-w-0">
               <Link to="/client-cam" className="group block overflow-hidden bg-placeholder">

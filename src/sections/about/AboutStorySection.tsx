@@ -1,12 +1,13 @@
-import { businessContent } from "@/business";
+import { useSiteContent } from "@/store/SiteContentContext";
 import { FadeIn } from "@/components/common/FadeIn";
 
 /** Two columns on desktop, image first on phones. The image sits in front of a nude offset frame. */
 export function AboutStorySection() {
-  const copy = businessContent.copy.about;
+  const { content } = useSiteContent();
+  const copy = content.copy.about;
 
   return (
-    <section className="bg-background py-14 sm:py-20 lg:py-24">
+    <section className="bg-background section-space">
       <div className="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <FadeIn>
           <div className="relative mx-auto w-full max-w-md">
@@ -19,7 +20,7 @@ export function AboutStorySection() {
               {copy.storyImage ? (
                 <img
                   src={copy.storyImage}
-                  alt={copy.founderName}
+                  alt={copy.storyImageAlt}
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />
@@ -50,7 +51,7 @@ export function AboutStorySection() {
                 </p>
               ))}
             </div>
-            <div className="mt-10 flex items-center gap-4">
+            <div className="mt-6 sm:mt-8 flex items-center gap-4">
               <span className="h-px w-10 bg-accent" aria-hidden="true" />
               <p className="font-heading text-xl italic text-foreground">
                 {copy.founderName}, {copy.founderTitle}

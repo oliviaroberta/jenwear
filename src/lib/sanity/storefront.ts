@@ -67,17 +67,12 @@ export type SanityProduct = {
 export type SanityGalleryItem = {
   _id: string;
   title?: string;
-  slug?: string;
   mediaType?: "Image" | "Video";
   image?: SanityImage;
   video?: SanityVideo;
   caption?: string;
   customerName?: string;
   instagramHandle?: string;
-  category?: {
-    title?: string;
-    slug?: string;
-  };
   product?: {
     _id?: string;
     name?: string;
@@ -278,7 +273,6 @@ export function mapSanityGalleryItem(
   return {
     id: item._id,
     title: item.title?.trim() || "Gallery item",
-    ...(item.slug ? { slug: item.slug } : {}),
     mediaType,
     ...(image ? { image } : {}),
     ...(video ? { video } : {}),
@@ -289,12 +283,6 @@ export function mapSanityGalleryItem(
       : {}),
     ...(item.instagramHandle?.trim()
       ? { instagramHandle: item.instagramHandle.trim().replace(/^@/, "") }
-      : {}),
-    ...(item.category?.title?.trim()
-      ? { categoryName: item.category.title.trim() }
-      : {}),
-    ...(item.category?.slug?.trim()
-      ? { categorySlug: item.category.slug.trim() }
       : {}),
     ...(item.product?.name?.trim()
       ? { productName: item.product.name.trim() }

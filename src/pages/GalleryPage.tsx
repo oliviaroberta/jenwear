@@ -44,7 +44,7 @@ export function GalleryPage() {
     ? config.socialLinks.instagram
     : "";
   const whatsappUrl = isReal(config.whatsapp)
-    ? whatsappLink(undefined, config.whatsapp)
+    ? whatsappLink(config.whatsappMessage, config.whatsapp)
     : "";
 
   return (
@@ -62,7 +62,7 @@ export function GalleryPage() {
         </div>
       </header>
 
-      <section className="container-page py-12 sm:py-16">
+      <section className="container-page pt-6 sm:pt-8">
         {isLoading ? (
           <div className="columns-2 gap-4 md:columns-3 lg:columns-4" aria-busy="true">
             {SKELETON_HEIGHTS.map((height, index) => (
@@ -93,7 +93,7 @@ export function GalleryPage() {
         )}
       </section>
 
-      <section className="container-page pb-14 sm:pb-20 lg:pb-24">
+      <section className="container-page section-space">
         <div className="flex flex-col items-start justify-between gap-8 border border-accent bg-background p-8 sm:p-10 md:flex-row md:items-center lg:p-12">
           <div className="max-w-xl">
             <h2 className="font-heading text-[2rem] font-semibold leading-tight text-foreground sm:text-[2.25rem]">

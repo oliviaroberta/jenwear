@@ -3,7 +3,8 @@ import { useSiteContent } from "@/store/SiteContentContext";
 export function AnnouncementBar() {
   const { content } = useSiteContent();
 
-  if (!content.announcement) return null;
+  // Hidden when switched off in Sanity, when the text is empty, or while it is still a TODO placeholder.
+  if (!content.announcement || content.announcement.startsWith("TODO")) return null;
 
   return (
     <div className="border-b border-accent bg-background">

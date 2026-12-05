@@ -3,7 +3,9 @@ import type {
   BenefitItem,
   BusinessConfig,
   BusinessContent,
+  FAQItem,
   PromotionContent,
+  SiteCopy,
 } from "@/types/business";
 import {
   buildInstagramUrl,
@@ -14,19 +16,39 @@ import {
   type OpeningHoursEntry,
 } from "@/lib/site-settings";
 import { sanityClient } from "./client";
-import { homePageQuery, siteSettingsQuery } from "./queries";
+import {
+  aboutPageQuery,
+  deliveryReturnsQuery,
+  faqsQuery,
+  homePageQuery,
+  siteSettingsQuery,
+} from "./queries";
 import {
   buildImageUrl,
   mapSanityCategory,
   mapSanityProduct,
-  mapSanityVideo,
   type SanityCategory,
   type SanityImage,
   type SanityProduct,
-  type SanityVideo,
   type StorefrontCategory,
   type StorefrontProduct,
 } from "./storefront";
+
+/** One block of rich text from Sanity (Delivery & returns). Rendered by DeliveryReturnsPage. */
+export type PortableTextSpan = {
+  _type?: string;
+  text?: string;
+  marks?: string[];
+};
+
+export type PortableTextBlock = {
+  _type: string;
+  _key?: string;
+  style?: string;
+  listItem?: string;
+  markDefs?: Array<{ _key: string; _type: string; href?: string }>;
+  children?: PortableTextSpan[];
+};
 
 type SanityPhoneNumber = {
   value?: string | null;
@@ -38,30 +60,71 @@ type SanityContentPair = {
 };
 
 type SanitySiteSettings = {
+  announcementBarEnabled?: boolean | null;
+  announcementBarText?: string | null;
   contactEmail?: string | null;
   phoneNumbers?: SanityPhoneNumber[] | null;
   whatsappNumber?: string | null;
+  whatsappMessage?: string | null;
+  location?: string | null;
+  openingHours?: OpeningHoursEntry[] | null;
   instagramHandle?: string | null;
   tiktokHandle?: string | null;
-  openingHours?: OpeningHoursEntry[] | null;
-  announcementBarText?: string | null;
+  footerTagline?: string | null;
+};
+
+type SanityPromotionalBanner = {
+  enabled?: boolean | null;
+  heading?: string | null;
+  text?: string | null;
+  buttonLabel?: string | null;
+  buttonLink?: string | null;
+  image?: SanityImage;
 };
 
 type SanityHomePage = {
+  heroEyebrow?: string | null;
   heroHeading?: string | null;
+  heroItalicWord?: string | null;
   heroSubtext?: string | null;
   heroImage?: SanityImage;
   featuredCategories?: SanityCategory[] | null;
   featuredProducts?: SanityProduct[] | null;
+  whyHeading?: string | null;
   whyChooseUsItems?: SanityContentPair[] | null;
-  brandStatement?: string | null;
-  brandStatementImage?: SanityImage;
+  howToOrderHeading?: string | null;
   howToOrderSteps?: SanityContentPair[] | null;
+  promotionalBanner?: SanityPromotionalBanner | null;
+};
+
+type SanityAboutPage = {
+  storyHeading?: string | null;
+  storyParagraphs?: string[] | null;
+  storyPhoto?: SanityImage;
+  founderName?: string | null;
+  brandStatement?: string | null;
+  values?: SanityContentPair[] | null;
+  ctaHeading?: string | null;
+  ctaText?: string | null;
+};
+
+type SanityFaq = {
+  _id: string;
+  question?: string | null;
+  answer?: string | null;
+};
+
+type SanityDeliveryReturns = {
+  heading?: string | null;
+  body?: PortableTextBlock[] | null;
 };
 
 type SiteContentPayload = {
   siteSettings?: SanitySiteSettings | null;
   homePage?: SanityHomePage | null;
+  aboutPage?: SanityAboutPage | null;
+  faqs?: SanityFaq[] | null;
+  deliveryReturns?: SanityDeliveryReturns | null;
   message?: string;
   error?: string;
   details?: unknown;
@@ -85,6 +148,10 @@ export type ResolvedSiteContent = {
     featuredProductCards: StorefrontProduct[];
     whyChooseUsItems: BenefitItem[];
     howToOrderSteps: ResolvedHowToOrderStep[];
+  };
+  deliveryReturns: {
+    heading: string;
+    body: PortableTextBlock[];
   };
 };
 
@@ -121,9 +188,13 @@ function trimToValue(value?: string | null) {
   return nextValue ? nextValue : "";
 }
 
-function isSiteContentPayload(
-  payload: unknown,
-): payload is Required<Pick<SiteContentPayload, "siteSettings" | "homePage">> {
+/** Sanity text that is still a TODO placeholder is treated as empty. */
+function realText(value?: string | null) {
+  const nextValue = trimToValue(value);
+  return nextValue.startsWith("TODO") ? "" : nextValue;
+}
+
+function isSiteContentPayload(payload: unknown): payload is SiteContentPayload {
   if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
     return false;
   }
@@ -152,14 +223,16 @@ function mergeBenefitItems(items?: SanityContentPair[] | null) {
 }
 
 function mergeHowToOrderSteps(items?: SanityContentPair[] | null) {
-  return defaultHowToOrderSteps.map((step, index) => {
-    const item = items?.[index];
+  const sanitySteps = (items || []).filter((item) => trimToValue(item?.title));
 
-    return {
-      title: trimToValue(item?.title) || step.title,
-      description: trimToValue(item?.description) || step.description,
-    };
-  });
+  if (sanitySteps.length === 0) {
+    return defaultHowToOrderSteps;
+  }
+
+  return sanitySteps.map((item) => ({
+    title: trimToValue(item.title),
+    description: trimToValue(item.description),
+  }));
 }
 
 function resolveFeaturedCategories(categories?: SanityCategory[] | null) {
@@ -178,17 +251,64 @@ function resolveFeaturedProducts(products?: SanityProduct[] | null) {
     .map(mapSanityProduct);
 }
 
-function resolvePromotion(homePage?: SanityHomePage | null): PromotionContent {
-  const backgroundImage = homePage?.brandStatementImage?.asset?._id
-    ? buildImageUrl(homePage.brandStatementImage, 1400, 900)
-    : businessContent.promotion.backgroundImage;
+/** The banner only shows when it is switched on and has a heading. Otherwise it is hidden. */
+function resolvePromotion(banner?: SanityPromotionalBanner | null): PromotionContent {
+  const fallback = businessContent.promotion;
+
+  if (banner?.enabled !== true) {
+    return { ...fallback, heading: "" };
+  }
+
+  const backgroundImage =
+    (banner.image?.asset?._id
+      ? buildImageUrl(banner.image, 1400, 900)
+      : undefined) || fallback.backgroundImage;
 
   return {
-    ...businessContent.promotion,
-    text:
-      trimToValue(homePage?.brandStatement) || businessContent.promotion.text,
+    heading: realText(banner.heading),
+    text: realText(banner.text),
+    buttonLabel: realText(banner.buttonLabel) || fallback.buttonLabel,
+    buttonLink: trimToValue(banner.buttonLink) || fallback.buttonLink,
     ...(backgroundImage ? { backgroundImage } : {}),
   };
+}
+
+function resolveAboutCopy(about?: SanityAboutPage | null): SiteCopy["about"] {
+  const fallback = businessContent.copy.about;
+  const paragraphs = (about?.storyParagraphs || [])
+    .map((paragraph) => trimToValue(paragraph))
+    .filter(Boolean);
+  const values = (about?.values || [])
+    .filter((value) => trimToValue(value?.title))
+    .map((value) => ({
+      title: trimToValue(value.title),
+      description: trimToValue(value.description),
+    }));
+
+  return {
+    ...fallback,
+    storyHeading: realText(about?.storyHeading) || fallback.storyHeading,
+    storyParagraphs: paragraphs.length > 0 ? paragraphs : fallback.storyParagraphs,
+    storyImage: about?.storyPhoto?.asset?._id
+      ? buildImageUrl(about.storyPhoto, 900, 1200)
+      : fallback.storyImage,
+    storyImageAlt: trimToValue(about?.storyPhoto?.alt) || fallback.storyImageAlt,
+    founderName: realText(about?.founderName) || fallback.founderName,
+    brandStatement: realText(about?.brandStatement) || fallback.brandStatement,
+    values: values.length > 0 ? values : fallback.values,
+    ctaHeading: realText(about?.ctaHeading) || fallback.ctaHeading,
+    ctaText: realText(about?.ctaText) || fallback.ctaText,
+  };
+}
+
+function resolveFaqs(faqs?: SanityFaq[] | null): FAQItem[] {
+  return (faqs || [])
+    .filter((faq) => trimToValue(faq?.question) && trimToValue(faq?.answer))
+    .map((faq) => ({
+      id: faq._id,
+      question: trimToValue(faq.question),
+      answer: trimToValue(faq.answer),
+    }));
 }
 
 function resolveConfig(
@@ -204,11 +324,14 @@ function resolveConfig(
   return {
     ...businessConfig,
     email: trimToValue(siteSettings?.contactEmail) || businessConfig.email,
+    address: realText(siteSettings?.location) || businessConfig.address,
     phone: phoneNumbers.join(" / "),
     phoneNumbers,
     whatsapp: normalizeWhatsAppNumber(
       siteSettings?.whatsappNumber || businessConfig.whatsapp,
     ),
+    whatsappMessage:
+      realText(siteSettings?.whatsappMessage) || businessConfig.whatsappMessage,
     openingHours: resolvedOpeningHours,
     openingHoursEntries:
       openingHoursEntries.length > 0
@@ -228,8 +351,19 @@ function resolveConfig(
   };
 }
 
+/** The hero headline is the first part plus an optional italic word, e.g. "Effortless, made *beautiful*". */
+function resolveHeroHeading(homePage?: SanityHomePage | null, fallback = businessContent.hero.heading) {
+  const heading = realText(homePage?.heroHeading);
+  if (!heading) return fallback;
+
+  const italicWord = realText(homePage?.heroItalicWord);
+  return italicWord ? `${heading} *${italicWord}*` : heading;
+}
+
 function resolveContent(
   homePage?: SanityHomePage | null,
+  aboutPage?: SanityAboutPage | null,
+  faqs?: SanityFaq[] | null,
 ): ResolvedSiteContent["content"] {
   const featuredCategoryCards = resolveFeaturedCategories(
     homePage?.featuredCategories,
@@ -240,19 +374,29 @@ function resolveContent(
 
   return {
     ...businessContent,
-    announcement: businessContent.announcement,
     hero: {
       ...businessContent.hero,
-      heading:
-        trimToValue(homePage?.heroHeading) || businessContent.hero.heading,
-      text: trimToValue(homePage?.heroSubtext) || businessContent.hero.text,
+      eyebrow: realText(homePage?.heroEyebrow) || businessContent.hero.eyebrow,
+      heading: resolveHeroHeading(homePage),
+      text: realText(homePage?.heroSubtext) || businessContent.hero.text,
       image: homePage?.heroImage?.asset?._id
         ? buildImageUrl(homePage.heroImage, 1200, 1380)
         : businessContent.hero.image,
       imageAlt:
         trimToValue(homePage?.heroImage?.alt) || businessContent.hero.imageAlt,
     },
-    promotion: resolvePromotion(homePage),
+    copy: {
+      ...businessContent.copy,
+      about: resolveAboutCopy(aboutPage),
+      home: {
+        ...businessContent.copy.home,
+        whyHeading: realText(homePage?.whyHeading) || businessContent.copy.home.whyHeading,
+        howToOrderHeading:
+          realText(homePage?.howToOrderHeading) || businessContent.copy.home.howToOrderHeading,
+      },
+    },
+    faqs: resolveFaqs(faqs),
+    promotion: resolvePromotion(homePage?.promotionalBanner),
     featuredCategoryCards,
     featuredProductCards,
     whyChooseUsItems: mergeBenefitItems(homePage?.whyChooseUsItems),
@@ -260,21 +404,38 @@ function resolveContent(
   };
 }
 
-function mergeResolvedContent(
-  siteSettings?: SanitySiteSettings | null,
-  homePage?: SanityHomePage | null,
-): ResolvedSiteContent {
+function resolveDeliveryReturns(deliveryReturns?: SanityDeliveryReturns | null) {
+  return {
+    heading: realText(deliveryReturns?.heading) || "Delivery & returns",
+    body: deliveryReturns?.body || [],
+  };
+}
+
+function mergeResolvedContent(payload: SiteContentPayload | null): ResolvedSiteContent {
+  const siteSettings = payload?.siteSettings;
   const config = resolveConfig(siteSettings);
-  const content = resolveContent(homePage);
+  const content = resolveContent(payload?.homePage, payload?.aboutPage, payload?.faqs);
+
+  // The announcement bar is hidden when switched off, or when its text is empty or a TODO.
+  const announcement =
+    siteSettings?.announcementBarEnabled === false
+      ? ""
+      : realText(siteSettings?.announcementBarText) || businessContent.announcement;
 
   return {
     config,
     content: {
       ...content,
-      announcement:
-        trimToValue(siteSettings?.announcementBarText) ||
-        businessContent.announcement,
+      announcement,
+      copy: {
+        ...content.copy,
+        footer: {
+          tagline:
+            realText(siteSettings?.footerTagline) || businessContent.copy.footer.tagline,
+        },
+      },
     },
+    deliveryReturns: resolveDeliveryReturns(payload?.deliveryReturns),
   };
 }
 
@@ -300,16 +461,26 @@ async function fetchSiteContentFromApi() {
     );
   }
 
-  return mergeResolvedContent(payload.siteSettings, payload.homePage);
+  return mergeResolvedContent(payload);
 }
 
 async function fetchSiteContentFromBrowserSanity() {
-  const [siteSettings, homePage] = await Promise.all([
-    sanityClient.fetch<SanitySiteSettings | null>(siteSettingsQuery),
-    sanityClient.fetch<SanityHomePage | null>(homePageQuery),
-  ]);
+  const [siteSettings, homePage, aboutPage, faqs, deliveryReturns] =
+    await Promise.all([
+      sanityClient.fetch<SanitySiteSettings | null>(siteSettingsQuery),
+      sanityClient.fetch<SanityHomePage | null>(homePageQuery),
+      sanityClient.fetch<SanityAboutPage | null>(aboutPageQuery),
+      sanityClient.fetch<SanityFaq[] | null>(faqsQuery),
+      sanityClient.fetch<SanityDeliveryReturns | null>(deliveryReturnsQuery),
+    ]);
 
-  return mergeResolvedContent(siteSettings, homePage);
+  return mergeResolvedContent({
+    siteSettings,
+    homePage,
+    aboutPage,
+    faqs,
+    deliveryReturns,
+  });
 }
 
 export async function fetchResolvedSiteContent() {
@@ -341,7 +512,7 @@ export async function fetchResolvedSiteContent() {
           "Direct browser Sanity site content fetch failed. Using hardcoded defaults.",
           browserError instanceof Error ? browserError.message : browserError,
         );
-        const fallbackContent = mergeResolvedContent(null, null);
+        const fallbackContent = mergeResolvedContent(null);
         resolvedSiteContentCache = fallbackContent;
         return fallbackContent;
       }

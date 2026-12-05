@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { businessContent } from "@/business";
 import { SocialLinks } from "@/components/common/SocialLinks";
 import { Wordmark } from "@/components/common/Wordmark";
 import { buildMailtoUrl, buildTelUrl } from "@/lib/site-settings";
@@ -25,7 +24,7 @@ const linkClass =
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const { config } = useSiteContent();
+  const { config, content } = useSiteContent();
   const phoneNumbers = config.phoneNumbers.filter(hasValue);
   const hasContact =
     phoneNumbers.length > 0 ||
@@ -43,7 +42,7 @@ export function Footer() {
         <div>
           <Wordmark variant="light" size="sm" />
           <p className="mt-5 max-w-[260px] text-[14px] leading-[1.7] text-footer-subtle">
-            {businessContent.copy.footer.tagline}
+            {content.copy.footer.tagline}
           </p>
         </div>
 
@@ -84,8 +83,7 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              {/* TODO: point to a Delivery & returns page once it exists. Until then it links to Contact. */}
-              <Link to="/contact" className={linkClass}>
+              <Link to="/delivery-returns" className={linkClass}>
                 Delivery &amp; returns
               </Link>
             </li>
@@ -113,7 +111,7 @@ export function Footer() {
                 {hasValue(config.whatsapp) ? (
                   <li>
                     <a
-                      href={whatsappLink(undefined, config.whatsapp)}
+                      href={whatsappLink(config.whatsappMessage, config.whatsapp)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={linkClass}

@@ -129,6 +129,24 @@
   }
 }
 
+/*
+ * Section rhythm. --section-space comes from src/business/theme.ts (spacing) via theme-css.ts.
+ * section-space: top padding for every section, so the gap between two sections is one value.
+ * section-space-compact: a slightly tighter version, for the About brand statement.
+ * section-space-bottom: applied once to <main>, so the last section gets the same gap above the footer.
+ */
+@utility section-space {
+  padding-top: var(--section-space);
+}
+
+@utility section-space-compact {
+  padding-top: calc(var(--section-space) * 0.75);
+}
+
+@utility section-space-bottom {
+  padding-bottom: var(--section-space);
+}
+
 @utility container-page {
   width: 100%;
   margin-inline: auto;

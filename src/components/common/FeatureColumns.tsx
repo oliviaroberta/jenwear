@@ -29,7 +29,7 @@ export function FeatureColumns({
   const lastIndex = items.length - 1;
 
   return (
-    <ul className={`mx-auto mt-14 grid max-w-6xl grid-cols-1 ${columns}`}>
+    <ul className={`mx-auto mt-6 sm:mt-8 grid max-w-6xl grid-cols-1 ${columns}`}>
       {items.map((item, index) => (
         <li
           key={item.key}

@@ -23,7 +23,7 @@ export function SectionHeading({
     <div className={cn("mx-auto max-w-3xl text-center", className)}>
       {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
       {title ? (
-        <div className="mt-3 flex items-center gap-5 sm:gap-8">
+        <div className="mt-2.5 flex items-center gap-5 sm:gap-8">
           <span className="h-px flex-1 bg-accent" aria-hidden="true" />
           <Tag className="font-heading text-[2rem] font-semibold leading-tight text-foreground sm:text-[2.5rem]">
             <AccentText text={title} />
@@ -32,7 +32,7 @@ export function SectionHeading({
         </div>
       ) : null}
       {description ? (
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
+        <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
           {description}
         </p>
       ) : null}

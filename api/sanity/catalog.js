@@ -1,4 +1,5 @@
 import { getSanityConfig, isDevLogging } from "../config.js";
+import { categoriesQuery, productsQuery } from "./queries.js";
 
 function buildSanityQueryUrl(query) {
   const { projectId, dataset, apiVersion } = getSanityConfig();
@@ -15,87 +16,6 @@ function buildSanityQueryUrl(query) {
   };
 }
 
-const imageFields = `
-  alt,
-  hotspot,
-  crop,
-  asset->{
-    _id,
-    url
-  }
-`;
-
-const videoFields = `
-  title,
-  accessibilityLabel,
-  autoplay,
-  loop,
-  videoFile{
-    asset->{
-      _id,
-      url,
-      mimeType,
-      originalFilename
-    }
-  },
-  posterImage{
-    ${imageFields}
-  }
-`;
-
-const categoriesQuery = `
-  *[
-    _type == "category" &&
-    !(_id in path("drafts.**"))
-  ] | order(coalesce(sortOrder, 0) asc, title asc) {
-    _id,
-    title,
-    "slug": slug.current,
-    shortDescription,
-    sortOrder,
-    image{
-      ${imageFields}
-    }
-  }
-`;
-
-const productsQuery = `
-  *[
-    _type == "product" &&
-    !(_id in path("drafts.**")) &&
-    inStock == true
-  ] | order(coalesce(sortOrder, 0) asc, name asc) {
-    _id,
-    name,
-    "slug": slug.current,
-    price,
-    onSale,
-    salePrice,
-    shortDescription,
-    fullDescription,
-    inStock,
-    featured,
-    newArrival,
-    launchDate,
-    sortOrder,
-    mainImage{
-      ${imageFields}
-    },
-    galleryImages[]{
-      ${imageFields}
-    },
-    category->{
-      _id,
-      title,
-      "slug": slug.current,
-      shortDescription,
-      sortOrder,
-      image{
-        ${imageFields}
-      }
-    }
-  }
-`;
 
 async function fetchSanityQuery(query) {
   const { url } = buildSanityQueryUrl(query);

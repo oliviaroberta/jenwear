@@ -7,7 +7,8 @@ import type { BusinessContent } from "@/types/business";
  * These values are the fallbacks used when Sanity has no content for a field.
  */
 export const businessContent: BusinessContent = {
-  announcement: "TODO: announcement bar text",
+  // Empty means the announcement bar is hidden. Sanity supplies the real text.
+  announcement: "",
 
   hero: {
     eyebrow: "Welcome to Jenwear",
@@ -79,7 +80,7 @@ export const businessContent: BusinessContent = {
       id: "benefit-3",
       icon: "clock",
       title: "Fast, reliable delivery",
-      description: "Orders are packed with care and delivered quickly to your door, anywhere in [DELIVERY AREAS].",
+      description: "Orders are packed with care and delivered quickly to your door.",
     },
     {
       id: "benefit-4",
@@ -89,29 +90,15 @@ export const businessContent: BusinessContent = {
     },
   ],
 
-  faqs: [
-    {
-      id: "f1",
-      question: "How do I place an order?",
-      answer:
-        "Browse the collection, add products to your cart, and complete payment securely through the website checkout.",
-    },
-    {
-      id: "f2",
-      question: "TODO: FAQ question 2",
-      answer: "TODO: FAQ answer 2",
-    },
-    {
-      id: "f3",
-      question: "TODO: FAQ question 3",
-      answer: "TODO: FAQ answer 3",
-    },
-  ],
+  // FAQs are written in Sanity (FAQs). With none added, the FAQ section stays hidden.
+  faqs: [],
 
+  // Hidden while the heading is empty. Sanity supplies the real banner.
   promotion: {
-    heading: "TODO: promotion heading",
-    text: "TODO: promotion text",
+    heading: "",
+    text: "",
     buttonLabel: "Shop the Collection",
+    buttonLink: "/shop",
     backgroundImage: "/placeholders/brand.svg",
   },
 
@@ -135,6 +122,7 @@ export const businessContent: BusinessContent = {
       ],
       // Leave empty to show the placeholder frame. Add a Jenwear photo path to replace it.
       storyImage: "",
+      storyImageAlt: "Photo for the Jenwear story",
       storyImageLabel: "Photo of [founder] or the collection",
       founderName: "[Founder name]",
       founderTitle: "Founder",

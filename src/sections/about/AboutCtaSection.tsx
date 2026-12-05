@@ -1,13 +1,14 @@
-import { businessContent } from "@/business";
+import { useSiteContent } from "@/store/SiteContentContext";
 import { PrimaryButton, SecondaryButton } from "@/components/common/Buttons";
 import { FadeIn } from "@/components/common/FadeIn";
 
 /** Closing call to action in a nude-bordered white box. */
 export function AboutCtaSection() {
-  const copy = businessContent.copy.about;
+  const { content } = useSiteContent();
+  const copy = content.copy.about;
 
   return (
-    <section className="bg-background py-14 sm:py-20 lg:py-24">
+    <section className="bg-background section-space">
       <div className="container-page">
         <FadeIn>
           <div className="border border-accent bg-background px-6 py-12 text-center sm:px-12 sm:py-16">

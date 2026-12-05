@@ -6,7 +6,7 @@ import { theme } from "@/business";
  * Changing src/business/theme.ts restyles the entire website.
  */
 export function buildThemeCss(): string {
-  const { colors, fonts, radius, shadows } = theme;
+  const { colors, fonts, radius, shadows, spacing } = theme;
 
   return `:root{
   --background:${colors.background};
@@ -49,5 +49,8 @@ export function buildThemeCss(): string {
   --brand-radius-image:${radius.image};
   --brand-shadow-card:${shadows.card};
   --brand-shadow-hover:${shadows.hover};
-}`;
+  --section-space:${spacing.sectionDesktop}px;
+}
+@media (max-width:1024px){:root{--section-space:${spacing.sectionTablet}px}}
+@media (max-width:640px){:root{--section-space:${spacing.sectionPhone}px}}`;
 }

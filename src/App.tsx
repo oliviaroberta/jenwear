@@ -4,6 +4,7 @@ import { businessConfig, businessContent, theme } from "@/business";
 import { MainLayout } from "@/layouts/MainLayout";
 import { AboutPage } from "@/pages/AboutPage";
 import { CartPage } from "@/pages/CartPage";
+import { DeliveryReturnsPage } from "@/pages/DeliveryReturnsPage";
 import { ContactPage } from "@/pages/ContactPage";
 import { CheckoutPage } from "@/pages/CheckoutPage";
 import { CheckoutSuccessPage } from "@/pages/CheckoutSuccessPage";
@@ -48,9 +49,14 @@ function RouteMeta() {
                     : location.pathname === "/shop" ||
                         location.pathname.startsWith("/shop/")
                       ? businessContent.pages.services
-                      : location.pathname === "/contact"
-                        ? businessContent.pages.contact
-                        : businessContent.pages.notFound;
+                      : location.pathname === "/delivery-returns"
+                        ? {
+                            metaTitle: `Delivery & Returns | ${businessConfig.businessName}`,
+                            metaDescription: `Delivery areas, costs, times and the return policy for ${businessConfig.businessName}.`,
+                          }
+                        : location.pathname === "/contact"
+                          ? businessContent.pages.contact
+                          : businessContent.pages.notFound;
 
     document.title = page.metaTitle;
 
@@ -170,6 +176,7 @@ export function App() {
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/checkout/success" element={<CheckoutSuccessPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/delivery-returns" element={<DeliveryReturnsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </MainLayout>

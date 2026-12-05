@@ -105,7 +105,7 @@ export function ServiceDetailPage() {
 
   return (
     <>
-      <section className="container-page py-8 sm:py-10 lg:py-12">
+      <section className="container-page pt-6 sm:pt-8">
         <div className="mb-5">
           <TextLink to="/shop">Back to Shop</TextLink>
         </div>
@@ -314,7 +314,7 @@ export function ServiceDetailPage() {
 
       {related.length > 0 ? (
         <section className="border-t border-border">
-          <div className="container-page py-16 sm:py-20">
+          <div className="container-page section-space">
             <div className="flex items-end justify-between gap-6">
               <div>
                 <p className="eyebrow">Related Products</p>
@@ -328,7 +328,7 @@ export function ServiceDetailPage() {
                 See more
               </TextLink>
             </div>
-            <ul className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <ul className="mt-6 sm:mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {related.map((item) => (
                 <li key={item.id} className="h-full">
                   <ServiceCard service={item} />

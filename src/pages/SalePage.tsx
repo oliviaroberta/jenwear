@@ -20,7 +20,7 @@ export function SalePage() {
       />
 
       <section>
-        <div className="container-page py-16 sm:py-20 lg:py-24">
+        <div className="container-page section-space">
           {saleProducts.length === 0 ? (
             <EmptyState
               title={businessContent.copy.sale.emptyTitle}

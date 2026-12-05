@@ -1,18 +1,19 @@
-import { businessContent } from "@/business";
+import { useSiteContent } from "@/store/SiteContentContext";
 import { FadeIn } from "@/components/common/FadeIn";
 import { SectionHeading } from "@/components/common/SectionHeading";
 
 /** Three values in one full-width row, separated by nude lines. Stacked with horizontal lines on phones. */
 export function AboutStandForSection() {
-  const copy = businessContent.copy.about;
+  const { content } = useSiteContent();
+  const copy = content.copy.about;
 
   return (
-    <section className="bg-background py-14 sm:py-20 lg:py-24">
+    <section className="bg-background section-space">
       <div className="container-page">
         <FadeIn>
           <SectionHeading eyebrow={copy.valuesEyebrow} title={copy.valuesHeading} />
         </FadeIn>
-        <ul className="mt-14 grid grid-cols-1 md:grid-cols-3">
+        <ul className="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-3">
           {copy.values.map((value, index) => (
             <li
               key={value.title}

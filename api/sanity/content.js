@@ -1,4 +1,11 @@
 import { getSanityConfig, isDevLogging } from "../config.js";
+import {
+  aboutPageQuery,
+  deliveryReturnsQuery,
+  faqsQuery,
+  homePageQuery,
+  siteSettingsQuery,
+} from "./queries.js";
 
 function buildSanityQueryUrl(query) {
   const { projectId, dataset, apiVersion } = getSanityConfig();
@@ -15,120 +22,6 @@ function buildSanityQueryUrl(query) {
   };
 }
 
-const imageFields = `
-  alt,
-  hotspot,
-  crop,
-  asset->{
-    _id,
-    url
-  }
-`;
-
-const videoFields = `
-  title,
-  accessibilityLabel,
-  autoplay,
-  loop,
-  videoFile{
-    asset->{
-      _id,
-      url,
-      mimeType,
-      originalFilename
-    }
-  },
-  posterImage{
-    ${imageFields}
-  }
-`;
-
-const categoryFields = `
-  _id,
-  title,
-  "slug": slug.current,
-  shortDescription,
-  sortOrder,
-  image{
-    ${imageFields}
-  }
-`;
-
-const productFields = `
-  _id,
-  name,
-  "slug": slug.current,
-  price,
-  onSale,
-  salePrice,
-  shortDescription,
-  fullDescription,
-  inStock,
-  featured,
-  newArrival,
-  launchDate,
-  sortOrder,
-  mainImage{
-    ${imageFields}
-  },
-  galleryImages[]{
-    ${imageFields}
-  },
-  category->{
-    ${categoryFields}
-  }
-`;
-
-const siteSettingsQuery = `
-  *[
-    _type == "siteSettings" &&
-    !(_id in path("drafts.**"))
-  ][0]{
-    contactEmail,
-    phoneNumbers[]{
-      value
-    },
-    whatsappNumber,
-    instagramHandle,
-    tiktokHandle,
-    openingHours[]{
-      day,
-      hours
-    },
-    announcementBarText
-  }
-`;
-
-const homePageQuery = `
-  *[
-    _type == "homePage" &&
-    !(_id in path("drafts.**"))
-  ][0]{
-    heroHeading,
-    heroSubtext,
-    heroImage{
-      ${imageFields}
-    },
-    featuredCategories[]->{
-      ${categoryFields}
-    },
-    featuredProducts[]->{
-      ${productFields}
-    },
-    whyChooseUsItems[]{
-      title,
-      description
-    },
-    brandStatement,
-    brandStatementImage{
-      ${imageFields}
-    },
-    howToOrderSteps[]{
-      title,
-      description
-    }
-  }
-`;
 
 async function fetchSanityQuery(query) {
   const { url } = buildSanityQueryUrl(query);
@@ -159,16 +52,23 @@ export async function handleSanityContent(req) {
     buildSanityQueryUrl(siteSettingsQuery);
 
   try {
-    const [siteSettings, homePage] = await Promise.all([
-      fetchSanityQuery(siteSettingsQuery),
-      fetchSanityQuery(homePageQuery),
-    ]);
+    const [siteSettings, homePage, aboutPage, faqs, deliveryReturns] =
+      await Promise.all([
+        fetchSanityQuery(siteSettingsQuery),
+        fetchSanityQuery(homePageQuery),
+        fetchSanityQuery(aboutPageQuery),
+        fetchSanityQuery(faqsQuery),
+        fetchSanityQuery(deliveryReturnsQuery),
+      ]);
 
     return {
       status: 200,
       body: {
         siteSettings,
         homePage,
+        aboutPage,
+        faqs: faqs || [],
+        deliveryReturns,
       },
     };
   } catch (error) {

@@ -1,4 +1,5 @@
 import { BRAND, getSanityConfig, readEnv } from "../config.js";
+import { checkoutProductFields } from "../sanity/queries.js";
 
 const MIN_QUANTITY = 1;
 const MAX_QUANTITY = 99;
@@ -85,13 +86,7 @@ async function fetchPublishedProductsByIds(ids) {
       !(_id in path("drafts.**")) &&
       _id in $ids
     ]{
-      _id,
-      name,
-      price,
-      onSale,
-      salePrice,
-      inStock,
-      "sizes": sizes[]{ size, inStock }
+      ${checkoutProductFields}
     }
   `;
 

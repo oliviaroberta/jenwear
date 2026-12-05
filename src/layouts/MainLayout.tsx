@@ -12,7 +12,7 @@ export function MainLayout({ children }: { children: ReactNode }) {
       <ScrollToTop />
       <AnnouncementBar />
       <Navbar />
-      <main id="main" className="flex-1">
+      <main id="main" className="flex-1 section-space-bottom">
         {children}
       </main>
       <Footer />

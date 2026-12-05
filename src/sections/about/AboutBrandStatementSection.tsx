@@ -1,12 +1,13 @@
-import { businessContent } from "@/business";
+import { useSiteContent } from "@/store/SiteContentContext";
 import { FadeIn } from "@/components/common/FadeIn";
 
 /** Full-width centred brand statement. No box, no background colour. */
 export function AboutBrandStatementSection() {
-  const copy = businessContent.copy.about;
+  const { content } = useSiteContent();
+  const copy = content.copy.about;
 
   return (
-    <section className="bg-background py-14 sm:py-20 lg:py-24">
+    <section className="bg-background section-space-compact">
       <div className="container-page">
         <FadeIn>
           <div className="mx-auto max-w-[820px] text-center">

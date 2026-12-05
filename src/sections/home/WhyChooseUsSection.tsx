@@ -1,5 +1,4 @@
 import { Clock, Heart, Sparkles, Truck, type LucideIcon } from "lucide-react";
-import { businessContent } from "@/business";
 import { FadeIn } from "@/components/common/FadeIn";
 import { FeatureColumns } from "@/components/common/FeatureColumns";
 import { SectionHeading } from "@/components/common/SectionHeading";
@@ -17,12 +16,12 @@ export function WhyChooseUsSection() {
   const { content } = useSiteContent();
 
   return (
-    <section className="bg-background py-14 sm:py-20 lg:py-24">
+    <section className="bg-background section-space">
       <div className="container-page">
         <FadeIn>
           <SectionHeading
-            eyebrow={businessContent.copy.home.whyEyebrow}
-            title={businessContent.copy.home.whyHeading}
+            eyebrow={content.copy.home.whyEyebrow}
+            title={content.copy.home.whyHeading}
           />
           <FeatureColumns
             items={content.whyChooseUsItems.map((benefit) => {

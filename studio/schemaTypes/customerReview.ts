@@ -2,11 +2,10 @@ import {defineField, defineType} from 'sanity'
 
 export const customerReviewType = defineType({
   name: 'customerReview',
-  title: 'Customer Review',
+  title: 'Customer review',
   type: 'document',
   initialValue: {
     featured: true,
-    showInGallery: true,
     sortOrder: 0,
   },
   fields: [
@@ -14,20 +13,22 @@ export const customerReviewType = defineType({
       name: 'customerName',
       title: 'Customer name',
       type: 'string',
-      validation: (rule) => rule.required().error('Customer name is required.'),
+      description: 'The customer\'s first name or the name they want shown.',
+      validation: (rule) => rule.required().error('Add the customer name.'),
     }),
     defineField({
       name: 'review',
       title: 'Review',
       type: 'text',
-      rows: 5,
-      validation: (rule) => rule.required().error('Review text is required.'),
+      rows: 4,
+      description: 'What the customer said, in their own words where possible.',
+      validation: (rule) => rule.required().max(400).error('Add the review text, 400 characters or fewer.'),
     }),
     defineField({
       name: 'rating',
-      title: 'Rating',
+      title: 'Stars',
       type: 'number',
-      description: 'Choose a star rating from 1 to 5.',
+      description: 'How many stars the customer gave, from 1 to 5.',
       options: {
         list: [
           {title: '1 star', value: 1},
@@ -38,54 +39,47 @@ export const customerReviewType = defineType({
         ],
         layout: 'dropdown',
       },
-      validation: (rule) => rule.required().min(1).max(5).error('Rating must be between 1 and 5.'),
+      validation: (rule) => rule.required().min(1).max(5).error('Choose between 1 and 5 stars.'),
     }),
     defineField({
       name: 'customerImage',
-      title: 'Customer image',
+      title: 'Customer photo',
       type: 'imageWithAlt',
-      description: 'Optional customer photo for the review.',
+      description: 'Optional photo of the customer. Shown beside the review.',
     }),
     defineField({
       name: 'reviewImage',
-      title: 'Review image',
+      title: 'Photo of the outfit',
       type: 'imageWithAlt',
-      description: 'Optional product or customer image shown with this review.',
+      description: 'Optional photo of the outfit or product, shown with the review.',
     }),
     defineField({
       name: 'reviewVideo',
-      title: 'Review video',
+      title: 'Video',
       type: 'videoWithMetadata',
-      description:
-        'Optional customer or product video for this review. Keep clips short, compressed, and add a poster image where possible.',
+      description: 'Optional short video (under 30 seconds) to show with the review.',
     }),
     defineField({
       name: 'product',
       title: 'Product',
       type: 'reference',
       to: [{type: 'product'}],
-      description: 'Optionally link this review to a product.',
+      description: 'Optional. The product the customer bought, shown under their name.',
     }),
     defineField({
       name: 'featured',
-      title: 'Featured',
+      title: 'Show on the website',
       type: 'boolean',
-      description: 'Controls whether the review appears on the website.',
-      initialValue: true,
-    }),
-    defineField({
-      name: 'showInGallery',
-      title: 'Show in Gallery page',
-      type: 'boolean',
-      description: 'Controls whether this featured review also appears on the public Gallery page.',
+      description: 'Turn off to hide this review without deleting it.',
       initialValue: true,
     }),
     defineField({
       name: 'sortOrder',
-      title: 'Sort order',
+      title: 'Order',
       type: 'number',
+      description: 'Lower numbers appear first.',
       initialValue: 0,
-      validation: (rule) => rule.required().min(0).error('Sort order must be 0 or more.'),
+      validation: (rule) => rule.required().min(0).error('Order must be 0 or more.'),
     }),
   ],
   preview: {
@@ -94,18 +88,14 @@ export const customerReviewType = defineType({
       rating: 'rating',
       productName: 'product.name',
       media: 'customerImage',
-      showInGallery: 'showInGallery',
+      featured: 'featured',
     },
-    prepare({title, rating, productName, media, showInGallery}) {
-      const stars = typeof rating === 'number' && rating > 0 ? `${rating}/5 stars` : 'No rating'
+    prepare({title, rating, productName, media, featured}) {
+      const stars = typeof rating === 'number' && rating > 0 ? `${rating} of 5 stars` : 'No stars'
 
       return {
         title: title || 'Customer review',
-        subtitle: [
-          stars,
-          productName ? `For ${productName}` : 'General review',
-          showInGallery ? 'Gallery enabled' : '',
-        ]
+        subtitle: [stars, productName ? `For ${productName}` : 'General review', featured === false ? 'Hidden' : '']
           .filter(Boolean)
           .join(' - '),
         media,

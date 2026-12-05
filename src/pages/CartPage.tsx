@@ -18,7 +18,7 @@ export function CartPage() {
         description="Adjust quantities, remove products, and continue to secure checkout when you're ready."
       />
 
-      <section className="container-page py-16 sm:py-20 lg:py-24">
+      <section className="container-page section-space">
         {items.length === 0 ? (
           <EmptyState
             title="Your cart is empty"

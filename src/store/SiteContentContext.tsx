@@ -38,6 +38,10 @@ const defaultSiteContent: ResolvedSiteContent = {
       },
     ],
   },
+  deliveryReturns: {
+    heading: "Delivery & returns",
+    body: [],
+  },
 };
 
 const SiteContentContext =

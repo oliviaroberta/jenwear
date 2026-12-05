@@ -1,4 +1,3 @@
-import { businessContent } from "@/business";
 import { FadeIn } from "@/components/common/FadeIn";
 import { FeatureColumns } from "@/components/common/FeatureColumns";
 import { SectionHeading } from "@/components/common/SectionHeading";
@@ -8,13 +7,13 @@ export function HowToOrderSection() {
   const { content } = useSiteContent();
 
   return (
-    <section className="bg-background py-14 sm:py-20 lg:py-24">
+    <section className="bg-background section-space">
       <div className="container-page">
         <FadeIn>
           <SectionHeading
-            eyebrow={businessContent.copy.home.howToOrderEyebrow}
-            title={businessContent.copy.home.howToOrderHeading}
-            description={businessContent.copy.home.howToOrderDescription}
+            eyebrow={content.copy.home.howToOrderEyebrow}
+            title={content.copy.home.howToOrderHeading}
+            description={content.copy.home.howToOrderDescription}
           />
           <FeatureColumns
             connect

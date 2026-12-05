@@ -45,6 +45,12 @@ export type BusinessConfig = {
 };
 
 export type ThemeConfig = {
+  /** Vertical gap between sections, in px, for each screen size. */
+  spacing: {
+    sectionDesktop: number;
+    sectionTablet: number;
+    sectionPhone: number;
+  };
   colors: {
     /** Page background. */
     background: string;
@@ -164,8 +170,6 @@ export type GalleryItem = {
   caption?: string;
   customerName?: string;
   instagramHandle?: string;
-  categoryName?: string;
-  categorySlug?: string;
   productId?: string;
   productName?: string;
   productSlug?: string;
@@ -186,7 +190,6 @@ export type Testimonial = {
   reviewImage?: string;
   reviewImageAlt?: string;
   reviewVideo?: MediaVideo;
-  showInGallery?: boolean;
 };
 
 export type FAQItem = {
@@ -204,6 +207,8 @@ export type PromotionContent = {
   heading: string;
   text: string;
   buttonLabel: string;
+  /** Where the button goes on the website, for example /shop. */
+  buttonLink: string;
   backgroundImage?: string;
 };
 
@@ -269,6 +274,7 @@ export type SiteCopy = {
     storyHeading: string;
     storyParagraphs: string[];
     storyImage: string;
+    storyImageAlt: string;
     storyImageLabel: string;
     founderName: string;
     founderTitle: string;

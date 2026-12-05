@@ -2,7 +2,7 @@ import {defineField, defineType} from 'sanity'
 
 export const galleryItemType = defineType({
   name: 'galleryItem',
-  title: 'Gallery Item',
+  title: 'Client Cam item',
   type: 'document',
   initialValue: {
     mediaType: 'Image',
@@ -13,113 +13,99 @@ export const galleryItemType = defineType({
   fields: [
     defineField({
       name: 'title',
-      title: 'Title',
+      title: 'Internal title',
       type: 'string',
-      description: 'Short title for the gallery item.',
-      validation: (rule) => rule.required().error('Title is required.'),
-    }),
-    defineField({
-      name: 'slug',
-      title: 'Slug',
-      type: 'slug',
-      description: 'Used for stable identification and future deep-linking.',
-      options: {
-        source: 'title',
-        maxLength: 96,
-      },
-      validation: (rule) => rule.required().error('Slug is required.'),
+      description: 'A name for this item so you can find it in the studio. Customers do not see it.',
+      validation: (rule) => rule.required().error('Add a title so you can find this item later.'),
     }),
     defineField({
       name: 'mediaType',
-      title: 'Media type',
+      title: 'Photo or video',
       type: 'string',
+      description: 'Choose whether this item is a photo or a short video.',
       options: {
         list: [
-          {title: 'Image', value: 'Image'},
+          {title: 'Photo', value: 'Image'},
           {title: 'Video', value: 'Video'},
         ],
         layout: 'dropdown',
       },
-      validation: (rule) => rule.required().error('Select whether this is an image or a video.'),
+      validation: (rule) => rule.required().error('Choose photo or video.'),
     }),
     defineField({
       name: 'image',
-      title: 'Image',
+      title: 'Photo',
       type: 'imageWithAlt',
+      description: 'The customer photo. Use a portrait or square photo for the best fit.',
       hidden: ({document}) => document?.mediaType !== 'Image',
       validation: (rule) =>
         rule.custom((value, context) => {
           const document = context.document as {mediaType?: string} | undefined
           if (document?.mediaType !== 'Image') return true
-          return value ? true : 'Add an image when Media type is Image.'
+          return value ? true : 'Add a photo when the item is a photo.'
         }),
     }),
     defineField({
       name: 'video',
       title: 'Video',
       type: 'videoWithMetadata',
+      description: 'A short video clip. Keep it under 30 seconds.',
       hidden: ({document}) => document?.mediaType !== 'Video',
       validation: (rule) =>
         rule.custom((value, context) => {
           const document = context.document as {mediaType?: string} | undefined
           if (document?.mediaType !== 'Video') return true
-          return value ? true : 'Add a video when Media type is Video.'
+          return value ? true : 'Add a video when the item is a video.'
         }),
-    }),
-    defineField({
-      name: 'caption',
-      title: 'Caption',
-      type: 'text',
-      rows: 3,
-      description: 'Optional supporting text shown below the media.',
-    }),
-    defineField({
-      name: 'category',
-      title: 'Category',
-      type: 'reference',
-      to: [{type: 'category'}],
-      description: 'Optional related category for filtering and linking.',
-    }),
-    defineField({
-      name: 'product',
-      title: 'Product',
-      type: 'reference',
-      to: [{type: 'product'}],
-      description: 'Optional related product for cross-linking.',
     }),
     defineField({
       name: 'customerName',
       title: 'Customer name',
       type: 'string',
-      description: 'Use when the media was submitted by a customer.',
+      description: 'The customer\'s first name, shown under the photo. Leave empty to show the photo without a name.',
     }),
     defineField({
       name: 'instagramHandle',
-      title: 'Instagram handle',
+      title: 'Customer Instagram handle',
       type: 'string',
-      description: 'Optional. Without the @, for example "ama.styles". Shown and linked on the Client Cam.',
+      description: 'The customer\'s Instagram username without the @, for example ama.styles. Shown and linked on the Client Cam page.',
+    }),
+    defineField({
+      name: 'caption',
+      title: 'Caption',
+      type: 'text',
+      rows: 2,
+      description: 'Optional short note shown in the photo viewer under the customer name, for example "Wearing the black midi dress to a wedding".',
+      validation: (rule) => rule.max(200).warning('Keep the caption under 200 characters.'),
+    }),
+    defineField({
+      name: 'product',
+      title: 'Product in the photo',
+      type: 'reference',
+      to: [{type: 'product'}],
+      description: 'Choose the product shown. The "Shop this look" button will link to it.',
     }),
     defineField({
       name: 'featured',
-      title: 'Featured',
+      title: 'Show on the home page',
       type: 'boolean',
       initialValue: false,
-      description: 'Featured items appear near the top of the public gallery.',
+      description: 'Turn on to show this item in the Client Cam strip on the home page. Up to six are shown.',
     }),
     defineField({
       name: 'visible',
-      title: 'Visible on website',
+      title: 'Show on the website',
       type: 'boolean',
       initialValue: true,
-      description: 'Turn this off to hide the item from the public gallery without deleting it.',
+      description: 'Turn off to hide this item from the Client Cam page without deleting it.',
     }),
     defineField({
       name: 'sortOrder',
-      title: 'Sort order',
+      title: 'Order',
       type: 'number',
       initialValue: 0,
-      description: 'Lower numbers appear first.',
-      validation: (rule) => rule.required().min(0).error('Sort order must be 0 or more.'),
+      description: 'Lower numbers appear first. Items with the same number show newest first.',
+      validation: (rule) => rule.required().min(0).error('Order must be 0 or more.'),
     }),
   ],
   preview: {
@@ -132,8 +118,8 @@ export const galleryItemType = defineType({
     },
     prepare({title, mediaType, customerName, imageMedia, posterMedia}) {
       return {
-        title: title || 'Gallery item',
-        subtitle: [mediaType, customerName ? `Customer: ${customerName}` : 'Brand media']
+        title: title || 'Client Cam item',
+        subtitle: [mediaType === 'Video' ? 'Video' : 'Photo', customerName ? `Customer: ${customerName}` : 'No customer name']
           .filter(Boolean)
           .join(' - '),
         media: imageMedia || posterMedia,

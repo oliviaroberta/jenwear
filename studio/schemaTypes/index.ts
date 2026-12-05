@@ -1,5 +1,8 @@
+import {aboutPageType} from './aboutPage'
 import {categoryType} from './category'
 import {customerReviewType} from './customerReview'
+import {deliveryReturnsType} from './deliveryReturns'
+import {faqType} from './faq'
 import {galleryItemType} from './galleryItem'
 import {homePageType} from './homePage'
 import {
@@ -8,22 +11,30 @@ import {
   imageWithAltType,
   openingHoursItemType,
   phoneNumberItemType,
+  promotionalBannerType,
 } from './objects'
 import {productType} from './product'
 import {siteSettingsType} from './siteSettings'
 import {videoWithMetadataType} from './videoWithMetadata'
 
 export const schemaTypes = [
+  // Lists
   productType,
   categoryType,
-  customerReviewType,
   galleryItemType,
-  siteSettingsType,
+  customerReviewType,
+  faqType,
+  // Single pages
   homePageType,
+  aboutPageType,
+  deliveryReturnsType,
+  siteSettingsType,
+  // Shared parts used inside the documents above
   videoWithMetadataType,
   imageWithAltType,
   galleryImageType,
   openingHoursItemType,
   contentPairType,
   phoneNumberItemType,
+  promotionalBannerType,
 ]

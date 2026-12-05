@@ -1,24 +1,29 @@
-import { businessContent } from "@/business";
 import { FAQAccordion } from "@/components/common/FAQAccordion";
 import { PromotionalBanner } from "@/components/common/PromotionalBanner";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { useSiteContent } from "@/store/SiteContentContext";
 
+/** FAQs from Sanity (FAQs), then the promotional banner. The FAQ block is hidden when there are none. */
 export function ContactFaqSection() {
+  const { content } = useSiteContent();
+
   return (
     <>
-      <section id="faq" className="border-t border-border">
-        <div className="container-page py-16 sm:py-20 lg:py-24">
-          <SectionHeading
-            eyebrow={businessContent.copy.contact.faqEyebrow}
-            title={businessContent.copy.contact.faqHeading}
-            description={businessContent.copy.contact.faqDescription}
-          />
-          <div className="mt-10">
-            <FAQAccordion items={businessContent.faqs} />
+      {content.faqs.length > 0 ? (
+        <section id="faq" className="border-t border-border">
+          <div className="container-page section-space">
+            <SectionHeading
+              eyebrow={content.copy.contact.faqEyebrow}
+              title={content.copy.contact.faqHeading}
+              description={content.copy.contact.faqDescription}
+            />
+            <div className="mt-6 sm:mt-8">
+              <FAQAccordion items={content.faqs} />
+            </div>
           </div>
-        </div>
-      </section>
-      <PromotionalBanner promotion={businessContent.promotion} />
+        </section>
+      ) : null}
+      <PromotionalBanner promotion={content.promotion} />
     </>
   );
 }

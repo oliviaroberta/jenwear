@@ -177,6 +177,12 @@ export function GalleryLightbox({
           </div>
         ) : null}
 
+        {item.caption ? (
+          <p className="max-w-xl text-sm leading-relaxed text-background/90">
+            {item.caption}
+          </p>
+        ) : null}
+
         {shopPath ? (
           <Link
             to={`/shop/${shopPath}`}

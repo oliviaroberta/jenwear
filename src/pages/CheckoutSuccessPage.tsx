@@ -16,7 +16,7 @@ export function CheckoutSuccessPage() {
         description={businessContent.copy.checkoutSuccess.description}
       />
 
-      <section className="container-page py-16 sm:py-20 lg:py-24">
+      <section className="container-page section-space">
         <div className="mx-auto max-w-3xl rounded-card border border-border bg-surface p-8 shadow-card sm:p-10">
           <CheckCircle2 className="h-12 w-12 text-primary" />
           <h2 className="mt-6 text-3xl text-foreground">

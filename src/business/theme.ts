@@ -10,6 +10,14 @@ import type { ThemeConfig } from "@/types/business";
  * - Contrast ratios are listed beside each colour (WCAG 2.x).
  */
 export const theme: ThemeConfig = {
+  // One vertical rhythm for the whole site. Sections use this as padding-top only, so the gap
+  // between two sections is exactly one value. Tablet is up to 1024px, phone up to 640px.
+  spacing: {
+    sectionDesktop: 64,
+    sectionTablet: 48,
+    sectionPhone: 40,
+  },
+
   colors: {
     // Page and section background. Text on it: 18.9:1.
     background: "#FFFFFF",

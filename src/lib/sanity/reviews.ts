@@ -13,7 +13,6 @@ type SanityReview = {
   customerName?: string;
   review?: string;
   rating?: number;
-  showInGallery?: boolean;
   customerImage?: SanityImage;
   reviewImage?: SanityImage;
   reviewVideo?: SanityVideo;
@@ -84,9 +83,6 @@ function mapReview(review: SanityReview): Testimonial {
     ...(reviewVideo ? { reviewVideo } : {}),
     ...(review.product?.name?.trim()
       ? { productName: review.product.name.trim() }
-      : {}),
-    ...(typeof review.showInGallery === "boolean"
-      ? { showInGallery: review.showInGallery }
       : {}),
   };
 }

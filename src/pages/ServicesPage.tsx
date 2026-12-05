@@ -139,9 +139,9 @@ export function ServicesPage() {
         </div>
       </div>
 
-      <section className="container-page py-10 sm:py-12">
+      <section className="container-page pt-6 sm:pt-8">
         {isLoading ? (
-          <ul className="grid grid-cols-2 gap-x-3.5 gap-y-10 md:grid-cols-3 md:gap-7 lg:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-x-3.5 gap-y-6 md:grid-cols-3 md:gap-7 lg:grid-cols-4">
             {Array.from({ length: 8 }).map((_, index) => (
               <li key={index} className="h-full">
                 <ProductCardSkeleton />
@@ -156,7 +156,7 @@ export function ServicesPage() {
               </h2>
               {hasWhatsApp ? (
                 <div className="mt-8">
-                  <PrimaryButton href={whatsappLink(undefined, config.whatsapp)}>
+                  <PrimaryButton href={whatsappLink(config.whatsappMessage, config.whatsapp)}>
                     Chat on WhatsApp
                   </PrimaryButton>
                 </div>
@@ -176,7 +176,7 @@ export function ServicesPage() {
           )
         ) : (
           <>
-            <ul className="grid grid-cols-2 gap-x-3.5 gap-y-10 md:grid-cols-3 md:gap-7 lg:grid-cols-4">
+            <ul className="grid grid-cols-2 gap-x-3.5 gap-y-6 md:grid-cols-3 md:gap-7 lg:grid-cols-4">
               {visible.map((product) => (
                 <li key={product.id} className="h-full">
                   <ServiceCard service={product} />
@@ -184,7 +184,7 @@ export function ServicesPage() {
               ))}
             </ul>
             {filtered.length > visibleCount ? (
-              <div className="mt-12 flex justify-center">
+              <div className="mt-6 sm:mt-8 flex justify-center">
                 <SecondaryButton onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}>
                   Load more
                 </SecondaryButton>

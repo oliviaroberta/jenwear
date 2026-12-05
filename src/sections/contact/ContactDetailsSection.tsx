@@ -16,7 +16,7 @@ export function ContactDetailsSection() {
     {
       label: "WhatsApp",
       value: hasWhatsApp ? "Chat on WhatsApp" : "",
-      href: hasWhatsApp ? whatsappLink(undefined, config.whatsapp) : undefined,
+      href: hasWhatsApp ? whatsappLink(config.whatsappMessage, config.whatsapp) : undefined,
     },
     { label: "Email", value: config.email, href: buildMailtoUrl(config.email) },
     { label: "Location", value: config.address, href: config.mapUrl },
@@ -25,7 +25,7 @@ export function ContactDetailsSection() {
 
   return (
     <section>
-      <div className="container-page py-16 sm:py-20 lg:py-24">
+      <div className="container-page section-space">
         <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
           <div>
             <p className="eyebrow">
@@ -38,7 +38,7 @@ export function ContactDetailsSection() {
               {businessContent.copy.contact.detailsText}
             </p>
 
-            <dl className="mt-10 space-y-6 border-t border-border pt-8">
+            <dl className="mt-6 sm:mt-8 space-y-6 border-t border-border pt-8">
               {detailItems.map((item) => (
                 <div key={item.label}>
                   <dt className="text-xs uppercase tracking-[0.18em] text-muted-foreground">

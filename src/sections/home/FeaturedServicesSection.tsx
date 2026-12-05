@@ -20,12 +20,12 @@ export function FeaturedServicesSection() {
   }
 
   return (
-    <section className="bg-background py-14 sm:py-20 lg:py-24">
+    <section className="bg-background section-space">
       <div className="container-page">
         <FadeIn>
           <SectionHeading title="Featured" />
         </FadeIn>
-        <ul className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-8 sm:overflow-visible sm:pb-0 xl:grid-cols-4">
+        <ul className="mt-6 sm:mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:pb-0 xl:grid-cols-4">
           {isLoading
             ? Array.from({ length: 4 }).map((_, index) => (
                 <li key={index} className="h-full min-w-[78%] snap-start sm:min-w-0">
@@ -43,7 +43,7 @@ export function FeaturedServicesSection() {
                 </FadeIn>
               ))}
         </ul>
-        <div className="mt-12 flex justify-center">
+        <div className="mt-6 sm:mt-8 flex justify-center">
           <SecondaryButton to="/shop">Shop all</SecondaryButton>
         </div>
       </div>

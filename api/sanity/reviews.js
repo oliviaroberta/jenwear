@@ -1,4 +1,5 @@
 import { getSanityConfig, isDevLogging } from "../config.js";
+import { customerReviewsQuery } from "./queries.js";
 
 function buildSanityQueryUrl(query) {
   const { projectId, dataset, apiVersion } = getSanityConfig();
@@ -15,60 +16,6 @@ function buildSanityQueryUrl(query) {
   };
 }
 
-const imageFields = `
-  alt,
-  hotspot,
-  crop,
-  asset->{
-    _id,
-    url
-  }
-`;
-
-const videoFields = `
-  title,
-  accessibilityLabel,
-  autoplay,
-  loop,
-  videoFile{
-    asset->{
-      _id,
-      url,
-      mimeType,
-      originalFilename
-    }
-  },
-  posterImage{
-    ${imageFields}
-  }
-`;
-
-const customerReviewsQuery = `
-  *[
-    _type == "customerReview" &&
-    featured == true &&
-    !(_id in path("drafts.**"))
-  ] | order(coalesce(sortOrder, 0) asc, customerName asc) {
-    _id,
-    customerName,
-    review,
-    rating,
-    showInGallery,
-    customerImage{
-      ${imageFields}
-    },
-    reviewImage{
-      ${imageFields}
-    },
-    reviewVideo{
-      ${videoFields}
-    },
-    product->{
-      name,
-      "slug": slug.current
-    }
-  }
-`;
 
 async function fetchSanityQuery(query) {
   const { url } = buildSanityQueryUrl(query);

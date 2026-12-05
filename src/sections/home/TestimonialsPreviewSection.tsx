@@ -16,7 +16,7 @@ export function TestimonialsPreviewSection() {
   if (!current) return null;
 
   return (
-    <section className="bg-background py-14 sm:py-20 lg:py-24">
+    <section className="bg-background section-space">
       <div className="container-page">
         <FadeIn>
           <SectionHeading
@@ -25,7 +25,7 @@ export function TestimonialsPreviewSection() {
           />
         </FadeIn>
 
-        <div className="mx-auto mt-12 max-w-3xl">
+        <div className="mx-auto mt-6 sm:mt-8 max-w-3xl">
           <TestimonialCard testimonial={current} />
 
           {testimonials.length > 1 ? (

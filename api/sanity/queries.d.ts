@@ -1,0 +1,14 @@
+export declare const imageFields: string;
+export declare const videoFields: string;
+export declare const categoryFields: string;
+export declare const productFields: string;
+export declare const checkoutProductFields: string;
+export declare const categoriesQuery: string;
+export declare const productsQuery: string;
+export declare const siteSettingsQuery: string;
+export declare const homePageQuery: string;
+export declare const aboutPageQuery: string;
+export declare const faqsQuery: string;
+export declare const deliveryReturnsQuery: string;
+export declare const galleryItemsQuery: string;
+export declare const customerReviewsQuery: string;

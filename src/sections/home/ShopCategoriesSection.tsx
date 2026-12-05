@@ -2,23 +2,31 @@ import { Link } from "react-router-dom";
 import { CategoryTileSkeleton } from "@/components/common/Skeletons";
 import { FadeIn } from "@/components/common/FadeIn";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { useSiteContent } from "@/store/SiteContentContext";
 import { useStorefrontData } from "@/store/StorefrontDataContext";
 
-/** Category tiles from Sanity. 2 per row on phones, 4 on desktop. Hidden when there are none. */
+/**
+ * Category tiles. Shows the clothing types picked in Sanity (Home page > Clothing types to show),
+ * in that order. With none picked, shows every category in its sort order. Hidden when there are none.
+ */
 export function ShopCategoriesSection() {
-  const { categoryCards, isLoading } = useStorefrontData();
+  const { content } = useSiteContent();
+  const { categoryCards: allCategories, isLoading } = useStorefrontData();
+  const featuredCategories = content.featuredCategoryCards;
+  const categoryCards =
+    featuredCategories.length > 0 ? featuredCategories : allCategories;
 
   if (!isLoading && categoryCards.length === 0) {
     return null;
   }
 
   return (
-    <section className="bg-background py-14 sm:py-20 lg:py-24">
+    <section className="bg-background section-space">
       <div className="container-page">
         <FadeIn>
           <SectionHeading title="Shop by Category" />
         </FadeIn>
-        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+        <ul className="mt-6 sm:mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
           {isLoading
             ? Array.from({ length: 4 }).map((_, index) => (
                 <li key={index}>
