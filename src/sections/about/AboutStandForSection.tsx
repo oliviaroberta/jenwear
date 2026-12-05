@@ -13,13 +13,15 @@ export function AboutStandForSection() {
         <FadeIn>
           <SectionHeading eyebrow={copy.valuesEyebrow} title={copy.valuesHeading} />
         </FadeIn>
-        <ul className="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-3">
+        <ul className="mt-6 sm:mt-8 grid grid-cols-1 max-sm:grid-cols-2 md:grid-cols-3">
           {copy.values.map((value, index) => (
             <li
               key={value.title}
-              className={`flex flex-col items-center px-6 py-10 text-center md:py-6 ${
-                index > 0 ? "border-t border-accent md:border-l md:border-t-0" : ""
-              }`}
+              className={[
+                "flex flex-col items-center px-6 py-10 text-center md:py-6 max-sm:px-3 max-sm:py-6",
+                index === 1 ? "border-accent md:border-l max-sm:border-l" : "",
+                index === 2 ? "border-t border-accent md:border-l md:border-t-0 max-sm:col-span-2" : "",
+              ].join(" ")}
             >
               <span className="inline-flex h-11 w-11 items-center justify-center border border-accent font-heading text-base font-semibold text-accent-text">
                 {String(index + 1).padStart(2, "0")}

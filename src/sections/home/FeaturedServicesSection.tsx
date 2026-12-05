@@ -25,10 +25,10 @@ export function FeaturedServicesSection() {
         <FadeIn>
           <SectionHeading title="Featured" />
         </FadeIn>
-        <ul className="mt-6 sm:mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:pb-0 xl:grid-cols-4">
+        <ul className="mt-6 sm:mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 max-sm:-mx-5 max-sm:scroll-px-5 max-sm:gap-3 max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:px-5 max-sm:pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:pb-0 xl:grid-cols-4">
           {isLoading
             ? Array.from({ length: 4 }).map((_, index) => (
-                <li key={index} className="h-full min-w-[78%] snap-start sm:min-w-0">
+                <li key={index} className="h-full snap-start max-sm:w-[44%] max-sm:shrink-0 sm:min-w-0">
                   <ProductCardSkeleton />
                 </li>
               ))
@@ -37,9 +37,9 @@ export function FeaturedServicesSection() {
                   as="li"
                   key={service.id}
                   delay={index * 90}
-                  className="h-full min-w-[78%] snap-start sm:min-w-0"
+                  className="h-full snap-start max-sm:w-[44%] max-sm:shrink-0 sm:min-w-0"
                 >
-                  <ServiceCard service={service} />
+                  <ServiceCard service={service} rowCard />
                 </FadeIn>
               ))}
         </ul>

@@ -20,7 +20,7 @@ function FooterHeading({ children }: { children: ReactNode }) {
 }
 
 const linkClass =
-  "text-sm text-footer-text transition-colors duration-200 hover:text-accent";
+  "text-sm text-footer-text transition-colors duration-200 hover:text-accent max-sm:inline-block max-sm:py-3 max-sm:-my-3";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -37,9 +37,9 @@ export function Footer() {
 
   return (
     <footer className="bg-footer text-footer-text">
-      <div className="container-page grid grid-cols-1 gap-10 gap-x-10 pb-10 pt-12 sm:grid-cols-2 sm:pt-14 lg:grid-cols-4 lg:pb-12 lg:pt-16">
+      <div className="container-page grid grid-cols-1 max-sm:grid-cols-2 gap-10 gap-x-10 max-sm:gap-x-6 max-sm:gap-y-8 pb-10 max-sm:pb-8 pt-12 max-sm:pt-10 sm:grid-cols-2 sm:pt-14 lg:grid-cols-4 lg:pb-12 lg:pt-16">
         {/* Brand */}
-        <div>
+        <div className="max-sm:col-span-2">
           <Wordmark variant="light" size="sm" />
           <p className="mt-5 max-w-[260px] text-[14px] leading-[1.7] text-footer-subtle">
             {content.copy.footer.tagline}
@@ -97,7 +97,7 @@ export function Footer() {
 
         {/* Get in touch: each line hidden when its value is empty or TODO. Social logos sit below. */}
         {hasContact || hasSocial ? (
-          <div>
+          <div className="max-sm:col-span-2">
             <FooterHeading>Get in touch</FooterHeading>
             {hasContact ? (
               <ul className="mt-5 flex flex-col gap-3 text-[14px] leading-[1.7] text-footer-text">

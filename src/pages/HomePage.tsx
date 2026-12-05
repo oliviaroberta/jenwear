@@ -1,6 +1,6 @@
 import { InstagramIcon, TikTokIcon } from "@/components/common/SocialIcons";
 import { businessConfig } from "@/business";
-import { PrimaryButton, SecondaryButton } from "@/components/common/Buttons";
+import { PrimaryButton } from "@/components/common/Buttons";
 import { AccentText } from "@/components/common/AccentText";
 import { FadeIn } from "@/components/common/FadeIn";
 import { PromotionalBanner } from "@/components/common/PromotionalBanner";
@@ -74,13 +74,13 @@ export function HomePage() {
                 {hero.text}
               </p>
 
-              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                <PrimaryButton to="/shop">
+              <div className="mt-8 flex flex-col justify-center gap-3 max-sm:items-center sm:flex-row">
+                <PrimaryButton
+                  to="/shop"
+                  className="max-sm:min-h-11 max-sm:px-6 max-sm:py-3 max-sm:text-[12px]"
+                >
                   {config.primaryCta.label || businessConfig.primaryCta.label}
                 </PrimaryButton>
-                <SecondaryButton to="/shop">
-                  New arrivals
-                </SecondaryButton>
               </div>
 
               {hero.trustIndicators.length > 0 ? (

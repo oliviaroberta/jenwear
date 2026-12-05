@@ -109,7 +109,7 @@ export function ServicesPage() {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => updateParam("category", name === "All" ? "" : name, "")}
-                  className={`shrink-0 pb-1 text-[13px] font-medium uppercase tracking-[0.12em] transition-colors duration-200 ${
+                  className={`shrink-0 pb-1 max-sm:-my-3 max-sm:py-3 text-[13px] font-medium uppercase tracking-[0.12em] transition-colors duration-200 ${
                     selected
                       ? "border-b-[1.5px] border-accent text-foreground"
                       : "border-b-[1.5px] border-transparent text-muted-foreground hover:text-foreground"

@@ -20,10 +20,22 @@ function Badge({ children, compact }: { children: string; compact: boolean }) {
 export function ServiceCard({
   service,
   compact = false,
+  rowCard = false,
 }: {
   service: ServiceItem;
   compact?: boolean;
+  /** Homepage swipe rows: smaller image, name, price and button on phones only. */
+  rowCard?: boolean;
 }) {
+  // Phone-only sizing for homepage rows. Desktop and the shop grid keep their normal sizes.
+  const rowImage = rowCard ? "max-sm:aspect-[4/5]" : "";
+  const rowAddButton = rowCard ? "max-sm:h-11 max-sm:w-11" : "";
+  const rowBody = rowCard ? "max-sm:px-3 max-sm:pt-3" : "";
+  const rowName = rowCard ? "max-sm:mt-1.5 max-sm:text-[16px]" : "";
+  const rowPrice = rowCard ? "max-sm:mt-2 max-sm:text-xs" : "";
+  const rowPill = rowCard ? "max-sm:px-2.5 max-sm:py-0.5" : "";
+  const rowFooter = rowCard ? "max-sm:px-3 max-sm:pb-3 max-sm:pt-3" : "";
+  const rowBuy = rowCard ? "max-sm:py-3.5 max-sm:text-[12px]" : "";
   const navigate = useNavigate();
   const { addItem } = useCart();
   const [added, setAdded] = useState(false);
@@ -65,7 +77,7 @@ export function ServiceCard({
             src={service.image}
             alt={service.name}
             loading="lazy"
-            className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="aspect-[3/4] w-full object-cover  transition-transform duration-500 group-hover:scale-[1.03]"
           />
           {/* Desktop only: crossfade to the second image on hover. */}
           {secondImage ? (
@@ -103,7 +115,7 @@ export function ServiceCard({
                 : `Add ${service.name} to cart`
             }
             className={`absolute right-4 top-4 inline-flex items-center justify-center border transition-colors duration-200 disabled:cursor-not-allowed ${
-              compact ? "h-9 w-9" : "h-10 w-10"
+              compact ? "h-9 w-9" : `h-10 w-10 ${rowAddButton}`
             } ${
               added
                 ? "border-primary bg-primary text-primary-foreground"
@@ -119,7 +131,7 @@ export function ServiceCard({
         </div>
 
         <div
-          className={`flex flex-1 flex-col items-center ${compact ? "px-3 pt-4" : "px-4 pt-5 sm:px-5"}`}
+          className={`flex flex-1 flex-col items-center ${compact ? "px-3 pt-4" : "px-4 pt-5 sm:px-5"} ${rowBody}`}
         >
           {service.category ? (
             <p className="eyebrow hidden sm:block">{service.category}</p>
@@ -127,31 +139,31 @@ export function ServiceCard({
           <h3
             className={`font-heading font-semibold leading-tight text-foreground ${
               compact ? "text-lg sm:text-xl" : "mt-2 text-xl sm:text-[1.5rem]"
-            }`}
+            } ${rowName}`}
           >
             {service.name}
           </h3>
           <div
-            className={`mt-3 flex flex-wrap items-center justify-center gap-3 ${compact ? "text-xs" : "text-[13px]"}`}
+            className={`mt-3 flex flex-wrap items-center justify-center gap-3 ${compact ? "text-xs" : "text-[13px]"} ${rowPrice}`}
           >
             {service.onSale && service.originalPrice ? (
               <span className="text-muted-foreground line-through">
                 {service.originalPrice}
               </span>
             ) : null}
-            <span className="inline-flex rounded-full border border-accent px-3 py-1 font-semibold text-foreground">
+            <span className={`inline-flex rounded-full border border-accent px-3 py-1 font-semibold text-foreground ${rowPill}`}>
               {service.price}
             </span>
           </div>
         </div>
       </Link>
 
-      <div className={compact ? "px-3 pb-4 pt-4" : "px-4 pb-5 pt-5 sm:px-5"}>
+      <div className={`${compact ? "px-3 pb-4 pt-4" : "px-4 pb-5 pt-5 sm:px-5"} ${rowFooter}`}>
         <button
           type="button"
           onClick={handleBuyNow}
           disabled={soldOut}
-          className="w-full cursor-pointer bg-primary px-4 py-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors duration-200 hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-accent disabled:text-foreground"
+          className={`w-full cursor-pointer bg-primary px-4 py-3 text-[13px] ${rowBuy} font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors duration-200 hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-accent disabled:text-foreground`}
         >
           {soldOut ? "Sold out" : "Buy Now"}
         </button>
