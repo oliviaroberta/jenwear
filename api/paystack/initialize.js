@@ -51,12 +51,13 @@ function normalizeCartItems(items) {
     throw new Error("Your cart is empty. Please add products before checking out.");
   }
 
-  // Same product in two sizes is two lines. Key by product ID plus size.
+  // Same product in two sizes or two shades is two lines. Key by product ID plus size and shade.
   const linesByKey = new Map();
 
   for (const item of items) {
     const id = typeof item?.id === "string" ? item.id.trim() : "";
     const size = typeof item?.size === "string" ? item.size.trim() : "";
+    const shade = typeof item?.shade === "string" ? item.shade.trim() : "";
     const quantity = Number(item?.quantity);
 
     if (!id) {
@@ -67,11 +68,12 @@ function normalizeCartItems(items) {
       throw new Error("One or more cart quantities are invalid. Please review your cart and try again.");
     }
 
-    const key = size ? `${id}::${size}` : id;
+    const key = [id, size && `size:${size}`, shade && `shade:${shade}`].filter(Boolean).join("::");
     const existing = linesByKey.get(key);
     linesByKey.set(key, {
       id,
       ...(size ? { size } : {}),
+      ...(shade ? { shade } : {}),
       quantity: Math.min(MAX_QUANTITY, (existing?.quantity || 0) + quantity),
     });
   }
@@ -138,6 +140,20 @@ function buildVerifiedItems(requestedItems, products) {
       size = chosen.size;
     }
 
+    // Shades come only from Sanity. A product with shades needs an in-stock shade to be chosen.
+    const shades = Array.isArray(product.shades) ? product.shades : [];
+    let shade;
+    if (shades.length > 0) {
+      if (!item.shade) {
+        throw new Error(`Please choose a shade for "${productName}" before checking out.`);
+      }
+      const chosenShade = shades.find((entry) => entry?.name === item.shade);
+      if (!chosenShade || chosenShade.inStock !== true) {
+        throw new Error(`Shade ${item.shade} of "${productName}" is no longer available. Please choose another shade.`);
+      }
+      shade = chosenShade.name;
+    }
+
     const effectivePriceCedis = resolveEffectivePriceCedis(product);
     if (effectivePriceCedis === null) {
       throw new Error(`"${productName}" has an invalid price and cannot be checked out right now.`);
@@ -152,6 +168,7 @@ function buildVerifiedItems(requestedItems, products) {
       id: product._id,
       name: typeof product.name === "string" && product.name.trim() ? product.name.trim() : "Product",
       ...(size ? { size } : {}),
+      ...(shade ? { shade } : {}),
       quantity: item.quantity,
       amount,
     };

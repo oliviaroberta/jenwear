@@ -11,16 +11,19 @@ import { useStorefrontData } from "./StorefrontDataContext";
 
 type CartEntry = {
   id: string;
-  /** Chosen size. Undefined for products without sizes. */
+  /** Chosen size, for products with sizes (clothing). */
   size?: string;
+  /** Chosen shade, for products with shades (beauty). */
+  shade?: string;
   quantity: number;
 };
 
 type CartLine = {
-  /** Unique per product and size. The same product in two sizes is two lines. */
+  /** Unique per product and option. The same product in two sizes or two shades is two lines. */
   key: string;
   product: ServiceItem;
   size?: string;
+  shade?: string;
   quantity: number;
   lineTotal: number;
 };
@@ -44,6 +47,7 @@ type CheckoutSession = {
   items: Array<{
     id: string;
     size?: string;
+    shade?: string;
     name: string;
     quantity: number;
     amount: number;
@@ -59,7 +63,7 @@ type CartContextValue = {
   items: CartLine[];
   itemCount: number;
   subtotal: number;
-  addItem: (productId: string, quantity?: number, size?: string) => void;
+  addItem: (productId: string, quantity?: number, size?: string, shade?: string) => void;
   removeItem: (lineKey: string) => void;
   updateQuantity: (lineKey: string, quantity: number) => void;
   clearCart: () => void;
@@ -74,9 +78,14 @@ const MAX_QUANTITY = 99;
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-/** Stable key for a cart line: product ID, plus the size when there is one. */
-export function cartLineKey(productId: string, size?: string) {
-  return size ? `${productId}::${size}` : productId;
+/**
+ * Stable key for a cart line: the product ID, plus the size and/or shade when there are any.
+ */
+export function cartLineKey(productId: string, size?: string, shade?: string) {
+  let key = productId;
+  if (size) key += `::${size}`;
+  if (shade) key += `::shade:${shade}`;
+  return key;
 }
 
 function readJson<T>(key: string, fallback: T): T {
@@ -91,6 +100,10 @@ function readJson<T>(key: string, fallback: T): T {
 
 function clampQuantity(quantity: number) {
   return Math.min(MAX_QUANTITY, Math.max(MIN_QUANTITY, Math.round(quantity)));
+}
+
+function entryKey(entry: CartEntry) {
+  return cartLineKey(entry.id, entry.size, entry.shade);
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
@@ -125,9 +138,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (!product) continue;
 
       lines.push({
-        key: cartLineKey(entry.id, entry.size),
+        key: entryKey(entry),
         product,
         ...(entry.size ? { size: entry.size } : {}),
+        ...(entry.shade ? { shade: entry.shade } : {}),
         quantity: entry.quantity,
         lineTotal: product.amount * entry.quantity,
       });
@@ -144,16 +158,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
       items,
       itemCount,
       subtotal,
-      addItem: (productId, quantity = 1, size) => {
+      addItem: (productId, quantity = 1, size, shade) => {
         setEntries((current) => {
           const nextQuantity = clampQuantity(quantity);
-          const key = cartLineKey(productId, size);
-          const existing = current.find(
-            (entry) => cartLineKey(entry.id, entry.size) === key,
-          );
+          const key = cartLineKey(productId, size, shade);
+          const existing = current.find((entry) => entryKey(entry) === key);
           if (existing) {
             return current.map((entry) =>
-              cartLineKey(entry.id, entry.size) === key
+              entryKey(entry) === key
                 ? {
                     ...entry,
                     quantity: clampQuantity(entry.quantity + nextQuantity),
@@ -166,21 +178,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
             {
               id: productId,
               ...(size ? { size } : {}),
+              ...(shade ? { shade } : {}),
               quantity: nextQuantity,
             },
           ];
         });
       },
       removeItem: (lineKey) =>
-        setEntries((current) =>
-          current.filter(
-            (entry) => cartLineKey(entry.id, entry.size) !== lineKey,
-          ),
-        ),
+        setEntries((current) => current.filter((entry) => entryKey(entry) !== lineKey)),
       updateQuantity: (lineKey, quantity) =>
         setEntries((current) =>
           current.map((entry) =>
-            cartLineKey(entry.id, entry.size) === lineKey
+            entryKey(entry) === lineKey
               ? { ...entry, quantity: clampQuantity(quantity) }
               : entry,
           ),

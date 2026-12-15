@@ -1,6 +1,7 @@
 import { businessConfig, businessContent } from "@/business";
 import type {
   BenefitItem,
+  HeroSlide,
   BusinessConfig,
   BusinessContent,
   FAQItem,
@@ -83,11 +84,7 @@ type SanityPromotionalBanner = {
 };
 
 type SanityHomePage = {
-  heroEyebrow?: string | null;
-  heroHeading?: string | null;
-  heroItalicWord?: string | null;
-  heroSubtext?: string | null;
-  heroImage?: SanityImage;
+  heroSlides?: SanityHeroSlide[] | null;
   featuredCategories?: SanityCategory[] | null;
   featuredProducts?: SanityProduct[] | null;
   whyHeading?: string | null;
@@ -144,6 +141,7 @@ export type ResolvedSiteContent = {
     openingHoursEntries: OpeningHoursEntry[];
   };
   content: BusinessContent & {
+    heroSlides: HeroSlide[];
     featuredCategoryCards: StorefrontCategory[];
     featuredProductCards: StorefrontProduct[];
     whyChooseUsItems: BenefitItem[];
@@ -238,8 +236,7 @@ function mergeHowToOrderSteps(items?: SanityContentPair[] | null) {
 function resolveFeaturedCategories(categories?: SanityCategory[] | null) {
   return (categories || [])
     .filter((category): category is SanityCategory => Boolean(category?._id))
-    .map(mapSanityCategory)
-    .filter((category) => Boolean(category.image));
+    .map(mapSanityCategory);
 }
 
 function resolveFeaturedProducts(products?: SanityProduct[] | null) {
@@ -351,13 +348,62 @@ function resolveConfig(
   };
 }
 
-/** The hero headline is the first part plus an optional italic word, e.g. "Effortless, made *beautiful*". */
-function resolveHeroHeading(homePage?: SanityHomePage | null, fallback = businessContent.hero.heading) {
-  const heading = realText(homePage?.heroHeading);
-  if (!heading) return fallback;
+type SanityHeroSlide = {
+  eyebrow?: string | null;
+  heading?: string | null;
+  italicWord?: string | null;
+  text?: string | null;
+  buttonLabel?: string | null;
+  buttonLink?: string | null;
+  desktopImage?: SanityImage;
+  mobileImage?: SanityImage;
+};
 
-  const italicWord = realText(homePage?.heroItalicWord);
-  return italicWord ? `${heading} *${italicWord}*` : heading;
+/**
+ * Homepage banner slides from Sanity (up to five). A slide needs a photo and a headline.
+ * With none, the static hero in content.ts is shown as a single slide.
+ * Desktop photos are 2400px wide and phone photos 1080px, served as WebP by the Sanity CDN.
+ */
+function resolveHeroSlides(slides?: SanityHeroSlide[] | null): HeroSlide[] {
+  const fallback = businessContent.hero;
+  const usable = (slides || [])
+    .filter((slide) => Boolean(slide?.desktopImage?.asset?._id) && trimToValue(slide?.heading))
+    .slice(0, 5);
+
+  if (usable.length === 0) {
+    return [
+      {
+        id: "hero-fallback",
+        eyebrow: fallback.eyebrow,
+        heading: fallback.heading,
+        text: fallback.text,
+        buttonLabel: businessConfig.primaryCta.label,
+        buttonLink: businessConfig.primaryCta.href,
+        image: fallback.image,
+        imageAlt: fallback.imageAlt,
+      },
+    ];
+  }
+
+  return usable.map((slide, index) => {
+    const heading = trimToValue(slide.heading);
+    const italicWord = realText(slide.italicWord);
+    const mobileImage = slide.mobileImage?.asset?._id
+      ? buildImageUrl(slide.mobileImage, 1080)
+      : "";
+
+    return {
+      id: `hero-${index}`,
+      eyebrow: realText(slide.eyebrow),
+      heading: italicWord ? `${heading} *${italicWord}*` : heading,
+      text: realText(slide.text),
+      buttonLabel: realText(slide.buttonLabel),
+      buttonLink: trimToValue(slide.buttonLink) || "/shop",
+      image: buildImageUrl(slide.desktopImage, 2400),
+      ...(mobileImage ? { mobileImage } : {}),
+      imageAlt: trimToValue(slide.desktopImage?.alt) || fallback.imageAlt,
+    };
+  });
 }
 
 function resolveContent(
@@ -374,17 +420,8 @@ function resolveContent(
 
   return {
     ...businessContent,
-    hero: {
-      ...businessContent.hero,
-      eyebrow: realText(homePage?.heroEyebrow) || businessContent.hero.eyebrow,
-      heading: resolveHeroHeading(homePage),
-      text: realText(homePage?.heroSubtext) || businessContent.hero.text,
-      image: homePage?.heroImage?.asset?._id
-        ? buildImageUrl(homePage.heroImage, 1200, 1380)
-        : businessContent.hero.image,
-      imageAlt:
-        trimToValue(homePage?.heroImage?.alt) || businessContent.hero.imageAlt,
-    },
+    hero: businessContent.hero,
+    heroSlides: resolveHeroSlides(homePage?.heroSlides),
     copy: {
       ...businessContent.copy,
       about: resolveAboutCopy(aboutPage),

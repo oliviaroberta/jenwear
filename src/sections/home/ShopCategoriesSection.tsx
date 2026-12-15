@@ -13,8 +13,9 @@ export function ShopCategoriesSection() {
   const { content } = useSiteContent();
   const { categoryCards: allCategories, isLoading } = useStorefrontData();
   const featuredCategories = content.featuredCategoryCards;
-  const categoryCards =
-    featuredCategories.length > 0 ? featuredCategories : allCategories;
+  const categoryCards = (
+    featuredCategories.length > 0 ? featuredCategories : allCategories
+  ).filter((category) => Boolean(category.image));
 
   if (!isLoading && categoryCards.length === 0) {
     return null;

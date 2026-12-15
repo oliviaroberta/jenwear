@@ -13,7 +13,7 @@ export const businessContent: BusinessContent = {
   hero: {
     eyebrow: "Welcome to Jenwear",
     heading: "Effortless, made *beautiful*",
-    text: "Discover dresses, sets and everyday essentials, thoughtfully chosen for the modern woman who values quality, comfort and quiet confidence.",
+    text: "Discover dresses, sets, swimwear and beauty essentials, thoughtfully chosen for the modern woman who values quality, comfort and quiet confidence.",
     image: "/brand/hero-campaign.jpg",
     imageAlt: "Three models in fitted sleeveless dresses in black, nude and chocolate brown",
     trustIndicators: [],
@@ -21,10 +21,10 @@ export const businessContent: BusinessContent = {
 
   pages: {
     home: {
-      title: "TODO: homepage title",
-      description: "TODO: homepage description",
-      metaTitle: "Jenwear | TODO",
-      metaDescription: "TODO: homepage meta description",
+      title: "Quality Is Our Signature",
+      description: "Fashion and beauty from Jenwear. Quality Is Our Signature.",
+      metaTitle: "Jenwear | Quality Is Our Signature",
+      metaDescription: "Quality Is Our Signature. Shop fashion and beauty from Jenwear.",
     },
     about: {
       eyebrow: "Our Story",
@@ -45,7 +45,7 @@ export const businessContent: BusinessContent = {
       title: "Client Cam",
       description: "Our Jenwear girls, styled their way.",
       metaTitle: "Client Cam | Jenwear",
-      metaDescription: "Photos and videos of Jenwear customers wearing her clothes.",
+      metaDescription: "Photos and videos of Jenwear customers with their favourite Jenwear products.",
     },
     contact: {
       eyebrow: "Contact",
@@ -68,7 +68,7 @@ export const businessContent: BusinessContent = {
       id: "benefit-1",
       icon: "sparkles",
       title: "Quality you can feel",
-      description: "Every piece is carefully chosen for its fabric, fit and finish, so it looks beautiful and lasts.",
+      description: "Every product is carefully chosen for its quality, feel and finish, so it looks beautiful and lasts.",
     },
     {
       id: "benefit-2",
@@ -111,14 +111,14 @@ export const businessContent: BusinessContent = {
       ctaText: "Tag @jenwear on Instagram or send us your photo on WhatsApp to be featured.",
     },
     footer: {
-      tagline: "Effortless pieces, thoughtfully chosen for the modern woman.",
+      tagline: "Quality Is Our Signature",
     },
     about: {
       storyEyebrow: "Our Story",
       storyHeading: "Meet Jenwear",
       storyParagraphs: [
-        "Jenwear began with a simple idea: every woman deserves clothes that make getting dressed feel easy and beautiful. What started as [how it started, e.g. a small collection shared with friends] has grown into a boutique for women who love effortless, elegant style.",
-        "Every piece is chosen with care, from the fabric and fit to the finishing details, so you can wear it with confidence, whether it's a busy weekday or a special occasion.",
+        "Jenwear began with a simple idea: every woman deserves products that make her feel easy and beautiful. What started as [how it started, e.g. a small collection shared with friends] has grown into a boutique for women who love effortless, elegant style.",
+        "Every product is chosen with care, from its quality and finish to the details, so you can enjoy it with confidence, whether it's a busy weekday or a special occasion.",
       ],
       // Leave empty to show the placeholder frame. Add a Jenwear photo path to replace it.
       storyImage: "",
@@ -133,18 +133,18 @@ export const businessContent: BusinessContent = {
       values: [
         {
           title: "Thoughtful quality",
-          description: "Fabrics and finishes chosen to look beautiful and last.",
+          description: "Quality and finish chosen to look beautiful and last.",
         },
         {
           title: "Effortless style",
-          description: "Versatile pieces that work for every part of your day.",
+          description: "Versatile favourites that work for every part of your day.",
         },
         {
           title: "Care in every order",
           description: "From packing to delivery, every order is handled with attention.",
         },
       ],
-      ctaHeading: "Find your next favourite piece",
+      ctaHeading: "Find your next favourite",
       ctaText: "Explore the collection or see how our customers style Jenwear.",
       ctaShop: "Shop the collection",
       ctaClientCam: "See Client Cam",
@@ -205,10 +205,14 @@ export const businessContent: BusinessContent = {
       helpTitle: "Need product help?",
       helpText:
         "Use the WhatsApp button or contact page if you want help before placing your order.",
-      orderMessage: (productName: string, size?: string) =>
-        size
-          ? `Hello, I would like to order ${productName} in size ${size} from Jenwear.`
-          : `Hello, I would like to order ${productName} from Jenwear.`,
+      orderMessage: (productName: string, size?: string, shade?: string) => {
+        const option = [size ? `size ${size}` : "", shade ? `shade ${shade}` : ""]
+          .filter(Boolean)
+          .join(", ");
+        return option
+          ? `Hello, I would like to order ${productName} in ${option} from Jenwear.`
+          : `Hello, I would like to order ${productName} from Jenwear.`;
+      },
     },
   },
 };

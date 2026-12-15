@@ -44,6 +44,7 @@ export function CartPage() {
                         {item.product.name}
                       </h2>
                       {item.size ? <p className="mt-1 text-xs uppercase tracking-[0.12em] text-muted-foreground">Size {item.size}</p> : null}
+                      {item.shade ? <p className="mt-1 text-xs uppercase tracking-[0.12em] text-muted-foreground">Shade {item.shade}</p> : null}
                       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                         {item.product.description}
                       </p>

@@ -32,7 +32,7 @@ export const aboutPageType = defineType({
       name: 'storyPhoto',
       title: 'Story photo',
       type: 'imageWithAlt',
-      description: 'A photo shown beside the story, such as the founder or a favourite piece. Portrait photos suit this space best.',
+      description: 'A photo shown beside the story, such as the founder or a favourite product. Portrait photos suit this space best.',
       fieldset: 'story',
     }),
     defineField({

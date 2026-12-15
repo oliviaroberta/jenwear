@@ -7,6 +7,7 @@ export const homePageType = defineType({
   type: 'document',
   icon: HomeIcon,
   initialValue: {
+    heroSlides: [],
     whyChooseUsItems: [],
     howToOrderSteps: [
       {title: 'Browse the collection', description: ''},
@@ -16,58 +17,33 @@ export const homePageType = defineType({
     promotionalBanner: {enabled: false},
   },
   fieldsets: [
-    {name: 'hero', title: 'Top of the page (hero)', options: {collapsible: true, collapsed: false}},
+    {name: 'hero', title: 'Top of the page (banner slideshow)', options: {collapsible: true, collapsed: false}},
     {name: 'categories', title: 'Shop by category', options: {collapsible: true, collapsed: false}},
     {name: 'why', title: '"Why Jenwear" section', options: {collapsible: true, collapsed: false}},
     {name: 'howToOrder', title: '"How to order" section', options: {collapsible: true, collapsed: false}},
   ],
   fields: [
     defineField({
-      name: 'heroEyebrow',
-      title: 'Small line above the headline',
-      type: 'string',
-      description: 'A small label above the big headline, for example "Welcome to Jenwear".',
-      validation: (rule) => rule.max(40).warning('Keep this short.'),
-      fieldset: 'hero',
-    }),
-    defineField({
-      name: 'heroHeading',
-      title: 'Headline',
-      type: 'string',
-      description: 'The big headline at the top of the home page, for example "Effortless, made".',
-      validation: (rule) => rule.max(60).warning('Shorter headlines are easier to read.'),
-      fieldset: 'hero',
-    }),
-    defineField({
-      name: 'heroItalicWord',
-      title: 'Word to show in italics',
-      type: 'string',
-      description: 'One word added after the headline in italics, for example "beautiful". Leave empty for no italic word.',
-      validation: (rule) => rule.max(20).warning('Use a single word.'),
-      fieldset: 'hero',
-    }),
-    defineField({
-      name: 'heroSubtext',
-      title: 'Intro text',
-      type: 'text',
-      rows: 3,
-      description: 'The paragraph under the headline.',
-      validation: (rule) => rule.max(220).warning('Keep the intro under 220 characters.'),
-      fieldset: 'hero',
-    }),
-    defineField({
-      name: 'heroImage',
-      title: 'Hero photo',
-      type: 'imageWithAlt',
-      description: 'The large photo at the top of the home page. Landscape or portrait both work.',
+      name: 'heroSlides',
+      title: 'Banner slides (1 to 5)',
+      type: 'array',
+      description:
+        'The full-screen photos at the top of the home page. They change automatically every few seconds. The first slide is shown first.',
+      of: [defineArrayMember({type: 'heroSlide'})],
+      validation: (rule) =>
+        rule
+          .min(1)
+          .error('Add at least one banner slide.')
+          .max(5)
+          .warning('Use up to five slides. Extra slides are not shown.'),
       fieldset: 'hero',
     }),
 
     defineField({
       name: 'featuredCategories',
-      title: 'Clothing types to show',
+      title: 'Categories to show',
       type: 'array',
-      description: 'Choose which clothing types appear on the homepage, in order. Leave empty to show all.',
+      description: 'Choose which categories appear on the homepage, in order. Leave empty to show all.',
       of: [defineArrayMember({type: 'reference', to: [{type: 'category'}]})],
       validation: (rule) => rule.unique(),
       fieldset: 'categories',
@@ -128,7 +104,7 @@ export const homePageType = defineType({
     prepare() {
       return {
         title: 'Home page',
-        subtitle: 'Headline, categories, reasons, ordering steps and banner',
+        subtitle: 'Banner slides, categories, reasons, ordering steps and banner',
       }
     },
   },

@@ -21,6 +21,11 @@ export const theme: ThemeConfig = {
   colors: {
     // Page and section background. Text on it: 18.9:1.
     background: "#FFFFFF",
+    // Navbar, mobile menu, search dropdown and the announcement bar: a soft tint. Text on it is black (about 15:1).
+    // To try baby pink instead, use "#F7E1E5" and the border "#EECBD2".
+    navBackground: "#F1E6DA",
+    // Navbar bottom border: a slightly darker shade of the tint.
+    navBorder: "#E4D5C4",
     // Cards and boxes: white.
     surface: "#FFFFFF",
     // Light hover fill (quantity buttons, dropdown rows). Text on it: 17.5:1.

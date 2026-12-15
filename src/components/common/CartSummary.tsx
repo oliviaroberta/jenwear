@@ -31,6 +31,7 @@ export function CartSummary({
             <div className="min-w-0 flex-1">
               <p className="font-medium text-foreground">{item.product.name}</p>
               {item.size ? <p className="mt-1 text-xs uppercase tracking-[0.12em] text-muted-foreground">Size {item.size}</p> : null}
+              {item.shade ? <p className="mt-1 text-xs uppercase tracking-[0.12em] text-muted-foreground">Shade {item.shade}</p> : null}
               <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                 <span>{item.quantity} x</span>
                 {item.product.onSale && item.product.originalPrice ? (

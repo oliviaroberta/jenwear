@@ -29,6 +29,8 @@
   --shadow-hover: var(--brand-shadow-hover);
 
   --color-background: var(--background);
+  --color-nav-background: var(--nav-background);
+  --color-nav-border: var(--nav-border);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-card: var(--card);
@@ -170,6 +172,29 @@
   text-transform: uppercase;
   color: var(--color-accent-text);
   font-weight: 500;
+}
+
+/* Homepage hero scroll cue: a thin line that draws down, then fades out. Hidden for reduced motion. */
+@theme {
+  --animate-scroll-hint: scroll-hint 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-hint {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

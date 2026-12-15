@@ -29,6 +29,7 @@ export function ServiceDetailPage() {
   const [added, setAdded] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [selectedSize, setSelectedSize] = useState<string | undefined>(undefined);
+  const [selectedShade, setSelectedShade] = useState<string | undefined>(undefined);
   const [activeMediaId, setActiveMediaId] = useState<string>("primary-image");
 
   // The URL uses the Sanity slug. The ID is accepted too, for older links.
@@ -69,16 +70,20 @@ export function ServiceDetailPage() {
   const sizes = service?.sizes ?? [];
   const hasSizes = sizes.length > 0;
   const soldOut = service?.inStock === false;
+  const shades = service?.shades ?? [];
+  const hasShades = shades.length > 0;
   const needsSize = hasSizes && !selectedSize;
-  const canBuy = !soldOut && !needsSize;
+  const needsShade = hasShades && !selectedShade;
+  const canBuy = !soldOut && !needsSize && !needsShade;
   const hasWhatsApp = Boolean(config.whatsapp) && !config.whatsapp.startsWith("TODO");
 
   useEffect(() => {
     setAdded(false);
-  }, [quantity, service?.id, selectedSize]);
+  }, [quantity, service?.id, selectedSize, selectedShade]);
 
   useEffect(() => {
     setSelectedSize(undefined);
+    setSelectedShade(undefined);
     setQuantity(1);
   }, [service?.id]);
 
@@ -92,14 +97,14 @@ export function ServiceDetailPage() {
 
   const handleAddToCart = () => {
     if (!canBuy) return;
-    addItem(service.id, quantity, selectedSize);
+    addItem(service.id, quantity, selectedSize, selectedShade);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1800);
   };
 
   const handleBuyNow = () => {
     if (!canBuy) return;
-    addItem(service.id, quantity, selectedSize);
+    addItem(service.id, quantity, selectedSize, selectedShade);
     navigate("/checkout");
   };
 
@@ -210,7 +215,52 @@ export function ServiceDetailPage() {
                 </div>
                 {needsSize && !soldOut ? (
                   <p className="mt-3 text-xs text-muted-foreground">
-                    Choose a size to add this piece to your cart.
+                    Choose a size to add this product to your cart.
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
+
+            {hasShades ? (
+              <div className="mt-6">
+                <div className="flex items-baseline justify-between gap-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground">
+                    Shade{selectedShade ? <span className="ml-2 font-normal normal-case tracking-normal text-foreground">{selectedShade}</span> : null}
+                  </p>
+                </div>
+                <div role="radiogroup" aria-label="Choose a shade" className="mt-3 flex flex-wrap gap-3">
+                  {shades.map((entry) => {
+                    const selected = entry.name === selectedShade;
+                    return (
+                      <button
+                        key={entry.name}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        aria-label={`${entry.name}${entry.inStock ? "" : " (out of stock)"}`}
+                        disabled={!entry.inStock}
+                        onClick={() => setSelectedShade(entry.name)}
+                        title={entry.name}
+                        className="group relative inline-flex h-10 w-10 items-center justify-center rounded-full transition-shadow duration-200 disabled:cursor-not-allowed"
+                      >
+                        <span
+                          className={`block h-8 w-8 rounded-full border border-black/10 transition-shadow duration-200 ${
+                            selected
+                              ? "ring-2 ring-nude ring-offset-2 ring-offset-background"
+                              : "group-hover:ring-1 group-hover:ring-nude"
+                          }`}
+                          style={{ backgroundColor: entry.colour }}
+                        />
+                        {entry.inStock ? null : (
+                          <span aria-hidden="true" className="pointer-events-none absolute left-0 right-0 top-1/2 h-px -rotate-45 bg-foreground/70" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+                {needsShade && !soldOut ? (
+                  <p className="mt-3 text-xs text-muted-foreground">
+                    Choose a shade to add this to your cart.
                   </p>
                 ) : null}
               </div>
@@ -238,7 +288,7 @@ export function ServiceDetailPage() {
             </div>
 
             {soldOut ? (
-              <p className="mt-5 text-sm font-semibold text-foreground">This piece is sold out.</p>
+              <p className="mt-5 text-sm font-semibold text-foreground">This product is sold out.</p>
             ) : null}
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -262,7 +312,7 @@ export function ServiceDetailPage() {
               <div className="mt-5">
                 <TextLink
                   href={whatsappLink(
-                    businessContent.copy.product.orderMessage(service.name, selectedSize),
+                    businessContent.copy.product.orderMessage(service.name, selectedSize, selectedShade),
                     config.whatsapp,
                   )}
                 >

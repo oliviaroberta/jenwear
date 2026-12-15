@@ -91,8 +91,8 @@ export function ProductSearchPanel({
     <div
       className={`absolute inset-x-0 top-full z-50 border-b border-border/70 ${
         mobile
-          ? "bg-background/88 px-4 pb-4 pt-3 backdrop-blur lg:hidden"
-          : "hidden bg-background/72 px-0 pb-5 pt-4 backdrop-blur lg:block"
+          ? "bg-nav-background/90 px-4 pb-4 pt-3 backdrop-blur lg:hidden"
+          : "hidden bg-nav-background/85 px-0 pb-5 pt-4 backdrop-blur lg:block"
       }`}
     >
       <div className="container-page">
@@ -100,7 +100,7 @@ export function ProductSearchPanel({
           ref={panelRef}
           role="search"
           aria-label="Product search"
-          className={`mx-auto overflow-hidden rounded-card border border-border bg-surface shadow-hover transition-all duration-300 ${
+          className={`mx-auto overflow-hidden rounded-card border border-border bg-nav-background shadow-hover transition-all duration-300 ${
             mobile ? "max-w-none" : "max-w-5xl"
           }`}
         >

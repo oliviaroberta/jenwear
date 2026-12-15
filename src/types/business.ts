@@ -54,6 +54,10 @@ export type ThemeConfig = {
   colors: {
     /** Page background. */
     background: string;
+    /** Navbar, mobile menu and dropdown background (soft tint). */
+    navBackground: string;
+    /** Navbar bottom border, a darker shade of navBackground. */
+    navBorder: string;
     /** Cards, image panels and muted surfaces. */
     surface: string;
     /** Alternate section background (cream). */
@@ -121,6 +125,16 @@ export type ProductSize = {
   inStock: boolean;
 };
 
+/** A shade of a beauty product (for example a lip gloss). Chosen with colour swatches. */
+export type ProductShade = {
+  name: string;
+  /** Hex colour for the swatch, for example #C9A38A. */
+  colour: string;
+  inStock: boolean;
+  image?: string;
+  imageAlt?: string;
+};
+
 export type ServiceItem = {
   id: string;
   /** URL slug from Sanity. Used for /shop/:slug links. */
@@ -132,6 +146,8 @@ export type ServiceItem = {
   galleryImages?: { image: string; alt: string }[];
   /** Optional sizes. When present, a size must be chosen before adding to cart. */
   sizes?: ProductSize[];
+  /** Optional shades. When present, a shade must be chosen before adding to cart. */
+  shades?: ProductShade[];
   description: string;
   searchText?: string;
   price: string;
@@ -225,6 +241,19 @@ export type PageIntro = {
   description: string;
   metaTitle: string;
   metaDescription: string;
+};
+
+/** One slide of the homepage banner carousel. The heading may contain *word* for the italic accent. */
+export type HeroSlide = {
+  id: string;
+  eyebrow: string;
+  heading: string;
+  text: string;
+  buttonLabel: string;
+  buttonLink: string;
+  image: string;
+  mobileImage?: string;
+  imageAlt: string;
 };
 
 export type HeroContent = {
@@ -334,6 +363,6 @@ export type SiteCopy = {
     helpTitle: string;
     helpText: string;
     /** WhatsApp pre-filled message when ordering a specific product. */
-    orderMessage: (productName: string, size?: string) => string;
+    orderMessage: (productName: string, size?: string, shade?: string) => string;
   };
 };

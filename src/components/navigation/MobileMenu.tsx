@@ -65,7 +65,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
-        className={`fixed right-0 top-0 z-50 flex h-dvh w-[86%] max-w-sm flex-col bg-surface transition-transform duration-300 ease-out ${
+        className={`fixed right-0 top-0 z-50 flex h-dvh w-[86%] max-w-sm flex-col bg-nav-background transition-transform duration-300 ease-out ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -76,7 +76,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
             type="button"
             onClick={onClose}
             aria-label="Close menu"
-            className="inline-flex h-10 w-10 items-center justify-center border border-accent text-foreground transition-colors hover:text-accent-text"
+            className="inline-flex h-10 w-10 items-center justify-center border border-accent text-foreground transition-colors hover:text-primary-hover"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -99,7 +99,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                   end={item.path === "/"}
                   onClick={onClose}
                   className={({ isActive }) =>
-                    `block border-b border-accent py-4 text-[13px] font-medium uppercase tracking-[0.08em] transition-colors hover:text-accent-text ${
+                    `block border-b border-accent py-4 text-[13px] font-medium uppercase tracking-[0.08em] transition-colors hover:text-primary-hover ${
                       isActive ? "text-primary" : "text-foreground"
                     }`
                   }

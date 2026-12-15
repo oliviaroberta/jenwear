@@ -10,6 +10,8 @@ export function buildThemeCss(): string {
 
   return `:root{
   --background:${colors.background};
+  --nav-background:${colors.navBackground};
+  --nav-border:${colors.navBorder};
   --foreground:${colors.text};
   --surface:${colors.surface};
   --primary:${colors.primary};

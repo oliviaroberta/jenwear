@@ -75,12 +75,14 @@ export function CheckoutPage() {
       const checkoutRequestItems = items.map((item) => ({
         id: item.product.id,
         ...(item.size ? { size: item.size } : {}),
+        ...(item.shade ? { shade: item.shade } : {}),
         quantity: item.quantity,
       }));
 
       const checkoutSummaryItems = items.map((item) => ({
         id: item.product.id,
         ...(item.size ? { size: item.size } : {}),
+        ...(item.shade ? { shade: item.shade } : {}),
         name: item.product.name,
         quantity: item.quantity,
         amount: item.product.amount,

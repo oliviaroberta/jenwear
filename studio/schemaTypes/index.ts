@@ -12,6 +12,7 @@ import {
   openingHoursItemType,
   phoneNumberItemType,
   promotionalBannerType,
+  heroSlideType,
 } from './objects'
 import {productType} from './product'
 import {siteSettingsType} from './siteSettings'
@@ -37,4 +38,5 @@ export const schemaTypes = [
   contentPairType,
   phoneNumberItemType,
   promotionalBannerType,
+  heroSlideType,
 ]

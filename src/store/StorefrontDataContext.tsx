@@ -56,7 +56,7 @@ export function StorefrontDataProvider({ children }: { children: ReactNode }) {
         if (!active) return;
 
         const nextCategoryCards = uniqueCategories(
-          catalog.categories.filter((category) => Boolean(category.image)),
+          catalog.categories,
         );
         const nextCategories = [
           "All",

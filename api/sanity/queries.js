@@ -55,6 +55,14 @@ export const productFields = `
   fullDescription,
   inStock,
   "sizes": sizes[]{ size, inStock },
+  "shades": shades[]{
+    name,
+    colour,
+    inStock,
+    image{
+      ${imageFields}
+    }
+  },
   featured,
   newArrival,
   launchDate,
@@ -78,7 +86,15 @@ export const checkoutProductFields = `
   onSale,
   salePrice,
   inStock,
-  "sizes": sizes[]{ size, inStock }
+  "sizes": sizes[]{ size, inStock },
+  "shades": shades[]{
+    name,
+    colour,
+    inStock,
+    image{
+      ${imageFields}
+    }
+  }
 `;
 
 /** All categories, in the order she sets. Used when no homepage selection is made. */
@@ -133,12 +149,19 @@ export const homePageQuery = `
     _type == "homePage" &&
     !(_id in path("drafts.**"))
   ][0]{
-    heroEyebrow,
-    heroHeading,
-    heroItalicWord,
-    heroSubtext,
-    heroImage{
-      ${imageFields}
+    heroSlides[]{
+      eyebrow,
+      heading,
+      italicWord,
+      text,
+      buttonLabel,
+      buttonLink,
+      desktopImage{
+        ${imageFields}
+      },
+      mobileImage{
+        ${imageFields}
+      }
     },
     featuredCategories[]->{
       ${categoryFields}

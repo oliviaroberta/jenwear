@@ -25,6 +25,18 @@ const defaultSiteContent: ResolvedSiteContent = {
   },
   content: {
     ...businessContent,
+    heroSlides: [
+      {
+        id: "hero-fallback",
+        eyebrow: businessContent.hero.eyebrow,
+        heading: businessContent.hero.heading,
+        text: businessContent.hero.text,
+        buttonLabel: businessConfig.primaryCta.label,
+        buttonLink: businessConfig.primaryCta.href,
+        image: businessContent.hero.image,
+        imageAlt: businessContent.hero.imageAlt,
+      },
+    ],
     featuredCategoryCards: [],
     featuredProductCards: [],
     whyChooseUsItems: businessContent.benefits,

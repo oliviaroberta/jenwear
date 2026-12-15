@@ -4,6 +4,7 @@ import type { CheckoutFormValues } from "@/store/CartContext";
 type CheckoutItemPayload = {
   id: string;
   size?: string;
+  shade?: string;
   quantity: number;
 };
 

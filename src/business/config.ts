@@ -8,7 +8,7 @@ import type { BusinessConfig } from "@/types/business";
  */
 export const businessConfig: BusinessConfig = {
   businessName: "Jenwear",
-  tagline: "TODO: Jenwear tagline",
+  tagline: "Quality Is Our Signature",
   // The one place the logo is set. Files live in public/brand/.
   // logo: black logo, for white and light backgrounds (navbar, mobile menu, about).
   logo: "/brand/jenwear-logo-black.png",

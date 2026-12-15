@@ -55,6 +55,7 @@ export type SanityProduct = {
   fullDescription?: string;
   inStock?: boolean;
   sizes?: { size?: string; inStock?: boolean }[];
+  shades?: { name?: string; colour?: string; inStock?: boolean; image?: SanityImage }[];
   featured?: boolean;
   newArrival?: boolean;
   launchDate?: string;
@@ -210,6 +211,14 @@ export function mapSanityProduct(product: SanityProduct): StorefrontProduct {
       .map((item) => ({
         size: (item.size || "").trim(),
         inStock: item.inStock !== false,
+      })),
+    shades: (product.shades || [])
+      .filter((item) => Boolean(item?.name?.trim()) && Boolean(item?.colour?.trim()))
+      .map((item) => ({
+        name: (item.name || "").trim(),
+        colour: (item.colour || "").trim(),
+        inStock: item.inStock !== false,
+        ...(item.image?.asset?._id ? { image: buildImageUrl(item.image, 600), imageAlt: item.image.alt?.trim() || (item.name || "").trim() } : {}),
       })),
     ...(typeof product.sortOrder === "number"
       ? { sortOrder: product.sortOrder }

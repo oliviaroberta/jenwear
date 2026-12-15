@@ -42,12 +42,15 @@ export function ServiceCard({
 
   const soldOut = service.inStock === false;
   const hasSizes = (service.sizes?.length ?? 0) > 0;
+  const hasShades = (service.shades?.length ?? 0) > 0;
+  // Sizes or shades must be chosen first, so these go to the product page.
+  const hasOptions = hasSizes || hasShades;
   const productPath = `/shop/${service.slug || service.id}`;
   const secondImage = service.galleryImages?.[0];
 
   const handleAddToCart = () => {
     // Products with sizes need a size chosen first, so go to the product page.
-    if (hasSizes) {
+    if (hasOptions) {
       navigate(productPath);
       return;
     }
@@ -57,7 +60,7 @@ export function ServiceCard({
   };
 
   const handleBuyNow = () => {
-    if (hasSizes) {
+    if (hasOptions) {
       navigate(productPath);
       return;
     }

@@ -143,7 +143,7 @@ export const productType = defineType({
       name: 'sizes',
       title: 'Sizes',
       type: 'array',
-      description: 'Optional. Add the sizes this piece comes in and whether each one is in stock. Leave empty for one-size pieces.',
+      description: 'Optional. Add the sizes this product comes in and whether each one is in stock. Leave empty for one-size products.',
       of: [
         defineArrayMember({
           type: 'object',
@@ -162,6 +162,55 @@ export const productType = defineType({
             select: {title: 'size', inStock: 'inStock'},
             prepare({title, inStock}) {
               return {title, subtitle: inStock === false ? 'Out of stock' : 'In stock'}
+            },
+          },
+        }),
+      ],
+    }),
+    defineField({
+      name: 'shades',
+      title: 'Shades',
+      type: 'array',
+      description: 'Optional. For lip gloss and other beauty products: each shade with its name, a colour swatch and whether it is in stock. Leave empty if the product has no shades.',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'productShade',
+          fields: [
+            defineField({
+              name: 'name',
+              title: 'Shade name',
+              type: 'string',
+              description: 'The name customers see, for example "Nude Glow".',
+              validation: (rule) => rule.required().max(40).error('Add a name for this shade.'),
+            }),
+            defineField({
+              name: 'colour',
+              title: 'Colour',
+              type: 'string',
+              description: 'The colour of the swatch as a hex code, for example #C9A38A.',
+              validation: (rule) =>
+                rule
+                  .required()
+                  .regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, {name: 'hex colour'})
+                  .error('Enter a hex colour such as #C9A38A.'),
+            }),
+            defineField({
+              name: 'image',
+              title: 'Photo of this shade (optional)',
+              type: 'imageWithAlt',
+              description: 'Optional close-up photo of this shade. Used on the product page when the shade is chosen.',
+            }),
+            defineField({name: 'inStock', title: 'In stock', type: 'boolean', initialValue: true}),
+          ],
+          preview: {
+            select: {title: 'name', colour: 'colour', inStock: 'inStock', media: 'image'},
+            prepare({title, colour, inStock, media}) {
+              return {
+                title,
+                subtitle: [colour, inStock === false ? 'Out of stock' : 'In stock'].filter(Boolean).join(' - '),
+                media,
+              }
             },
           },
         }),
