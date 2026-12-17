@@ -269,7 +269,7 @@ export function ServicesPage() {
         <div
           role="tablist"
           aria-label="Product feed"
-          className="container-page flex gap-2 overflow-x-auto py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="container-page flex gap-2 py-2.5"
         >
           {FEED_TABS.map((item) => {
             const active = tab === item.value;
@@ -280,7 +280,7 @@ export function ServicesPage() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => changeParams({ tab: item.value || null })}
-                className={`shrink-0 px-4 py-2 text-[13px] font-semibold transition-colors ${
+                className={`flex-1 px-2 py-2 text-center text-[13px] font-semibold transition-colors ${
                   active
                     ? "bg-foreground text-background"
                     : "bg-surface text-foreground hover:bg-placeholder"
