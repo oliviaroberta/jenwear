@@ -4,11 +4,54 @@ import type { GalleryItem, MediaVideo, ServiceItem } from "@/types/business";
 import { sanityClient } from "./client";
 import { urlFor } from "./image";
 import { categoriesQuery, productsQuery } from "./queries";
+import { shadeLabel } from "../../../api/shades.js";
 
 export type SanityImageAsset = {
   _id?: string;
   url?: string;
 };
+
+/** Colour names that browsers don't know, mapped to a close swatch colour. */
+const EXTRA_SWATCHES: Record<string, string> = {
+  nude: "#E3BC9A",
+  "light nude": "#EBCFB4",
+  "dark nude": "#B98A6A",
+  berry: "#8E2C48",
+  wine: "#722F37",
+  burgundy: "#800020",
+  mocha: "#7B5B4A",
+  caramel: "#C68E5A",
+  cherry: "#990F02",
+  mauve: "#B784A7",
+  rose: "#E8A0A8",
+  "rose gold": "#B76E79",
+  champagne: "#F1DDC4",
+  peach: "#FFCBA4",
+  clear: "#F4F1EC",
+  nudepink: "#E6B7A9",
+  "nude pink": "#E6B7A9",
+  cocoa: "#6B4A3A",
+  espresso: "#3B2A22",
+  mint: "#AAF0D1",
+  lilac: "#C8A2C8",
+  cream: "#FFFDD0",
+  "baby pink": "#F4C2C2",
+  "hot pink": "#FF69B4",
+};
+
+/**
+ * A swatch colour for the colour name she typed in Sanity ("Pink", "Nude"). Empty when it isn't a
+ * colour the browser or the list above knows: the shade then shows as a text button without a dot.
+ */
+function swatchColour(name?: string | null): string {
+  const value = (name || "").trim();
+  if (!value) return "";
+  const key = value.toLowerCase();
+  if (EXTRA_SWATCHES[key]) return EXTRA_SWATCHES[key];
+  if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value)) return value;
+  if (typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("color", key)) return key;
+  return "";
+}
 
 export type SanityImage = {
   alt?: string;
@@ -215,12 +258,12 @@ export function mapSanityProduct(product: SanityProduct): StorefrontProduct {
         inStock: item.inStock !== false,
       })),
     shades: (product.shades || [])
-      .filter((item) => Boolean(item?.name?.trim()) && Boolean(item?.colour?.trim()))
+      .filter((item) => Boolean(shadeLabel(item)))
       .map((item) => ({
-        name: (item.name || "").trim(),
-        colour: (item.colour || "").trim(),
+        name: shadeLabel(item),
+        colour: swatchColour(item.colour),
         inStock: item.inStock !== false,
-        ...(item.image?.asset?._id ? { image: buildImageUrl(item.image, 600), imageAlt: item.image.alt?.trim() || (item.name || "").trim() } : {}),
+        ...(item.image?.asset?._id ? { image: buildImageUrl(item.image, 600), imageAlt: item.image.alt?.trim() || shadeLabel(item) } : {}),
       })),
     ...(typeof product.sortOrder === "number"
       ? { sortOrder: product.sortOrder }

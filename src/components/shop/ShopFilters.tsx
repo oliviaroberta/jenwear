@@ -121,7 +121,7 @@ export function FilterSidebar({
 
         {shades.length > 0 ? (
           <FilterGroup title="Shade">
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2">
               {shades.map((shade) => {
                 const selected = selectedShades.includes(shade.name);
                 return (
@@ -129,19 +129,21 @@ export function FilterSidebar({
                     key={shade.name}
                     type="button"
                     aria-pressed={selected}
-                    aria-label={`Shade ${shade.name}`}
-                    title={shade.name}
                     onClick={() => toggleShade(shade.name)}
-                    className={`group inline-flex h-10 w-10 items-center justify-center rounded-full ${focusRing}`}
+                    className={`inline-flex min-h-10 items-center gap-2 border px-3 text-[13px] transition-colors duration-200 ${focusRing} ${
+                      selected
+                        ? "border-foreground bg-foreground text-background"
+                        : "border-input bg-background text-foreground hover:border-foreground"
+                    }`}
                   >
-                    <span
-                      className={`block h-7 w-7 rounded-full border border-black/10 transition-shadow duration-200 ${
-                        selected
-                          ? "ring-2 ring-nude ring-offset-2 ring-offset-background"
-                          : "group-hover:ring-1 group-hover:ring-nude"
-                      }`}
-                      style={{ backgroundColor: shade.colour }}
-                    />
+                    {shade.colour ? (
+                      <span
+                        aria-hidden="true"
+                        className="block h-3.5 w-3.5 shrink-0 rounded-full border border-black/15"
+                        style={{ backgroundColor: shade.colour }}
+                      />
+                    ) : null}
+                    {shade.name}
                   </button>
                 );
               })}

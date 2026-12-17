@@ -125,10 +125,11 @@ export type ProductSize = {
   inStock: boolean;
 };
 
-/** A shade of a beauty product (for example a lip gloss). Chosen with colour swatches. */
+/** A shade of a beauty product (for example a lip gloss). */
 export type ProductShade = {
+  /** What customers see, e.g. "Pink" or "Nude Glow (Nude)". Also used in the cart and orders. */
   name: string;
-  /** Hex colour for the swatch, for example #C9A38A. */
+  /** Swatch colour worked out from the colour name, or "" when unknown (then no dot is shown). */
   colour: string;
   inStock: boolean;
   image?: string;

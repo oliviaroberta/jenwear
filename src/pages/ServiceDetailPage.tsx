@@ -236,7 +236,7 @@ export function ServiceDetailPage() {
                     Shade{selectedShade ? <span className="ml-2 font-normal normal-case tracking-normal text-foreground">{selectedShade}</span> : null}
                   </p>
                 </div>
-                <div role="radiogroup" aria-label="Choose a shade" className="mt-3 flex flex-wrap gap-3">
+                <div role="radiogroup" aria-label="Choose a shade" className="mt-3 flex flex-wrap gap-2">
                   {shades.map((entry) => {
                     const selected = entry.name === selectedShade;
                     return (
@@ -248,20 +248,20 @@ export function ServiceDetailPage() {
                         aria-label={`${entry.name}${entry.inStock ? "" : " (out of stock)"}`}
                         disabled={!entry.inStock}
                         onClick={() => setSelectedShade(entry.name)}
-                        title={entry.name}
-                        className="group relative inline-flex h-10 w-10 items-center justify-center rounded-full transition-shadow duration-200 disabled:cursor-not-allowed"
+                        className={`relative inline-flex min-h-11 items-center gap-2 border px-4 text-sm transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 ${
+                          selected
+                            ? "border-foreground bg-foreground text-background"
+                            : "border-input bg-background text-foreground hover:border-foreground"
+                        }`}
                       >
-                        <span
-                          className={`block h-8 w-8 rounded-full border border-black/10 transition-shadow duration-200 ${
-                            selected
-                              ? "ring-2 ring-nude ring-offset-2 ring-offset-background"
-                              : "group-hover:ring-1 group-hover:ring-nude"
-                          }`}
-                          style={{ backgroundColor: entry.colour }}
-                        />
-                        {entry.inStock ? null : (
-                          <span aria-hidden="true" className="pointer-events-none absolute left-0 right-0 top-1/2 h-px -rotate-45 bg-foreground/70" />
-                        )}
+                        {entry.colour ? (
+                          <span
+                            aria-hidden="true"
+                            className="block h-4 w-4 shrink-0 rounded-full border border-black/15"
+                            style={{ backgroundColor: entry.colour }}
+                          />
+                        ) : null}
+                        <span className={entry.inStock ? "" : "line-through"}>{entry.name}</span>
                       </button>
                     );
                   })}
