@@ -150,6 +150,15 @@ export const homePageQuery = `
     _type == "homePage" &&
     !(_id in path("drafts.**"))
   ][0]{
+    bannerEyebrow,
+    bannerHeading,
+    bannerItalicWord,
+    bannerText,
+    bannerButtonLabel,
+    bannerButtonLink,
+    bannerPhotos[]{
+      ${imageFields}
+    },
     heroSlides[]{
       eyebrow,
       heading,

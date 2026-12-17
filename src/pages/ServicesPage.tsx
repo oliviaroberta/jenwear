@@ -17,6 +17,7 @@ import {
 } from "@/lib/shop-filters";
 import { whatsappLink } from "@/lib/whatsapp";
 import { HeroCarousel } from "@/sections/home/HeroCarousel";
+import type { BannerContent } from "@/lib/sanity/siteContent";
 import { useSiteContent } from "@/store/SiteContentContext";
 import { useStorefrontData } from "@/store/StorefrontDataContext";
 
@@ -30,8 +31,8 @@ const FEED_TABS = [
 ] as const;
 type FeedTab = (typeof FEED_TABS)[number]["value"];
 
-/** How many product photos the banner slideshow shows. */
-const BANNER_PHOTOS = 8;
+/** How many photos the banner slideshow picks at random on each visit. */
+const BANNER_PHOTOS = 5;
 
 /** A shuffled copy (Fisher–Yates), so the banner shows the products in a new order on every visit. */
 function shuffled<T>(items: T[]): T[] {
@@ -87,30 +88,29 @@ export function ServicesPage() {
           : products,
     [products, tab],
   );
-  // Banner slideshow: her product photos in a random order, all with the text of the first banner slide
-  // (Sanity: Home page > Banner slides, or the default text). Photos she adds as banner slides are mixed in.
+  // Banner slideshow: the same text (Sanity: Home page > Banner text) on 5 photos picked at random on
+  // every visit from Home page > Banner slideshow photos, or from product photos when none are added.
   const bannerSlides = useMemo(() => {
-    const first = content.heroSlides[0];
-    if (!first) return [];
-    // The text only: each photo brings its own image (and phone image).
-    const { mobileImage: _firstMobileImage, ...text } = first;
-    const ownBanners = content.heroSlides.filter((slide) => slide.id !== "hero-fallback" && slide.image);
-    const productPhotos = products
-      .filter((product) => Boolean(product.image))
-      .map((product) => ({
-        ...text,
-        id: `banner-product-${product.id}`,
-        image: product.image,
-        imageAlt: product.name,
-        mobileImage: product.image,
-      }));
-    const photos = shuffled([
-      ...ownBanners.map((slide) => ({ ...text, id: slide.id, image: slide.image, imageAlt: slide.imageAlt, ...(slide.mobileImage ? { mobileImage: slide.mobileImage } : {}) })),
-      ...productPhotos,
-    ]).slice(0, BANNER_PHOTOS);
-    // No products yet: keep the default banner.
-    return photos.length > 0 ? photos : content.heroSlides;
-  }, [products, content.heroSlides]);
+    const { photos: bannerPhotos, ...text } = content.banner;
+    const pool: BannerContent["photos"] =
+      bannerPhotos.length > 0
+        ? bannerPhotos
+        : products
+            .filter((product) => Boolean(product.image))
+            .map((product) => ({
+              id: `banner-product-${product.id}`,
+              image: product.image,
+              mobileImage: product.image,
+              imageAlt: product.name,
+            }));
+    const picked = shuffled(pool).slice(0, BANNER_PHOTOS);
+    if (picked.length === 0) {
+      // Nothing to show yet: the default banner photo.
+      const fallback = content.heroSlides[0];
+      return fallback ? [{ ...fallback, ...text, id: "banner-default" }] : [];
+    }
+    return picked.map((photo) => ({ ...text, ...photo }));
+  }, [products, content.banner, content.heroSlides]);
 
   const filtered = useMemo(() => {
     const result = applyShopFilters(tabProducts, filters);
