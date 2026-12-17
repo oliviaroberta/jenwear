@@ -164,13 +164,14 @@ export function HeroCarousel({
                 loading={first ? "eager" : "lazy"}
                 fetchPriority={first ? "high" : "auto"}
                 decoding="async"
-                className="h-full w-full object-cover object-[50%_20%]"
+                // A light blur (scaled up slightly so the edges stay sharp) keeps the text readable on busy photos.
+                className="h-full w-full scale-105 object-cover object-[50%_20%] blur-[3px]"
               />
             </picture>
 
             {/* Shade: a little darker at the top for the navbar, and darker at the bottom for the text. */}
             <div
-              className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/45"
+              className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/15 to-black/50"
               aria-hidden="true"
             />
 
