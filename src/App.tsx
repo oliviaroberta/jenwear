@@ -182,7 +182,7 @@ export function App() {
           <Route path="/shop" element={<ShopRedirect />} />
           <Route path="/shop/:serviceId" element={<ServiceDetailPage />} />
           <Route path="/services" element={<LegacyRedirect />} />
-          <Route path="/new-in" element={<Navigate to="/?tab=new" replace />} />
+          <Route path="/new-in" element={<Navigate to="/" replace />} />
           <Route path="/services/:serviceId" element={<LegacyRedirect />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
