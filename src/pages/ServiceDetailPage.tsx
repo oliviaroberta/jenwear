@@ -1,4 +1,3 @@
-import { AlertCircle, CheckCircle2, Truck } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { ServiceCard } from "@/components/cards/ServiceCard";
@@ -117,13 +116,13 @@ export function ServiceDetailPage() {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[0.82fr_1fr] lg:items-start lg:gap-8">
-          <div className="mx-auto w-full max-w-md lg:max-w-sm">
+          <div className="mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[320px]">
             {activeMedia ? (
               <div className="overflow-hidden rounded-card border border-border bg-surface shadow-card">
                 <img
                   src={activeMedia.image}
                   alt={activeMedia.alt}
-                  className="aspect-[4/4.4] w-full object-cover"
+                  className="aspect-[3/4] w-full object-cover"
                 />
               </div>
             ) : null}
@@ -147,7 +146,7 @@ export function ServiceDetailPage() {
                       <img
                         src={item.image}
                         alt={item.alt}
-                        className="aspect-square w-full object-cover"
+                        className="aspect-[3/4] w-full object-cover"
                       />
                     </button>
                   );
@@ -328,44 +327,6 @@ export function ServiceDetailPage() {
                 </TextLink>
               </div>
             ) : null}
-
-            <div className="mt-5 rounded-card border border-border bg-surface p-4 shadow-card">
-              <ul className="space-y-3">
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                  <div>
-                    <p className="text-sm font-semibold text-foreground">
-                      {businessContent.copy.product.qualityTitle}
-                    </p>
-                    <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                      {businessContent.copy.product.qualityText}
-                    </p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Truck className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                  <div>
-                    <p className="text-sm font-semibold text-foreground">
-                      {businessContent.copy.product.checkoutTitle}
-                    </p>
-                    <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                      {businessContent.copy.product.checkoutText}
-                    </p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                  <div>
-                    <p className="text-sm font-semibold text-foreground">
-                      {businessContent.copy.product.helpTitle}
-                    </p>
-                    <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                      {businessContent.copy.product.helpText}
-                    </p>
-                  </div>
-                </li>
-              </ul>
-            </div>
           </div>
         </div>
       </section>

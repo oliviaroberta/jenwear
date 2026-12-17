@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { FloatingWhatsAppButton } from "@/components/common/FloatingWhatsAppButton";
 import { BottomNav } from "@/components/navigation/BottomNav";
 import { ShopTopBar } from "@/components/navigation/ShopTopBar";
 import { Footer } from "@/components/navigation/Footer";
@@ -20,7 +19,6 @@ export function MainLayout({ children }: { children: ReactNode }) {
       </main>
       <Footer />
       <BottomNav />
-      <FloatingWhatsAppButton />
     </div>
   );
 }

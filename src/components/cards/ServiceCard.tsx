@@ -89,7 +89,7 @@ export function ServiceCard({
                 alt=""
                 aria-hidden="true"
                 loading="lazy"
-                className="absolute inset-0 hidden h-full w-full object-cover opacity-0 transition-opacity duration-500 md:block md:group-hover:opacity-100"
+                className="absolute inset-0 hidden h-full w-full bg-placeholder object-cover opacity-0 transition-opacity duration-500 md:block md:group-hover:opacity-100"
               />
             ) : null}
             {service.onSale || service.newArrival || soldOut ? (
@@ -136,7 +136,7 @@ export function ServiceCard({
             src={service.image}
             alt={service.name}
             loading="lazy"
-            className="aspect-[3/4] w-full object-cover  transition-transform duration-500 group-hover:scale-[1.03]"
+            className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
           {/* Desktop only: crossfade to the second image on hover. */}
           {secondImage ? (
@@ -145,7 +145,7 @@ export function ServiceCard({
               alt=""
               aria-hidden="true"
               loading="lazy"
-              className="absolute inset-0 hidden h-full w-full object-cover opacity-0 transition-opacity duration-500 md:block md:group-hover:opacity-100"
+              className="absolute inset-0 hidden h-full w-full bg-placeholder object-cover opacity-0 transition-opacity duration-500 md:block md:group-hover:opacity-100"
             />
           ) : null}
           <WishlistHeart

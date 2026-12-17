@@ -239,7 +239,9 @@ export function mapSanityProduct(product: SanityProduct): StorefrontProduct {
   ]
     .filter(Boolean)
     .join(" ");
-  const image = buildImageUrl(product.mainImage, 1200, 900);
+  // Cut once to the cards' 3:4 shape, around the photo's focus point (the "hotspot" set in Sanity),
+  // so every card is the same size and the photo fills it without being cropped twice.
+  const image = buildImageUrl(product.mainImage, 900, 1200);
   const category =
     product.category?.title || businessContent.copy.product.categoryFallback;
 
@@ -292,7 +294,7 @@ export function mapSanityProduct(product: SanityProduct): StorefrontProduct {
     whatsappMessage: businessContent.copy.product.orderMessage(product.name),
     galleryImages: (product.galleryImages || [])
       .map((galleryImage) => ({
-        image: buildImageUrl(galleryImage, 1200, 1200),
+        image: buildImageUrl(galleryImage, 900, 1200),
         alt: galleryImage.alt?.trim() || product.name,
       }))
       .filter((item) => Boolean(item.image)),
