@@ -239,7 +239,8 @@ export function mapSanityProduct(product: SanityProduct): StorefrontProduct {
   ]
     .filter(Boolean)
     .join(" ");
-  const image = buildImageUrl(product.mainImage, 1200, 900);
+  // Width only, no crop: the whole photo is kept, whatever its shape. Cards and pages fit it in.
+  const image = buildImageUrl(product.mainImage, 1200);
   const category =
     product.category?.title || businessContent.copy.product.categoryFallback;
 
@@ -292,7 +293,7 @@ export function mapSanityProduct(product: SanityProduct): StorefrontProduct {
     whatsappMessage: businessContent.copy.product.orderMessage(product.name),
     galleryImages: (product.galleryImages || [])
       .map((galleryImage) => ({
-        image: buildImageUrl(galleryImage, 1200, 1200),
+        image: buildImageUrl(galleryImage, 1200),
         alt: galleryImage.alt?.trim() || product.name,
       }))
       .filter((item) => Boolean(item.image)),

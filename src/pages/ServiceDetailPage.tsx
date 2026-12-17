@@ -117,13 +117,13 @@ export function ServiceDetailPage() {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[0.82fr_1fr] lg:items-start lg:gap-8">
-          <div className="mx-auto w-full max-w-md lg:max-w-sm">
+          <div className="mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[320px]">
             {activeMedia ? (
               <div className="overflow-hidden rounded-card border border-border bg-surface shadow-card">
                 <img
                   src={activeMedia.image}
                   alt={activeMedia.alt}
-                  className="aspect-[4/4.4] w-full object-cover"
+                  className="aspect-[3/4] w-full object-contain"
                 />
               </div>
             ) : null}
@@ -147,7 +147,7 @@ export function ServiceDetailPage() {
                       <img
                         src={item.image}
                         alt={item.alt}
-                        className="aspect-square w-full object-cover"
+                        className="aspect-square w-full bg-surface object-contain"
                       />
                     </button>
                   );
