@@ -84,6 +84,13 @@ type SanityPromotionalBanner = {
 };
 
 type SanityHomePage = {
+  bannerEyebrow?: string | null;
+  bannerHeading?: string | null;
+  bannerItalicWord?: string | null;
+  bannerText?: string | null;
+  bannerButtonLabel?: string | null;
+  bannerButtonLink?: string | null;
+  bannerPhotos?: SanityImage[] | null;
   heroSlides?: SanityHeroSlide[] | null;
   featuredCategories?: SanityCategory[] | null;
   featuredProducts?: SanityProduct[] | null;
@@ -135,6 +142,17 @@ type ResolvedHowToOrderStep = {
   description: string;
 };
 
+/** Shop banner: one set of text shown on every photo, plus the pool of slideshow photos. */
+export type BannerContent = {
+  eyebrow: string;
+  heading: string;
+  text: string;
+  buttonLabel: string;
+  buttonLink: string;
+  /** Empty means the shop uses random product photos instead. */
+  photos: { id: string; image: string; mobileImage?: string; imageAlt: string }[];
+};
+
 export type ResolvedSiteContent = {
   config: BusinessConfig & {
     phoneNumbers: string[];
@@ -142,6 +160,7 @@ export type ResolvedSiteContent = {
   };
   content: BusinessContent & {
     heroSlides: HeroSlide[];
+    banner: BannerContent;
     featuredCategoryCards: StorefrontCategory[];
     featuredProductCards: StorefrontProduct[];
     whyChooseUsItems: BenefitItem[];
@@ -406,6 +425,44 @@ function resolveHeroSlides(slides?: SanityHeroSlide[] | null): HeroSlide[] {
   });
 }
 
+/**
+ * The shop banner: text from Home page > Banner text, falling back to an older banner slide and then to
+ * content.ts. Photos from Home page > Banner slideshow photos (2400px wide, 1080px for phones), falling
+ * back to older banner slide photos; none means the shop shows random product photos.
+ */
+function resolveBanner(homePage?: SanityHomePage | null): BannerContent {
+  const oldSlides = resolveHeroSlides(homePage?.heroSlides);
+  const old = oldSlides[0];
+  const heading = realText(homePage?.bannerHeading);
+  const italicWord = realText(homePage?.bannerItalicWord);
+
+  const photos = (homePage?.bannerPhotos || [])
+    .filter((photo) => Boolean(photo?.asset?._id))
+    .map((photo, index) => ({
+      id: `banner-photo-${index}`,
+      image: buildImageUrl(photo, 2400),
+      mobileImage: buildImageUrl(photo, 1080),
+      imageAlt: trimToValue(photo.alt) || "Jenwear",
+    }));
+  const oldPhotos = oldSlides
+    .filter((slide) => slide.id !== "hero-fallback")
+    .map((slide) => ({
+      id: slide.id,
+      image: slide.image,
+      ...(slide.mobileImage ? { mobileImage: slide.mobileImage } : {}),
+      imageAlt: slide.imageAlt,
+    }));
+
+  return {
+    eyebrow: realText(homePage?.bannerEyebrow) || old?.eyebrow || "",
+    heading: heading ? (italicWord ? `${heading} *${italicWord}*` : heading) : old?.heading || "",
+    text: realText(homePage?.bannerText) || old?.text || "",
+    buttonLabel: realText(homePage?.bannerButtonLabel) || old?.buttonLabel || "",
+    buttonLink: trimToValue(homePage?.bannerButtonLink) || old?.buttonLink || "/",
+    photos: photos.length > 0 ? photos : oldPhotos,
+  };
+}
+
 function resolveContent(
   homePage?: SanityHomePage | null,
   aboutPage?: SanityAboutPage | null,
@@ -422,6 +479,7 @@ function resolveContent(
     ...businessContent,
     hero: businessContent.hero,
     heroSlides: resolveHeroSlides(homePage?.heroSlides),
+    banner: resolveBanner(homePage),
     copy: {
       ...businessContent.copy,
       about: resolveAboutCopy(aboutPage),

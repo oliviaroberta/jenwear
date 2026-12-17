@@ -7,7 +7,7 @@ import type { ServiceItem } from "@/types/business";
  */
 
 export const SORT_OPTIONS = [
-  { value: "newest", label: "Newest" },
+  { value: "newest", label: "Recommended" },
   { value: "price-asc", label: "Price: low to high" },
   { value: "price-desc", label: "Price: high to low" },
 ] as const;

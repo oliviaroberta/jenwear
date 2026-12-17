@@ -1,5 +1,6 @@
 import { BRAND, getSanityConfig, readEnv } from "../config.js";
 import { checkoutProductFields } from "../sanity/queries.js";
+import { shadeLabel } from "../shades.js";
 
 const MIN_QUANTITY = 1;
 const MAX_QUANTITY = 99;
@@ -147,11 +148,11 @@ function buildVerifiedItems(requestedItems, products) {
       if (!item.shade) {
         throw new Error(`Please choose a shade for "${productName}" before checking out.`);
       }
-      const chosenShade = shades.find((entry) => entry?.name === item.shade);
+      const chosenShade = shades.find((entry) => shadeLabel(entry) === item.shade);
       if (!chosenShade || chosenShade.inStock !== true) {
         throw new Error(`Shade ${item.shade} of "${productName}" is no longer available. Please choose another shade.`);
       }
-      shade = chosenShade.name;
+      shade = shadeLabel(chosenShade);
     }
 
     const effectivePriceCedis = resolveEffectivePriceCedis(product);

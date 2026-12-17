@@ -9,6 +9,7 @@ export const productType = defineType({
   initialValue: {
     inStock: true,
     featured: false,
+    bestseller: false,
     newArrival: false,
     onSale: false,
     sortOrder: 0,
@@ -88,7 +89,14 @@ export const productType = defineType({
       name: 'featured',
       title: 'Featured product',
       type: 'boolean',
-      description: 'Use for homepage or promotional selections.',
+      description: 'Shown first in the "For you" tab on the shop page.',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'bestseller',
+      title: 'Bestseller',
+      type: 'boolean',
+      description: 'Tick this to show the product in the "Bestsellers" tab on the shop page.',
       initialValue: false,
     }),
     defineField({
@@ -96,7 +104,7 @@ export const productType = defineType({
       title: 'New Arrival',
       type: 'boolean',
       description:
-        'Enable this for newly launched products so they appear in the homepage New Collection section. Turn it off when the product should leave that section.',
+        'Enable this for newly launched products so they appear in the "New in" tab on the shop page. Turn it off when the product should leave that section.',
       initialValue: false,
     }),
     defineField({
@@ -171,29 +179,25 @@ export const productType = defineType({
       name: 'shades',
       title: 'Shades',
       type: 'array',
-      description: 'Optional. For lip gloss and other beauty products: each shade with its name, a colour swatch and whether it is in stock. Leave empty if the product has no shades.',
+      description: 'Optional. For lip gloss and other beauty products: each colour it comes in and whether it is in stock. Leave empty if the product has no shades.',
       of: [
         defineArrayMember({
           type: 'object',
           name: 'productShade',
           fields: [
             defineField({
-              name: 'name',
-              title: 'Shade name',
-              type: 'string',
-              description: 'The name customers see, for example "Nude Glow".',
-              validation: (rule) => rule.required().max(40).error('Add a name for this shade.'),
-            }),
-            defineField({
               name: 'colour',
               title: 'Colour',
               type: 'string',
-              description: 'The colour of the swatch as a hex code, for example #C9A38A.',
-              validation: (rule) =>
-                rule
-                  .required()
-                  .regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, {name: 'hex colour'})
-                  .error('Enter a hex colour such as #C9A38A.'),
+              description: 'The colour in words, for example "Pink", "Nude" or "Berry".',
+              validation: (rule) => rule.required().max(30).error('Add the colour, for example "Pink".'),
+            }),
+            defineField({
+              name: 'name',
+              title: 'Shade name (optional)',
+              type: 'string',
+              description: 'A product shade name if it has one, for example "Nude Glow". Leave empty to just use the colour.',
+              validation: (rule) => rule.max(40).warning('Keep the shade name short.'),
             }),
             defineField({
               name: 'image',
@@ -204,11 +208,11 @@ export const productType = defineType({
             defineField({name: 'inStock', title: 'In stock', type: 'boolean', initialValue: true}),
           ],
           preview: {
-            select: {title: 'name', colour: 'colour', inStock: 'inStock', media: 'image'},
-            prepare({title, colour, inStock, media}) {
+            select: {name: 'name', colour: 'colour', inStock: 'inStock', media: 'image'},
+            prepare({name, colour, inStock, media}) {
               return {
-                title,
-                subtitle: [colour, inStock === false ? 'Out of stock' : 'In stock'].filter(Boolean).join(' - '),
+                title: colour || 'Colour not set',
+                subtitle: [name, inStock === false ? 'Out of stock' : 'In stock'].filter(Boolean).join(' - '),
                 media,
               }
             },

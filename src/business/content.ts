@@ -12,7 +12,7 @@ export const businessContent: BusinessContent = {
 
   hero: {
     eyebrow: "Welcome to Jenwear",
-    heading: "Effortless, made *beautiful*",
+    heading: "Fashion, accessories and *lifestyle*",
     text: "Discover dresses, sets, swimwear and beauty essentials, thoughtfully chosen for the modern woman who values quality, comfort and quiet confidence.",
     image: "/brand/hero-campaign.jpg",
     imageAlt: "Three models in fitted sleeveless dresses in black, nude and chocolate brown",

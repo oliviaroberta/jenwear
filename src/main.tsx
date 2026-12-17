@@ -6,6 +6,7 @@ import { CartProvider } from "./store/CartContext";
 import { ReviewDataProvider } from "./store/ReviewDataContext";
 import { SiteContentProvider } from "./store/SiteContentContext";
 import { StorefrontDataProvider } from "./store/StorefrontDataContext";
+import { WishlistProvider } from "./store/WishlistContext";
 import { buildThemeCss } from "./lib/theme-css";
 import "./styles.css";
 
@@ -22,7 +23,9 @@ createRoot(document.getElementById("root")!).render(
         <ReviewDataProvider>
           <StorefrontDataProvider>
             <CartProvider>
-              <App />
+              <WishlistProvider>
+                <App />
+              </WishlistProvider>
             </CartProvider>
           </StorefrontDataProvider>
         </ReviewDataProvider>
