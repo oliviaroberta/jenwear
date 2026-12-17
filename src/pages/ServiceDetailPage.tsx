@@ -123,7 +123,7 @@ export function ServiceDetailPage() {
                 <img
                   src={activeMedia.image}
                   alt={activeMedia.alt}
-                  className="aspect-[3/4] w-full object-contain"
+                  className="block h-auto max-h-[70vh] w-full object-contain"
                 />
               </div>
             ) : null}
