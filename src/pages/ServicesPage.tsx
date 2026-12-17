@@ -246,19 +246,14 @@ export function ServicesPage() {
           aria-label="Categories"
           className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-x-6 sm:gap-y-5 sm:overflow-visible sm:px-0"
         >
-          <CategoryIcon
-            name="All"
-            monogram
-            selected={filters.category === ""}
-            onSelect={() => changeParams({ category: null })}
-          />
           {categoryNames.map((name) => (
             <CategoryIcon
               key={name}
               name={name}
               image={imageFor(name)}
               selected={filters.category === name}
-              onSelect={() => changeParams({ category: name })}
+              // No "All" icon: tapping the selected category again shows everything.
+              onSelect={() => changeParams({ category: filters.category === name ? null : name })}
             />
           ))}
         </nav>
