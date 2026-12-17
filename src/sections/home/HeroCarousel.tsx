@@ -5,9 +5,9 @@ import { PrimaryButton } from "@/components/common/Buttons";
 import type { HeroSlide } from "@/types/business";
 
 /** How long each slide stays on screen. */
-const SLIDE_MS = 6000;
+const SLIDE_MS = 5000;
 /** After a manual choice (arrow, dot, swipe, key), autoplay waits this long before resuming. */
-const RESUME_AFTER_INTERACTION_MS = 12000;
+const RESUME_AFTER_INTERACTION_MS = 8000;
 /** Horizontal swipe distance, in px, that counts as a swipe. */
 const SWIPE_PX = 50;
 
