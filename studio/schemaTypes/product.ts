@@ -52,7 +52,7 @@ export const productType = defineType({
       name: 'mainImage',
       title: 'Main image',
       type: 'imageWithAlt',
-      description: 'Primary product image used on cards and detail pages.',
+      description: 'The main photo, shown on product cards and the product page in a tall (3:4) frame. A tall photo with the outfit in the centre works best. If part of the outfit is cut off, click the crop icon on the photo and drag the circle onto the part that must stay in view.',
       validation: (rule) => rule.required().error('Main image is required.'),
     }),
     defineField({

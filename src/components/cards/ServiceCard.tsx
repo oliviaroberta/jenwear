@@ -81,7 +81,7 @@ export function ServiceCard({
               src={service.image}
               alt={service.name}
               loading="lazy"
-              className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]"
+              className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
             {secondImage ? (
               <img
@@ -136,7 +136,7 @@ export function ServiceCard({
             src={service.image}
             alt={service.name}
             loading="lazy"
-            className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]"
+            className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
           {/* Desktop only: crossfade to the second image on hover. */}
           {secondImage ? (

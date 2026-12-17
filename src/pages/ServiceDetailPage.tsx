@@ -123,7 +123,7 @@ export function ServiceDetailPage() {
                 <img
                   src={activeMedia.image}
                   alt={activeMedia.alt}
-                  className="block h-auto max-h-[70vh] w-full object-contain"
+                  className="aspect-[3/4] w-full object-cover"
                 />
               </div>
             ) : null}
@@ -147,7 +147,7 @@ export function ServiceDetailPage() {
                       <img
                         src={item.image}
                         alt={item.alt}
-                        className="aspect-square w-full bg-surface object-contain"
+                        className="aspect-[3/4] w-full object-cover"
                       />
                     </button>
                   );
