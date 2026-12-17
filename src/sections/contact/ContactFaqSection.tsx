@@ -1,9 +1,8 @@
 import { FAQAccordion } from "@/components/common/FAQAccordion";
-import { PromotionalBanner } from "@/components/common/PromotionalBanner";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { useSiteContent } from "@/store/SiteContentContext";
 
-/** FAQs from Sanity (FAQs), then the promotional banner. The FAQ block is hidden when there are none. */
+/** FAQs from Sanity (FAQs). Hidden when there are none. */
 export function ContactFaqSection() {
   const { content } = useSiteContent();
 
@@ -23,7 +22,6 @@ export function ContactFaqSection() {
           </div>
         </section>
       ) : null}
-      <PromotionalBanner promotion={content.promotion} />
     </>
   );
 }
