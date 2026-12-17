@@ -30,6 +30,23 @@ const FEED_TABS = [
 ] as const;
 type FeedTab = (typeof FEED_TABS)[number]["value"];
 
+/** How many product photos the banner slideshow shows. */
+const BANNER_PHOTOS = 8;
+
+/** A shuffled copy (Fisher–Yates), so the banner shows the products in a new order on every visit. */
+function shuffled<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let index = copy.length - 1; index > 0; index--) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    const a = copy[index];
+    const b = copy[swap];
+    if (a === undefined || b === undefined) continue;
+    copy[index] = b;
+    copy[swap] = a;
+  }
+  return copy;
+}
+
 const TAB_EMPTY: Record<FeedTab, string> = {
   "": "Nothing here yet — check back soon",
   new: "No new arrivals right now",
@@ -70,6 +87,31 @@ export function ServicesPage() {
           : products,
     [products, tab],
   );
+  // Banner slideshow: her product photos in a random order, all with the text of the first banner slide
+  // (Sanity: Home page > Banner slides, or the default text). Photos she adds as banner slides are mixed in.
+  const bannerSlides = useMemo(() => {
+    const first = content.heroSlides[0];
+    if (!first) return [];
+    // The text only: each photo brings its own image (and phone image).
+    const { mobileImage: _firstMobileImage, ...text } = first;
+    const ownBanners = content.heroSlides.filter((slide) => slide.id !== "hero-fallback" && slide.image);
+    const productPhotos = products
+      .filter((product) => Boolean(product.image))
+      .map((product) => ({
+        ...text,
+        id: `banner-product-${product.id}`,
+        image: product.image,
+        imageAlt: product.name,
+        mobileImage: product.image,
+      }));
+    const photos = shuffled([
+      ...ownBanners.map((slide) => ({ ...text, id: slide.id, image: slide.image, imageAlt: slide.imageAlt, ...(slide.mobileImage ? { mobileImage: slide.mobileImage } : {}) })),
+      ...productPhotos,
+    ]).slice(0, BANNER_PHOTOS);
+    // No products yet: keep the default banner.
+    return photos.length > 0 ? photos : content.heroSlides;
+  }, [products, content.heroSlides]);
+
   const filtered = useMemo(() => {
     const result = applyShopFilters(tabProducts, filters);
     // For you, in the default order: products ticked Featured come first.
@@ -236,7 +278,7 @@ export function ServicesPage() {
       ) : content.heroSlides.length > 0 ? (
         // Full width, edge to edge, and pulled up behind the transparent top bar (h-14, lg:h-16).
         <div className="-mt-14 lg:-mt-16">
-          <HeroCarousel slides={content.heroSlides} variant="banner" />
+          <HeroCarousel slides={bannerSlides} variant="banner" />
         </div>
       ) : null}
 
