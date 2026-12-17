@@ -133,7 +133,7 @@ export function HeroCarousel({
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
       className={`group relative isolate overflow-hidden bg-foreground text-white focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-ring ${
-        banner ? "h-[240px] sm:h-[340px] lg:h-[440px]" : "h-svh min-h-[560px]"
+        banner ? "h-[320px] sm:h-[420px] lg:h-[540px]" : "h-svh min-h-[560px]"
       }`}
     >
       {slides.map((slide, slideIndex) => {

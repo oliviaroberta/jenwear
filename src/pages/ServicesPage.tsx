@@ -234,7 +234,8 @@ export function ServicesPage() {
           </p>
         </div>
       ) : content.heroSlides.length > 0 ? (
-        <div className="container-page pt-3 sm:pt-5">
+        // Full width, edge to edge, and pulled up behind the transparent top bar (h-14, lg:h-16).
+        <div className="-mt-14 lg:-mt-16">
           <HeroCarousel slides={content.heroSlides} variant="banner" />
         </div>
       ) : null}

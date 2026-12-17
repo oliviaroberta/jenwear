@@ -5,6 +5,7 @@ import { CartButton } from "@/components/navigation/CartButton";
 import { MONOGRAM_SRC } from "@/components/common/CategoryIcon";
 import { Wordmark } from "@/components/common/Wordmark";
 import { searchProducts } from "@/lib/product-search";
+import { useSiteContent } from "@/store/SiteContentContext";
 import { useStorefrontData } from "@/store/StorefrontDataContext";
 import { useWishlist } from "@/store/WishlistContext";
 
@@ -17,21 +18,28 @@ const DESKTOP_LINKS = [
   { label: "Contact", path: "/contact" },
 ];
 
-const desktopLinkClass = (isActive: boolean) =>
-  `relative pb-1 text-[13px] font-medium uppercase tracking-[0.08em] text-foreground transition-colors duration-200 hover:text-primary-hover after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-primary after:transition-transform after:duration-200 ${
-    isActive ? "after:scale-x-100" : "after:scale-x-0"
-  }`;
+/** Scroll distance (px) after which the bar over the shop banner turns solid. */
+const SOLID_AFTER_PX = 24;
+
+const desktopLinkClass = (isActive: boolean, light: boolean) =>
+  `relative pb-1 text-[13px] font-medium uppercase tracking-[0.08em] transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:transition-transform after:duration-200 ${
+    light ? "text-white hover:text-white/80 after:bg-white" : "text-foreground hover:text-primary-hover after:bg-primary"
+  } ${isActive ? "after:scale-x-100" : "after:scale-x-0"}`;
 
 /**
  * App-style top bar on every page, sticky.
  * Phones: monogram, search bar, wishlist heart. (Cart and the other pages are in the bottom bar.)
  * Desktop: wordmark, search bar, page links, wishlist heart and cart.
  * Typing shows up to six matching products; Enter or the search button shows all results in the shop.
+ * On the shop page the banner runs behind the bar: the bar is transparent with white icons at the top,
+ * and turns solid once the page scrolls.
  */
 export function ShopTopBar() {
   const location = useLocation();
   const navigate = useNavigate();
   const { products } = useStorefrontData();
+  const { content } = useSiteContent();
+  const [scrolled, setScrolled] = useState(false);
   const { count: wishlistCount } = useWishlist();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -88,24 +96,47 @@ export function ShopTopBar() {
     }
   };
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > SOLID_AFTER_PX);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const showSuggestions = open && deferred.length > 0;
+  // Same rule as the shop page uses to show its full-bleed banner (no banner while showing search results).
+  const bannerBehind =
+    location.pathname === "/" &&
+    !new URLSearchParams(location.search).get("search") &&
+    content.heroSlides.length > 0;
+  const overHero = bannerBehind && !scrolled && !showSuggestions;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-nav-border bg-nav-background">
+    <header
+      className={`sticky top-0 z-30 border-b transition-[background-color,border-color,box-shadow] duration-[250ms] ${
+        overHero
+          ? "border-transparent bg-transparent"
+          : `border-nav-border bg-nav-background ${bannerBehind ? "shadow-card" : ""}`
+      }`}
+    >
       <div className="container-page flex h-14 items-center gap-3 lg:h-16 lg:gap-8">
         <Link
           to="/"
           aria-label="Jenwear home"
           className="inline-flex h-11 w-8 shrink-0 items-center justify-center lg:hidden"
         >
-          <img src={MONOGRAM_SRC} alt="" className="h-8 w-auto" />
+          <img src={overHero ? "/brand/jenwear-monogram-white.png" : MONOGRAM_SRC} alt="" className="h-8 w-auto" />
         </Link>
         <div className="hidden shrink-0 lg:block">
-          <Wordmark variant="dark" size="sm" />
+          <Wordmark variant={overHero ? "light" : "dark"} size="sm" />
         </div>
 
         <div ref={boxRef} className="relative min-w-0 flex-1 lg:max-w-xl">
-          <form role="search" onSubmit={submit} className="flex h-10 items-stretch border border-foreground bg-background">
+          <form
+            role="search"
+            onSubmit={submit}
+            className={`flex h-10 items-stretch border bg-background ${overHero ? "border-white" : "border-foreground"}`}
+          >
             <input
               ref={inputRef}
               type="search"
@@ -189,7 +220,7 @@ export function ShopTopBar() {
               key={link.path}
               to={link.path}
               end={link.path === "/"}
-              className={({ isActive }) => desktopLinkClass(isActive)}
+              className={({ isActive }) => desktopLinkClass(isActive, overHero)}
             >
               {link.label}
             </NavLink>
@@ -200,7 +231,9 @@ export function ShopTopBar() {
           <Link
             to="/wishlist"
             aria-label={`Wishlist${wishlistCount ? `, ${wishlistCount} saved` : ""}`}
-            className="relative inline-flex h-11 w-11 items-center justify-center text-foreground transition-colors hover:text-primary-hover"
+            className={`relative inline-flex h-11 w-11 items-center justify-center transition-colors ${
+              overHero ? "text-white hover:text-white/80" : "text-foreground hover:text-primary-hover"
+            }`}
           >
             <Heart className="h-5 w-5" aria-hidden="true" />
             {wishlistCount > 0 ? (
@@ -210,7 +243,7 @@ export function ShopTopBar() {
             ) : null}
           </Link>
           <div className="hidden lg:block">
-            <CartButton />
+            <CartButton tone={overHero ? "light" : "dark"} />
           </div>
         </div>
       </div>
