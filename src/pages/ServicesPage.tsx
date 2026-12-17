@@ -21,7 +21,8 @@ import type { BannerContent } from "@/lib/sanity/siteContent";
 import { useSiteContent } from "@/store/SiteContentContext";
 import { useStorefrontData } from "@/store/StorefrontDataContext";
 
-const PAGE_SIZE = 24;
+/** Products shown at first, and how many more load each time the visitor reaches the end of the list. */
+const PAGE_SIZE = 9;
 
 /** Feed tabs, kept in the URL as ?tab=new or ?tab=bestsellers ("For you" has no parameter). */
 const FEED_TABS = [
@@ -192,7 +193,7 @@ export function ServicesPage() {
           setVisibleCount((count) => count + PAGE_SIZE);
         }
       },
-      { rootMargin: "600px 0px" },
+      { rootMargin: "120px 0px" },
     );
     observer.observe(target);
     return () => observer.disconnect();
