@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { ServiceCard } from "@/components/cards/ServiceCard";
 import {
@@ -66,6 +67,14 @@ export function ServiceDetailPage() {
 
   const activeMedia =
     mediaItems.find((item) => item.id === activeMediaId) || mediaItems[0];
+  const swipeStartX = useRef<number | null>(null);
+  /** Moves to the next (1) or previous (-1) photo, wrapping around at the ends. */
+  const showMedia = (step: number) => {
+    if (mediaItems.length < 2) return;
+    const current = Math.max(0, mediaItems.findIndex((item) => item.id === activeMedia?.id));
+    const target = mediaItems[(current + step + mediaItems.length) % mediaItems.length];
+    if (target) setActiveMediaId(target.id);
+  };
 
   const sizes = service?.sizes ?? [];
   const hasSizes = sizes.length > 0;
@@ -118,39 +127,60 @@ export function ServiceDetailPage() {
         <div className="grid gap-6 lg:grid-cols-[0.82fr_1fr] lg:items-start lg:gap-8">
           <div className="mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[320px]">
             {activeMedia ? (
-              <div className="overflow-hidden rounded-card border border-border bg-surface shadow-card">
+              <div
+                className="relative overflow-hidden rounded-card border border-border bg-surface shadow-card"
+                onTouchStart={(event) => {
+                  const touch = event.touches[0];
+                  swipeStartX.current = touch ? touch.clientX : null;
+                }}
+                onTouchEnd={(event) => {
+                  const touch = event.changedTouches[0];
+                  if (swipeStartX.current === null || !touch) return;
+                  const distance = touch.clientX - swipeStartX.current;
+                  swipeStartX.current = null;
+                  if (Math.abs(distance) > 40) showMedia(distance < 0 ? 1 : -1);
+                }}
+              >
                 <img
                   src={activeMedia.image}
                   alt={activeMedia.alt}
                   className="aspect-[3/4] w-full object-cover"
                 />
-              </div>
-            ) : null}
 
-            {mediaItems.length > 1 ? (
-              <div className="mt-3 grid grid-cols-4 gap-3">
-                {mediaItems.map((item, index) => {
-                  const active = item.id === activeMedia?.id;
-                  return (
+                {/* More than one photo: arrows to move between them, and small dots showing which one. */}
+                {mediaItems.length > 1 ? (
+                  <>
                     <button
-                      key={item.id}
                       type="button"
-                      onClick={() => setActiveMediaId(item.id)}
-                      aria-label={`Show image ${index + 1} for ${service.name}`}
-                      className={`overflow-hidden rounded-card border transition-all duration-200 ${
-                        active
-                          ? "border-primary shadow-card"
-                          : "border-border bg-surface hover:border-primary/60"
-                      }`}
+                      onClick={() => showMedia(-1)}
+                      aria-label={`Previous photo of ${service.name}`}
+                      className="absolute left-2 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-background/90 text-foreground shadow-card transition-colors hover:bg-background"
                     >
-                      <img
-                        src={item.image}
-                        alt={item.alt}
-                        className="aspect-[3/4] w-full object-cover"
-                      />
+                      <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                     </button>
-                  );
-                })}
+                    <button
+                      type="button"
+                      onClick={() => showMedia(1)}
+                      aria-label={`Next photo of ${service.name}`}
+                      className="absolute right-2 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-background/90 text-foreground shadow-card transition-colors hover:bg-background"
+                    >
+                      <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                    </button>
+                    <div className="absolute inset-x-0 bottom-2 flex justify-center gap-1.5" aria-hidden="true">
+                      {mediaItems.map((item) => (
+                        <span
+                          key={item.id}
+                          className={`block h-1.5 rounded-full transition-all duration-200 ${
+                            item.id === activeMedia?.id ? "w-4 bg-foreground" : "w-1.5 bg-foreground/35"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <p className="sr-only" aria-live="polite">
+                      Photo {mediaItems.findIndex((item) => item.id === activeMedia?.id) + 1} of {mediaItems.length}
+                    </p>
+                  </>
+                ) : null}
               </div>
             ) : null}
           </div>
@@ -337,20 +367,21 @@ export function ServiceDetailPage() {
             <div className="flex items-end justify-between gap-6">
               <div>
                 <p className="eyebrow">Related Products</p>
-                <h2 className="mt-3 text-3xl text-foreground sm:text-4xl">
+                <h2 className="mt-2 text-2xl text-foreground sm:text-3xl">
                   More from {service.category}
                 </h2>
               </div>
               <TextLink
-                to={`/shop?category=${encodeURIComponent(service.category || "")}`}
+                to={`/?category=${encodeURIComponent(service.category || "")}`}
               >
                 See more
               </TextLink>
             </div>
-            <ul className="mt-6 sm:mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {/* Same slim cards as the shop feed, several to a row. */}
+            <ul className="mt-6 grid grid-cols-2 gap-x-2.5 gap-y-5 sm:mt-8 sm:grid-cols-3 md:gap-x-4 lg:grid-cols-5">
               {related.map((item) => (
                 <li key={item.id} className="h-full">
-                  <ServiceCard service={item} />
+                  <ServiceCard service={item} variant="feed" />
                 </li>
               ))}
             </ul>

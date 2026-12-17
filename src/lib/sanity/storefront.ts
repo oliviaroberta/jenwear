@@ -213,7 +213,8 @@ export function mapSanityCategory(
 ): StorefrontCategory {
   return {
     id: category._id,
-    name: category.title,
+    // Trimmed: a stray space typed in Sanity ("Tops ") must not stop the category filter matching.
+    name: (category.title || "").trim(),
     image: buildImageUrl(category.image, 900, 1080),
     description:
       category.shortDescription?.trim() ||
@@ -243,7 +244,7 @@ export function mapSanityProduct(product: SanityProduct): StorefrontProduct {
   // so every card is the same size and the photo fills it without being cropped twice.
   const image = buildImageUrl(product.mainImage, 900, 1200);
   const category =
-    product.category?.title || businessContent.copy.product.categoryFallback;
+    product.category?.title?.trim() || businessContent.copy.product.categoryFallback;
 
   return {
     id: product._id,

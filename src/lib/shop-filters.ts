@@ -41,7 +41,7 @@ export function normalizeSize(size: string) {
 export function parseShopFilters(params: URLSearchParams, categoryNames: string[]): ShopFilters {
   const categoryParam = (params.get("category") || "").trim().toLowerCase();
   const category =
-    categoryNames.find((name) => name.toLowerCase() === categoryParam) || "";
+    categoryNames.find((name) => name.trim().toLowerCase() === categoryParam) || "";
 
   const sizes = Array.from(
     new Set(
@@ -113,7 +113,7 @@ export function applyShopFilters(
     if (
       !options.ignoreCategory &&
       filters.category &&
-      (product.category || "").toLowerCase() !== filters.category.toLowerCase()
+      (product.category || "").trim().toLowerCase() !== filters.category.trim().toLowerCase()
     ) {
       return false;
     }
