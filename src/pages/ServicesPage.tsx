@@ -4,7 +4,7 @@ import { ServiceCard } from "@/components/cards/ServiceCard";
 import { PrimaryButton, SecondaryButton } from "@/components/common/Buttons";
 import { CategoryIcon } from "@/components/common/CategoryIcon";
 import { ProductCardSkeleton } from "@/components/common/Skeletons";
-import { ActiveChips, FilterSidebar, type FilterChip } from "@/components/shop/ShopFilters";
+import type { FilterChip } from "@/components/shop/ShopFilters";
 import {
   SORT_OPTIONS,
   applyShopFilters,
@@ -58,7 +58,7 @@ const TAB_EMPTY: Record<FeedTab, string> = {
  * The shop is the main page (/), laid out like a shopping app: a banner carousel, round category icons,
  * For you / New in / Bestsellers tabs, then a long two-column feed that loads more as you scroll.
  * Round category icons on top. Phones and tablets: a product grid with a sort control under the icons.
- * Desktop: a filter sidebar, active filter chips, the count and sort above a three-column grid.
+ * No filter sidebar, sort menu or product count: the round categories and tabs are the only filters.
  * Every filter is kept in the URL, so links and the back button work.
  */
 export function ServicesPage() {
@@ -272,7 +272,7 @@ export function ServicesPage() {
       {filters.search ? (
         <div className="container-page pt-5">
           <p className="text-sm text-muted-foreground">
-            {countText} for <span className="font-semibold text-foreground">“{filters.search}”</span>
+            Results for <span className="font-semibold text-foreground">“{filters.search}”</span>
           </p>
         </div>
       ) : content.heroSlides.length > 0 ? (
@@ -330,42 +330,10 @@ export function ServicesPage() {
         </div>
       </div>
 
-      <div className="container-page pt-4 sm:pt-6 lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-12">
-        <aside aria-label="Filters" className="hidden lg:sticky lg:top-36 lg:block">
-          <FilterSidebar
-            categories={categoryCounts}
-            totalCount={sidebarBase.length}
-            activeCategory={filters.category}
-            sizes={sizeOptions}
-            selectedSizes={filters.sizes}
-            shades={shadeOptions}
-            selectedShades={filters.shades}
-            priceRanges={priceRanges}
-            min={filters.min}
-            max={filters.max}
-            inStock={filters.inStock}
-            onSale={filters.onSale}
-            hasActive={filtersActive}
-            onChange={changeParams}
-            onClearAll={clearFilters}
-          />
-        </aside>
-
+      <div className="container-page pt-4 sm:pt-6">
         <section className="min-w-0">
-          {/* Desktop only: active chips on the left, count and sort on the right. */}
-          <div className="mb-6 hidden lg:flex lg:items-center lg:justify-between lg:gap-6">
-            <ActiveChips chips={chips} />
-            <div className="flex shrink-0 items-center gap-6">
-              <p className="text-sm text-muted-foreground">{countText}</p>
-              <label className="flex items-center gap-2 text-[13px] uppercase tracking-[0.12em] text-muted-foreground">
-                <span>Sort</span>
-                {sortControl}
-              </label>
-            </div>
-          </div>
-
           {isLoading ? (
-            <ul className="grid grid-cols-2 gap-x-2.5 gap-y-5 md:grid-cols-3 md:gap-x-4 md:gap-y-7 xl:grid-cols-4">
+            <ul className="grid grid-cols-2 gap-x-2.5 gap-y-5 md:grid-cols-3 md:gap-x-4 md:gap-y-7 lg:grid-cols-4 xl:grid-cols-5">
               {Array.from({ length: 8 }).map((_, index) => (
                 <li key={index} className="h-full">
                   <ProductCardSkeleton />
@@ -409,7 +377,7 @@ export function ServicesPage() {
             )
           ) : (
             <>
-              <ul className="grid grid-cols-2 gap-x-2.5 gap-y-5 md:grid-cols-3 md:gap-x-4 md:gap-y-7 xl:grid-cols-4">
+              <ul className="grid grid-cols-2 gap-x-2.5 gap-y-5 md:grid-cols-3 md:gap-x-4 md:gap-y-7 lg:grid-cols-4 xl:grid-cols-5">
                 {visible.map((product) => (
                   <li key={product.id} className="h-full">
                     <ServiceCard service={product} variant="feed" />
