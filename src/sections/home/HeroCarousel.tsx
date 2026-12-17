@@ -169,21 +169,17 @@ export function HeroCarousel({
 
             {/* Shade: a little darker at the top for the navbar, and darker at the bottom for the text. */}
             <div
-              className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/30"
+              className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/45"
               aria-hidden="true"
             />
 
-            {/* Text sits in the lower third, on a frosted (blurred) panel so it reads on any photo. */}
+            {/* Text sits on the photo, in the lower third. */}
             <div
               className={`absolute inset-x-0 bottom-0 flex flex-col items-center px-4 text-center ${
                 banner ? "pb-10 sm:pb-14 lg:pb-16" : "pb-24 sm:pb-28 lg:pb-32"
               }`}
             >
-              <div
-                className={`flex max-w-full flex-col items-center bg-black/25 backdrop-blur-md ${
-                  banner ? "px-5 py-4 sm:px-10 sm:py-7" : "px-8 py-8 sm:px-12 sm:py-10"
-                }`}
-              >
+              <div className="flex max-w-full flex-col items-center">
               {slide.eyebrow ? (
                 <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-white">
                   {slide.eyebrow}
