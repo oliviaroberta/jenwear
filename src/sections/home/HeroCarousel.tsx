@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type TouchEvent } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AccentText } from "@/components/common/AccentText";
 import { PrimaryButton } from "@/components/common/Buttons";
 import type { HeroSlide } from "@/types/business";
@@ -49,7 +49,6 @@ export function HeroCarousel({
   const count = slides.length;
   const [rawIndex, setRawIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
-  const [playing, setPlaying] = useState(true);
   const [tabHidden, setTabHidden] = useState(() => typeof document !== "undefined" && document.hidden);
   const [interacting, setInteracting] = useState(false);
   const resumeTimer = useRef<number | null>(null);
@@ -59,7 +58,7 @@ export function HeroCarousel({
   // If the slide list gets shorter, keep the index in range.
   const index = count > 0 && rawIndex < count ? rawIndex : 0;
   const canCycle = count > 1;
-  const autoplay = canCycle && !reduced && playing && !hovered && !tabHidden && !interacting;
+  const autoplay = canCycle && !reduced && !hovered && !tabHidden && !interacting;
 
   useEffect(() => {
     const onVisibility = () => setTabHidden(document.hidden);
@@ -164,23 +163,27 @@ export function HeroCarousel({
                 loading={first ? "eager" : "lazy"}
                 fetchPriority={first ? "high" : "auto"}
                 decoding="async"
-                // A light blur (scaled up slightly so the edges stay sharp) keeps the text readable on busy photos.
-                className="h-full w-full scale-105 object-cover object-[50%_20%] blur-[3px]"
+                className="h-full w-full object-cover object-[50%_20%]"
               />
             </picture>
 
             {/* Shade: a little darker at the top for the navbar, and darker at the bottom for the text. */}
             <div
-              className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/15 to-black/50"
+              className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/30"
               aria-hidden="true"
             />
 
-            {/* Text sits on the photo, in the lower third. */}
+            {/* Text sits in the lower third, on a frosted (blurred) panel so it reads on any photo. */}
             <div
-              className={`absolute inset-x-0 bottom-0 flex flex-col items-center px-5 text-center ${
+              className={`absolute inset-x-0 bottom-0 flex flex-col items-center px-4 text-center ${
                 banner ? "pb-10 sm:pb-14 lg:pb-16" : "pb-24 sm:pb-28 lg:pb-32"
               }`}
             >
+              <div
+                className={`flex max-w-full flex-col items-center bg-black/25 backdrop-blur-md ${
+                  banner ? "px-5 py-4 sm:px-10 sm:py-7" : "px-8 py-8 sm:px-12 sm:py-10"
+                }`}
+              >
               {slide.eyebrow ? (
                 <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-white">
                   {slide.eyebrow}
@@ -217,6 +220,7 @@ export function HeroCarousel({
                   )}
                 </div>
               ) : null}
+              </div>
             </div>
           </div>
         );
@@ -242,7 +246,7 @@ export function HeroCarousel({
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>
 
-          {/* Dots at the bottom, and a pause button for people who want the slides to stay still. */}
+          {/* Dots at the bottom. */}
           <div
             className={`absolute inset-x-0 z-10 flex items-center justify-center gap-1 ${
               banner ? "bottom-0" : "bottom-4"
@@ -264,20 +268,6 @@ export function HeroCarousel({
                 />
               </button>
             ))}
-            {reduced ? null : (
-              <button
-                type="button"
-                onClick={() => setPlaying((current) => !current)}
-                aria-label={playing ? "Pause slideshow" : "Play slideshow"}
-                className="ml-2 inline-flex h-11 w-11 items-center justify-center text-white"
-              >
-                {playing ? (
-                  <Pause className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                  <Play className="h-4 w-4" aria-hidden="true" />
-                )}
-              </button>
-            )}
           </div>
         </>
       ) : null}
