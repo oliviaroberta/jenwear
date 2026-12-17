@@ -6,7 +6,6 @@ import { MobileMenu } from "./MobileMenu";
 
 /** Pages behind the "More" tab. */
 const MORE_ITEMS = [
-  { label: "Wishlist", path: "/wishlist" },
   { label: "About", path: "/about" },
   { label: "Contact", path: "/contact" },
   { label: "Delivery & returns", path: "/delivery-returns" },

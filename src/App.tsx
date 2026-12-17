@@ -13,7 +13,6 @@ import { GalleryPage } from "@/pages/GalleryPage";
 import { SalePage } from "@/pages/SalePage";
 import { ServiceDetailPage } from "@/pages/ServiceDetailPage";
 import { ServicesPage } from "@/pages/ServicesPage";
-import { WishlistPage } from "@/pages/WishlistPage";
 
 function RouteMeta() {
   const location = useLocation();
@@ -42,12 +41,7 @@ function RouteMeta() {
                     metaTitle: `Order Confirmed | ${businessConfig.businessName}`,
                     metaDescription: `Your ${businessConfig.businessName} order has been confirmed.`,
                   }
-                : location.pathname === "/wishlist"
-                  ? {
-                      metaTitle: `Wishlist | ${businessConfig.businessName}`,
-                      metaDescription: `Products you saved at ${businessConfig.businessName}.`,
-                    }
-                  : location.pathname === "/"
+                : location.pathname === "/"
                   ? businessContent.pages.home
                   : location.pathname === "/about"
                     ? businessContent.pages.about
@@ -174,7 +168,7 @@ export function App() {
       <MainLayout>
         <Routes>
           <Route path="/" element={<ServicesPage />} />
-          <Route path="/wishlist" element={<WishlistPage />} />
+          <Route path="/wishlist" element={<Navigate to="/" replace />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/sale" element={<SalePage />} />
           <Route path="/client-cam" element={<GalleryPage />} />

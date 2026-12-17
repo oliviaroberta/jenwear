@@ -40,7 +40,7 @@ export function ShopTopBar() {
   const { products } = useStorefrontData();
   const { content } = useSiteContent();
   const [scrolled, setScrolled] = useState(false);
-  const { count: wishlistCount } = useWishlist();
+  const { count: wishlistCount, openPanel: openWishlist } = useWishlist();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -228,8 +228,10 @@ export function ShopTopBar() {
         </nav>
 
         <div className="flex shrink-0 items-center">
-          <Link
-            to="/wishlist"
+          <button
+            type="button"
+            onClick={openWishlist}
+            aria-haspopup="dialog"
             aria-label={`Wishlist${wishlistCount ? `, ${wishlistCount} saved` : ""}`}
             className={`relative inline-flex h-11 w-11 items-center justify-center transition-colors ${
               overHero ? "text-white hover:text-white/80" : "text-foreground hover:text-primary-hover"
@@ -241,7 +243,7 @@ export function ShopTopBar() {
                 {wishlistCount}
               </span>
             ) : null}
-          </Link>
+          </button>
           <div className="hidden lg:block">
             <CartButton tone={overHero ? "light" : "dark"} />
           </div>

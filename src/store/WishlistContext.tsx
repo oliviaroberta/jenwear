@@ -21,6 +21,10 @@ type WishlistContextValue = {
   has: (productId: string) => boolean;
   toggle: (productId: string) => void;
   remove: (productId: string) => void;
+  /** The wishlist side panel (opened from the heart in the top bar). */
+  panelOpen: boolean;
+  openPanel: () => void;
+  closePanel: () => void;
 };
 
 const WishlistContext = createContext<WishlistContextValue | null>(null);
@@ -40,6 +44,9 @@ function readIds(): string[] {
 
 export function WishlistProvider({ children }: { children: ReactNode }) {
   const [ids, setIds] = useState<string[]>(readIds);
+  const [panelOpen, setPanelOpen] = useState(false);
+  const openPanel = useCallback(() => setPanelOpen(true), []);
+  const closePanel = useCallback(() => setPanelOpen(false), []);
 
   useEffect(() => {
     try {
@@ -64,8 +71,8 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<WishlistContextValue>(
-    () => ({ ids, count: ids.length, has, toggle, remove }),
-    [ids, has, toggle, remove],
+    () => ({ ids, count: ids.length, has, toggle, remove, panelOpen, openPanel, closePanel }),
+    [ids, has, toggle, remove, panelOpen, openPanel, closePanel],
   );
 
   return <WishlistContext.Provider value={value}>{children}</WishlistContext.Provider>;
