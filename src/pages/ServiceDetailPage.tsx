@@ -1,4 +1,3 @@
-import { AlertCircle, CheckCircle2, Truck } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { ServiceCard } from "@/components/cards/ServiceCard";
@@ -328,44 +327,6 @@ export function ServiceDetailPage() {
                 </TextLink>
               </div>
             ) : null}
-
-            <div className="mt-5 rounded-card border border-border bg-surface p-4 shadow-card">
-              <ul className="space-y-3">
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                  <div>
-                    <p className="text-sm font-semibold text-foreground">
-                      {businessContent.copy.product.qualityTitle}
-                    </p>
-                    <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                      {businessContent.copy.product.qualityText}
-                    </p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Truck className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                  <div>
-                    <p className="text-sm font-semibold text-foreground">
-                      {businessContent.copy.product.checkoutTitle}
-                    </p>
-                    <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                      {businessContent.copy.product.checkoutText}
-                    </p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                  <div>
-                    <p className="text-sm font-semibold text-foreground">
-                      {businessContent.copy.product.helpTitle}
-                    </p>
-                    <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                      {businessContent.copy.product.helpText}
-                    </p>
-                  </div>
-                </li>
-              </ul>
-            </div>
           </div>
         </div>
       </section>
