@@ -367,20 +367,21 @@ export function ServiceDetailPage() {
             <div className="flex items-end justify-between gap-6">
               <div>
                 <p className="eyebrow">Related Products</p>
-                <h2 className="mt-3 text-3xl text-foreground sm:text-4xl">
+                <h2 className="mt-2 text-2xl text-foreground sm:text-3xl">
                   More from {service.category}
                 </h2>
               </div>
               <TextLink
-                to={`/shop?category=${encodeURIComponent(service.category || "")}`}
+                to={`/?category=${encodeURIComponent(service.category || "")}`}
               >
                 See more
               </TextLink>
             </div>
-            <ul className="mt-6 sm:mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {/* Same slim cards as the shop feed, several to a row. */}
+            <ul className="mt-6 grid grid-cols-2 gap-x-2.5 gap-y-5 sm:mt-8 sm:grid-cols-3 md:gap-x-4 lg:grid-cols-5">
               {related.map((item) => (
                 <li key={item.id} className="h-full">
-                  <ServiceCard service={item} />
+                  <ServiceCard service={item} variant="feed" />
                 </li>
               ))}
             </ul>
