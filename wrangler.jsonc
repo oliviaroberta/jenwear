@@ -21,10 +21,14 @@
     "VITE_SANITY_PROJECT_ID": "4f7lkf65",
     "VITE_SANITY_DATASET": "production",
     "VITE_SANITY_API_VERSION": "2026-08-10",
-    "SITE_URL": "jenwear.jhennyjeiel.workers.dev",
+    "SITE_URL": "https://jenwear.jhennyjeiel.workers.dev",
     "AIRTABLE_BASE_ID": "appS6uKeGVNYzaCuc",
     "AIRTABLE_TABLE_NAME": "Orders",
     "AIRTABLE_ENQUIRIES_TABLE_NAME": "Enquiries",
     "DEV_LOGGING": "false",
   },
+
+  // Cloudflare builds every pushed branch as a Preview with its own link, so changes can be checked before merging.
+  // Previews use the same vars and secrets as above. Docs: https://developers.cloudflare.com/workers/previews/
+  "previews": {},
 }
