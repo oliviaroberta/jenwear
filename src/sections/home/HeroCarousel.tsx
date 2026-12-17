@@ -28,8 +28,9 @@ function usePrefersReducedMotion() {
   return reduced;
 }
 
+/** Transparent with a white outline over the photo; fills white on hover. */
 const buttonClass =
-  "bg-white text-black hover:bg-black hover:text-white max-sm:min-h-11 max-sm:px-6 max-sm:py-3 max-sm:text-[12px]";
+  "border border-white bg-transparent text-white hover:bg-white hover:text-black max-sm:min-h-11 max-sm:px-6 max-sm:py-3 max-sm:text-[12px]";
 
 /**
  * Full-screen banner carousel for the homepage. Slides come from Sanity (Home page > Banner slides).

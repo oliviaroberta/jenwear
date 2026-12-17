@@ -290,11 +290,6 @@ export function ServicesPage() {
               </button>
             );
           })}
-          {/* Phones and tablets: sort sits at the end of the tab row (desktop has it above the grid). */}
-          <label className="ml-auto flex shrink-0 items-center gap-2 pl-2 lg:hidden">
-            <span className="sr-only">Sort</span>
-            {sortControl}
-          </label>
         </div>
       </div>
 
