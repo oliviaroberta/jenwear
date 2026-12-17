@@ -36,7 +36,15 @@ const buttonClass =
  * Autoplays every few seconds with a soft crossfade. Pauses on hover, when the tab is hidden, and for a
  * while after the visitor chooses a slide. No autoplay and no fade when the visitor prefers reduced motion.
  */
-export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
+export function HeroCarousel({
+  slides,
+  variant = "full",
+}: {
+  slides: HeroSlide[];
+  /** "full": the whole screen. "banner": a shorter app-style banner at the top of the shop. */
+  variant?: "full" | "banner";
+}) {
+  const banner = variant === "banner";
   const count = slides.length;
   const [rawIndex, setRawIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
@@ -124,12 +132,15 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       onMouseLeave={() => setHovered(false)}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
-      className="group relative isolate h-svh min-h-[560px] overflow-hidden bg-foreground text-white focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-ring"
+      className={`group relative isolate overflow-hidden bg-foreground text-white focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-ring ${
+        banner ? "h-[240px] sm:h-[340px] lg:h-[440px]" : "h-svh min-h-[560px]"
+      }`}
     >
       {slides.map((slide, slideIndex) => {
         const active = slideIndex === index;
         const first = slideIndex === 0;
-        const HeadingTag = first ? "h1" : "h2";
+        // In the banner, the shop page has its own h1.
+        const HeadingTag = first && !banner ? "h1" : "h2";
         const onSite = (slide.buttonLink || "").startsWith("/");
 
         return (
@@ -163,22 +174,36 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
             />
 
             {/* Text sits on the photo, in the lower third. */}
-            <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-5 pb-24 text-center sm:pb-28 lg:pb-32">
+            <div
+              className={`absolute inset-x-0 bottom-0 flex flex-col items-center px-5 text-center ${
+                banner ? "pb-10 sm:pb-14 lg:pb-16" : "pb-24 sm:pb-28 lg:pb-32"
+              }`}
+            >
               {slide.eyebrow ? (
                 <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-white">
                   {slide.eyebrow}
                 </p>
               ) : null}
-              <HeadingTag className="mt-4 max-w-[900px] font-heading text-[40px] font-semibold leading-[1.05] text-white sm:text-[56px] lg:text-[64px] [&_.accent-word]:text-white">
+              <HeadingTag
+                className={`max-w-[900px] font-heading font-semibold leading-[1.05] text-white [&_.accent-word]:text-white ${
+                  banner
+                    ? "mt-2 text-[26px] sm:text-[40px] lg:text-[52px]"
+                    : "mt-4 text-[40px] sm:text-[56px] lg:text-[64px]"
+                }`}
+              >
                 <AccentText text={slide.heading} />
               </HeadingTag>
               {slide.text ? (
-                <p className="mx-auto mt-5 max-w-[520px] text-base leading-relaxed text-white/90">
+                <p
+                  className={`mx-auto max-w-[520px] leading-relaxed text-white/90 ${
+                    banner ? "mt-2 hidden text-sm sm:block" : "mt-5 text-base"
+                  }`}
+                >
                   {slide.text}
                 </p>
               ) : null}
               {slide.buttonLabel ? (
-                <div className="mt-8">
+                <div className={banner ? "mt-4 sm:mt-6" : "mt-8"}>
                   {onSite ? (
                     <PrimaryButton to={slide.buttonLink} className={buttonClass}>
                       {slide.buttonLabel}
@@ -216,7 +241,11 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
           </button>
 
           {/* Dots at the bottom, and a pause button for people who want the slides to stay still. */}
-          <div className="absolute inset-x-0 bottom-4 z-10 flex items-center justify-center gap-1">
+          <div
+            className={`absolute inset-x-0 z-10 flex items-center justify-center gap-1 ${
+              banner ? "bottom-0" : "bottom-4"
+            }`}
+          >
             {slides.map((slide, slideIndex) => (
               <button
                 key={slide.id}

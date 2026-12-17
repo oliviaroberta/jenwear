@@ -9,6 +9,7 @@ export const productType = defineType({
   initialValue: {
     inStock: true,
     featured: false,
+    bestseller: false,
     newArrival: false,
     onSale: false,
     sortOrder: 0,
@@ -88,7 +89,14 @@ export const productType = defineType({
       name: 'featured',
       title: 'Featured product',
       type: 'boolean',
-      description: 'Use for homepage or promotional selections.',
+      description: 'Shown first in the "For you" tab on the shop page.',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'bestseller',
+      title: 'Bestseller',
+      type: 'boolean',
+      description: 'Tick this to show the product in the "Bestsellers" tab on the shop page.',
       initialValue: false,
     }),
     defineField({
@@ -96,7 +104,7 @@ export const productType = defineType({
       title: 'New Arrival',
       type: 'boolean',
       description:
-        'Enable this for newly launched products so they appear in the homepage New Collection section. Turn it off when the product should leave that section.',
+        'Enable this for newly launched products so they appear in the "New in" tab on the shop page. Turn it off when the product should leave that section.',
       initialValue: false,
     }),
     defineField({

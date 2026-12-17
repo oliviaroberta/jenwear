@@ -64,6 +64,7 @@ export const productFields = `
     }
   },
   featured,
+  bestseller,
   newArrival,
   launchDate,
   sortOrder,

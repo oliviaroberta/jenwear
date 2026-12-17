@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ServiceCard } from "@/components/cards/ServiceCard";
 import { PrimaryButton, SecondaryButton } from "@/components/common/Buttons";
@@ -16,19 +16,36 @@ import {
   type SortValue,
 } from "@/lib/shop-filters";
 import { whatsappLink } from "@/lib/whatsapp";
+import { HeroCarousel } from "@/sections/home/HeroCarousel";
 import { useSiteContent } from "@/store/SiteContentContext";
 import { useStorefrontData } from "@/store/StorefrontDataContext";
 
 const PAGE_SIZE = 24;
 
+/** Feed tabs, kept in the URL as ?tab=new or ?tab=bestsellers ("For you" has no parameter). */
+const FEED_TABS = [
+  { value: "", label: "For you" },
+  { value: "new", label: "New in" },
+  { value: "bestsellers", label: "Bestsellers" },
+] as const;
+type FeedTab = (typeof FEED_TABS)[number]["value"];
+
+const TAB_EMPTY: Record<FeedTab, string> = {
+  "": "Nothing here yet — check back soon",
+  new: "No new arrivals right now",
+  bestsellers: "Bestsellers are coming soon",
+};
+
 /**
- * The shop. Round category icons on top. Phones and tablets: a product grid with a sort control under the icons.
+ * The shop is the main page (/), laid out like a shopping app: a banner carousel, round category icons,
+ * For you / New in / Bestsellers tabs, then a long two-column feed that loads more as you scroll.
+ * Round category icons on top. Phones and tablets: a product grid with a sort control under the icons.
  * Desktop: a filter sidebar, active filter chips, the count and sort above a three-column grid.
  * Every filter is kept in the URL, so links and the back button work.
  */
 export function ServicesPage() {
   const { products, categories, categoryCards, isLoading } = useStorefrontData();
-  const { config } = useSiteContent();
+  const { config, content } = useSiteContent();
   const [searchParams, setSearchParams] = useSearchParams();
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
@@ -40,7 +57,27 @@ export function ServicesPage() {
     () => parseShopFilters(searchParams, categoryNames),
     [searchParams, categoryNames],
   );
-  const filtered = useMemo(() => applyShopFilters(products, filters), [products, filters]);
+  const tabParam = searchParams.get("tab") || "";
+  const tab: FeedTab = FEED_TABS.some((item) => item.value === tabParam) ? (tabParam as FeedTab) : "";
+
+  // The feed for the chosen tab. New in: ticked New arrival. Bestsellers: ticked Bestseller.
+  const tabProducts = useMemo(
+    () =>
+      tab === "new"
+        ? products.filter((product) => product.newArrival)
+        : tab === "bestsellers"
+          ? products.filter((product) => product.bestseller)
+          : products,
+    [products, tab],
+  );
+  const filtered = useMemo(() => {
+    const result = applyShopFilters(tabProducts, filters);
+    // For you, in the default order: products ticked Featured come first.
+    if (tab === "" && filters.sort === "newest") {
+      return [...result.filter((product) => product.featured), ...result.filter((product) => !product.featured)];
+    }
+    return result;
+  }, [tabProducts, filters, tab]);
   const filtersActive = hasActiveFilters(filters);
   const visible = filtered.slice(0, visibleCount);
   const countText = `${filtered.length} ${filtered.length === 1 ? "product" : "products"}`;
@@ -51,9 +88,9 @@ export function ServicesPage() {
   const inView = useMemo(
     () =>
       filters.category
-        ? products.filter((product) => (product.category || "").toLowerCase() === filters.category.toLowerCase())
-        : products,
-    [products, filters.category],
+        ? tabProducts.filter((product) => (product.category || "").toLowerCase() === filters.category.toLowerCase())
+        : tabProducts,
+    [tabProducts, filters.category],
   );
   const sizeOptions = useMemo(
     () => sortSizes(inView.flatMap((product) => (product.sizes || []).map((size) => size.size))),
@@ -73,8 +110,8 @@ export function ServicesPage() {
     [products],
   );
   const sidebarBase = useMemo(
-    () => applyShopFilters(products, filters, { ignoreCategory: true }),
-    [products, filters],
+    () => applyShopFilters(tabProducts, filters, { ignoreCategory: true }),
+    [tabProducts, filters],
   );
   const categoryCounts = useMemo(
     () =>
@@ -99,9 +136,34 @@ export function ServicesPage() {
   };
 
   const clearFilters = () =>
-    changeParams({ category: null, size: null, shade: null, min: null, max: null, instock: null, sale: null });
+    changeParams({ category: null, size: null, shade: null, min: null, max: null, instock: null, sale: null, search: null });
+
+  // Endless feed: show more products when the bottom of the list comes into view.
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const hasMore = filtered.length > visibleCount;
+  useEffect(() => {
+    const target = sentinelRef.current;
+    if (!target || !hasMore || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisibleCount((count) => count + PAGE_SIZE);
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [hasMore, visibleCount]);
 
   const chips: FilterChip[] = [];
+  if (filters.search) {
+    chips.push({
+      key: "search",
+      label: `“${filters.search}”`,
+      onRemove: () => changeParams({ search: null }),
+    });
+  }
   if (filters.category) {
     chips.push({
       key: "category",
@@ -161,18 +223,24 @@ export function ServicesPage() {
 
   return (
     <>
-      <header className="bg-background pt-12 sm:pt-14">
-        <div className="container-page text-center">
-          {/* The page title is removed from view, but stays available to screen readers. */}
-          <h1 className="sr-only">Shop</h1>
-          <p className="text-sm text-muted-foreground lg:hidden">{countText}</p>
+      {/* The page title is removed from view, but stays available to screen readers. */}
+      <h1 className="sr-only">{filters.search ? `Results for ${filters.search}` : "Shop"}</h1>
+
+      {/* Banner carousel (Sanity: Home page > Banner slides). Hidden while showing search results. */}
+      {filters.search ? (
+        <div className="container-page pt-5">
+          <p className="text-sm text-muted-foreground">
+            {countText} for <span className="font-semibold text-foreground">“{filters.search}”</span>
+          </p>
         </div>
-      </header>
+      ) : content.heroSlides.length > 0 ? (
+        <div className="container-page pt-3 sm:pt-5">
+          <HeroCarousel slides={content.heroSlides} variant="banner" />
+        </div>
+      ) : null}
 
       {/* Round category icons, at the top of the shop on every screen. */}
-      <div className="container-page mt-6 grid grid-cols-1 gap-5 sm:mt-8 sm:grid-cols-[1fr_auto_1fr] sm:items-center lg:grid-cols-1">
-        <div className="hidden sm:block lg:hidden" aria-hidden="true" />
-
+      <div className="container-page mt-5 sm:mt-7">
         <nav
           aria-label="Categories"
           className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-x-6 sm:gap-y-5 sm:overflow-visible sm:px-0"
@@ -193,15 +261,44 @@ export function ServicesPage() {
             />
           ))}
         </nav>
-
-        <label className="flex items-center justify-end gap-2 text-[13px] uppercase tracking-[0.12em] text-muted-foreground sm:justify-end lg:hidden">
-          <span className="hidden sm:inline">Sort</span>
-          {sortControl}
-        </label>
       </div>
 
-      <div className="container-page pt-6 sm:pt-8 lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-12">
-        <aside aria-label="Filters" className="hidden lg:sticky lg:top-24 lg:block">
+      {/* Feed tabs, kept under the top bar while scrolling. */}
+      <div className="sticky top-14 z-20 mt-5 border-b border-hairline bg-background sm:mt-6 lg:top-16">
+        <div
+          role="tablist"
+          aria-label="Product feed"
+          className="container-page flex gap-2 overflow-x-auto py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {FEED_TABS.map((item) => {
+            const active = tab === item.value;
+            return (
+              <button
+                key={item.value || "for-you"}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => changeParams({ tab: item.value || null })}
+                className={`shrink-0 px-4 py-2 text-[13px] font-semibold transition-colors ${
+                  active
+                    ? "bg-foreground text-background"
+                    : "bg-surface text-foreground hover:bg-placeholder"
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+          {/* Phones and tablets: sort sits at the end of the tab row (desktop has it above the grid). */}
+          <label className="ml-auto flex shrink-0 items-center gap-2 pl-2 lg:hidden">
+            <span className="sr-only">Sort</span>
+            {sortControl}
+          </label>
+        </div>
+      </div>
+
+      <div className="container-page pt-4 sm:pt-6 lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-12">
+        <aside aria-label="Filters" className="hidden lg:sticky lg:top-36 lg:block">
           <FilterSidebar
             categories={categoryCounts}
             totalCount={sidebarBase.length}
@@ -235,7 +332,7 @@ export function ServicesPage() {
           </div>
 
           {isLoading ? (
-            <ul className="grid grid-cols-2 gap-x-3.5 gap-y-6 md:grid-cols-3 md:gap-7 lg:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-x-2.5 gap-y-5 md:grid-cols-3 md:gap-x-4 md:gap-y-7 xl:grid-cols-4">
               {Array.from({ length: 8 }).map((_, index) => (
                 <li key={index} className="h-full">
                   <ProductCardSkeleton />
@@ -256,7 +353,7 @@ export function ServicesPage() {
                   </div>
                 ) : null}
               </div>
-            ) : filtersActive ? (
+            ) : filtersActive || filters.search ? (
               <div className="mx-auto max-w-md py-16 text-center">
                 <h2 className="font-heading text-[2rem] font-semibold text-foreground">
                   No products match these filters
@@ -268,10 +365,10 @@ export function ServicesPage() {
             ) : (
               <div className="mx-auto max-w-md py-16 text-center">
                 <h2 className="font-heading text-[2rem] font-semibold text-foreground">
-                  Nothing here yet — check back soon
+                  {TAB_EMPTY[tab]}
                 </h2>
                 <div className="mt-8">
-                  <SecondaryButton onClick={() => changeParams({ category: null })}>
+                  <SecondaryButton onClick={() => changeParams({ category: null, tab: null })}>
                     View all
                   </SecondaryButton>
                 </div>
@@ -279,14 +376,15 @@ export function ServicesPage() {
             )
           ) : (
             <>
-              <ul className="grid grid-cols-2 gap-x-3.5 gap-y-6 md:grid-cols-3 md:gap-7 lg:grid-cols-3">
+              <ul className="grid grid-cols-2 gap-x-2.5 gap-y-5 md:grid-cols-3 md:gap-x-4 md:gap-y-7 xl:grid-cols-4">
                 {visible.map((product) => (
                   <li key={product.id} className="h-full">
-                    <ServiceCard service={product} />
+                    <ServiceCard service={product} variant="feed" />
                   </li>
                 ))}
               </ul>
-              {filtered.length > visibleCount ? (
+              <div ref={sentinelRef} aria-hidden="true" />
+              {hasMore ? (
                 <div className="mt-6 flex justify-center sm:mt-8">
                   <SecondaryButton onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}>
                     Load more

@@ -10,13 +10,14 @@ import { Wordmark } from "@/components/common/Wordmark";
 type MobileMenuProps = {
   open: boolean;
   onClose: () => void;
+  /** Links to list. Defaults to businessConfig.navigation. The bottom bar's "More" passes its own. */
+  items?: { label: string; path: string }[];
 };
 
-export function MobileMenu({ open, onClose }: MobileMenuProps) {
+export function MobileMenu({ open, onClose, items }: MobileMenuProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  // Order comes from businessConfig.navigation: Home, Shop, Client Cam, About, Contact.
-  const navigationItems = businessConfig.navigation;
+  const navigationItems = items ?? businessConfig.navigation;
 
   useEffect(() => {
     if (!open) return;
@@ -112,7 +113,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
         </nav>
 
         <div className="space-y-5 border-t border-accent px-6 py-6">
-          <PrimaryButton to="/shop" fullWidth onClick={onClose}>
+          <PrimaryButton to="/" fullWidth onClick={onClose}>
             {businessConfig.primaryCta.label}
           </PrimaryButton>
           <div className="flex justify-center">

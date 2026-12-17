@@ -160,6 +160,8 @@ export type ServiceItem = {
   image: string;
   category?: string;
   featured?: boolean;
+  /** Ticked as Bestseller in Sanity. Shown in the shop's Bestsellers tab. */
+  bestseller?: boolean;
   whatsappMessage?: string;
 };
 

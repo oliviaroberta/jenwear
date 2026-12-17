@@ -27,10 +27,10 @@ export function SalePage() {
               description={businessContent.copy.sale.emptyDescription}
             />
           ) : (
-            <ul className="grid gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
+            <ul className="grid grid-cols-2 gap-x-2.5 gap-y-5 md:grid-cols-3 md:gap-x-4 md:gap-y-7 xl:grid-cols-4">
               {saleProducts.map((service) => (
                 <li key={service.id} className="h-full">
-                  <ServiceCard service={service} />
+                  <ServiceCard service={service} variant="feed" />
                 </li>
               ))}
             </ul>

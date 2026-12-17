@@ -13,6 +13,7 @@ import { whatsappLink } from "@/lib/whatsapp";
 import { useCart } from "@/store/CartContext";
 import { useSiteContent } from "@/store/SiteContentContext";
 import { useStorefrontData } from "@/store/StorefrontDataContext";
+import { WishlistHeart } from "@/components/common/WishlistHeart";
 
 type MediaItem = {
   id: string;
@@ -156,7 +157,14 @@ export function ServiceDetailPage() {
           </div>
 
           <div>
-            <p className="eyebrow">{service.category}</p>
+            <div className="flex items-start justify-between gap-3">
+              <p className="eyebrow">{service.category}</p>
+              <WishlistHeart
+                productId={service.id}
+                productName={service.name}
+                className="-mt-2 border border-hairline shadow-none"
+              />
+            </div>
             <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
               <h2 className="text-3xl leading-tight text-foreground sm:text-4xl">
                 {service.name}

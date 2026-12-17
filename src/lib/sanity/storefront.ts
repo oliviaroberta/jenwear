@@ -57,6 +57,7 @@ export type SanityProduct = {
   sizes?: { size?: string; inStock?: boolean }[];
   shades?: { name?: string; colour?: string; inStock?: boolean; image?: SanityImage }[];
   featured?: boolean;
+  bestseller?: boolean;
   newArrival?: boolean;
   launchDate?: string;
   sortOrder?: number;
@@ -204,6 +205,7 @@ export function mapSanityProduct(product: SanityProduct): StorefrontProduct {
     name: product.name,
     category,
     featured: Boolean(product.featured),
+    ...(product.bestseller ? { bestseller: true } : {}),
     ...(product.slug ? { slug: product.slug } : {}),
     inStock: product.inStock !== false,
     sizes: (product.sizes || [])

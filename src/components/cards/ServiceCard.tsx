@@ -3,6 +3,7 @@ import { Check, ShoppingBag } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import type { ServiceItem } from "@/types/business";
 import { useCart } from "@/store/CartContext";
+import { WishlistHeart } from "@/components/common/WishlistHeart";
 
 /** Small white badge with a nude border (New / Sale / Sold out), top-left of the image. */
 function Badge({ children, compact }: { children: string; compact: boolean }) {
@@ -21,11 +22,14 @@ export function ServiceCard({
   service,
   compact = false,
   rowCard = false,
+  variant = "default",
 }: {
   service: ServiceItem;
   compact?: boolean;
   /** Homepage swipe rows: smaller image, name, price and button on phones only. */
   rowCard?: boolean;
+  /** "feed": the slim app-style card used in the shop feed (photo, name, price, heart). */
+  variant?: "default" | "feed";
 }) {
   // Phone-only sizing for homepage rows. Desktop and the shop grid keep their normal sizes.
   const rowImage = rowCard ? "max-sm:aspect-[4/5]" : "";
@@ -68,6 +72,58 @@ export function ServiceCard({
     navigate("/checkout");
   };
 
+  if (variant === "feed") {
+    return (
+      <article className={`flex h-full flex-col bg-background ${soldOut ? "opacity-60" : ""}`}>
+        <Link to={productPath} className="group flex flex-1 flex-col">
+          <div className="relative overflow-hidden bg-placeholder">
+            <img
+              src={service.image}
+              alt={service.name}
+              loading="lazy"
+              className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            {secondImage ? (
+              <img
+                src={secondImage.image}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                className="absolute inset-0 hidden h-full w-full object-cover opacity-0 transition-opacity duration-500 md:block md:group-hover:opacity-100"
+              />
+            ) : null}
+            {service.onSale || service.newArrival || soldOut ? (
+              <div className="absolute left-2 top-2 flex flex-col items-start gap-1">
+                {soldOut ? <Badge compact>Sold out</Badge> : null}
+                {service.onSale ? <Badge compact>Sale</Badge> : null}
+                {service.newArrival ? <Badge compact>New</Badge> : null}
+              </div>
+            ) : null}
+            <WishlistHeart
+              productId={service.id}
+              productName={service.name}
+              size="sm"
+              className="absolute bottom-2 right-2"
+            />
+          </div>
+          <div className="flex flex-1 flex-col px-0.5 pt-2">
+            <h3 className="line-clamp-2 text-[13px] leading-snug text-foreground sm:text-sm">
+              {service.name}
+            </h3>
+            <div className="mt-1 flex flex-wrap items-baseline gap-x-2">
+              <span className={`text-[15px] font-semibold ${service.onSale ? "text-destructive" : "text-foreground"}`}>
+                {service.price}
+              </span>
+              {service.onSale && service.originalPrice ? (
+                <span className="text-xs text-muted-foreground line-through">{service.originalPrice}</span>
+              ) : null}
+            </div>
+          </div>
+        </Link>
+      </article>
+    );
+  }
+
   return (
     <article
       className={`flex h-full flex-col bg-background text-center transition-transform duration-300 hover:-translate-y-1 ${
@@ -92,6 +148,12 @@ export function ServiceCard({
               className="absolute inset-0 hidden h-full w-full object-cover opacity-0 transition-opacity duration-500 md:block md:group-hover:opacity-100"
             />
           ) : null}
+          <WishlistHeart
+            productId={service.id}
+            productName={service.name}
+            size="sm"
+            className="absolute bottom-4 right-4 z-[1]"
+          />
           {/* Thin white inset outline, 12px inside the image edge. */}
           <div
             className="pointer-events-none absolute inset-3 border border-background"
