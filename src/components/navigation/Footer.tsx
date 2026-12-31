@@ -92,6 +92,16 @@ export function Footer() {
                 FAQs
               </Link>
             </li>
+            <li>
+              <Link to="/privacy" className={linkClass}>
+                Privacy policy
+              </Link>
+            </li>
+            <li>
+              <Link to="/terms" className={linkClass}>
+                Terms of sale
+              </Link>
+            </li>
           </ul>
         </nav>
 

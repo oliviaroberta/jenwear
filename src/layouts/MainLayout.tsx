@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { BottomNav } from "@/components/navigation/BottomNav";
 import { ShopTopBar } from "@/components/navigation/ShopTopBar";
+import { WishlistPanel } from "@/components/navigation/WishlistPanel";
 import { Footer } from "@/components/navigation/Footer";
 import { ScrollToTop } from "@/components/common/ScrollToTop";
 
@@ -19,6 +20,7 @@ export function MainLayout({ children }: { children: ReactNode }) {
       </main>
       <Footer />
       <BottomNav />
+      <WishlistPanel />
     </div>
   );
 }

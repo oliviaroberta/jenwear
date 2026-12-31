@@ -16,6 +16,7 @@ export const siteSettingsType = defineType({
     {name: 'contact', title: 'Contact details', options: {collapsible: true, collapsed: false}},
     {name: 'messages', title: 'WhatsApp and footer', options: {collapsible: true, collapsed: false}},
     {name: 'social', title: 'Social media', options: {collapsible: true, collapsed: false}},
+    {name: 'checkout', title: 'Checkout', options: {collapsible: true, collapsed: false}},
   ],
   fields: [
     defineField({
@@ -92,6 +93,16 @@ export const siteSettingsType = defineType({
       description: 'The short line under the JENWEAR logo in the black footer.',
       validation: (rule) => rule.max(160).warning('Keep the footer line under 160 characters.'),
       fieldset: 'messages',
+    }),
+
+    defineField({
+      name: 'deliveryFee',
+      title: 'Delivery fee (GH₵)',
+      type: 'number',
+      description: 'Added once to every order at checkout, in cedis, for example 30. Use 0 for free delivery.',
+      initialValue: 0,
+      validation: (rule) => rule.min(0).max(5000),
+      fieldset: 'checkout',
     }),
 
     defineField({

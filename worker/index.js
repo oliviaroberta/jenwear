@@ -8,6 +8,7 @@
 import { ConfigError, setRuntimeEnv } from "../api/config.js";
 import { handleInitializeTransaction } from "../api/paystack/initialize.js";
 import { handleVerifyTransaction } from "../api/paystack/verify.js";
+import { handlePaystackWebhook } from "../api/paystack/webhook.js";
 import { handleEnquirySubmission } from "../api/enquiries.js";
 import { handleSanityCatalog } from "../api/sanity/catalog.js";
 import { handleSanityContent } from "../api/sanity/content.js";
@@ -17,6 +18,7 @@ import { handleSanityReviews } from "../api/sanity/reviews.js";
 const ROUTES = {
   "/api/paystack/initialize": handleInitializeTransaction,
   "/api/paystack/verify": handleVerifyTransaction,
+  "/api/paystack/webhook": handlePaystackWebhook,
   "/api/enquiries": handleEnquirySubmission,
   "/api/sanity/catalog": handleSanityCatalog,
   "/api/sanity/content": handleSanityContent,
@@ -40,13 +42,14 @@ function jsonResponse(body, status) {
   return response;
 }
 
+/** The parsed JSON body, plus the exact text (the Paystack webhook signs the raw text). */
 async function readBody(request) {
-  if (request.method === "GET" || request.method === "HEAD") return {};
+  if (request.method === "GET" || request.method === "HEAD") return { body: {}, rawBody: "" };
 
   const text = await request.text();
-  if (!text) return {};
+  if (!text) return { body: {}, rawBody: "" };
 
-  return JSON.parse(text);
+  return { body: JSON.parse(text), rawBody: text };
 }
 
 export default {
@@ -65,15 +68,16 @@ export default {
     }
 
     let body;
+    let rawBody;
     try {
-      body = await readBody(request);
+      ({ body, rawBody } = await readBody(request));
     } catch {
       return jsonResponse({ message: "Invalid request body." }, 400);
     }
 
     try {
       const headers = Object.fromEntries(request.headers.entries());
-      const result = await handler({ method: request.method, headers, body });
+      const result = await handler({ method: request.method, headers, body, rawBody });
       return jsonResponse(result.body, result.status);
     } catch (error) {
       // Configuration errors name the missing variable (never a value), so they are safe to show.

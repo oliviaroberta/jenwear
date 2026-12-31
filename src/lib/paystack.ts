@@ -22,6 +22,8 @@ type VerifyTransactionResponse = {
   paid: boolean;
   reference: string;
   status: string;
+  /** Set when the payment could not be matched to the order (see api/paystack/confirm.js). */
+  message?: string;
   transaction?: {
     id?: number | string;
     paidAt?: string;

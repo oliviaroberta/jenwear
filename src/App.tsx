@@ -4,6 +4,7 @@ import { businessConfig, businessContent, theme } from "@/business";
 import { MainLayout } from "@/layouts/MainLayout";
 import { AboutPage } from "@/pages/AboutPage";
 import { CartPage } from "@/pages/CartPage";
+import { PrivacyPage, TermsPage } from "@/pages/LegalPages";
 import { DeliveryReturnsPage } from "@/pages/DeliveryReturnsPage";
 import { ContactPage } from "@/pages/ContactPage";
 import { CheckoutPage } from "@/pages/CheckoutPage";
@@ -13,7 +14,6 @@ import { GalleryPage } from "@/pages/GalleryPage";
 import { SalePage } from "@/pages/SalePage";
 import { ServiceDetailPage } from "@/pages/ServiceDetailPage";
 import { ServicesPage } from "@/pages/ServicesPage";
-import { WishlistPage } from "@/pages/WishlistPage";
 
 function RouteMeta() {
   const location = useLocation();
@@ -42,12 +42,7 @@ function RouteMeta() {
                     metaTitle: `Order Confirmed | ${businessConfig.businessName}`,
                     metaDescription: `Your ${businessConfig.businessName} order has been confirmed.`,
                   }
-                : location.pathname === "/wishlist"
-                  ? {
-                      metaTitle: `Wishlist | ${businessConfig.businessName}`,
-                      metaDescription: `Products you saved at ${businessConfig.businessName}.`,
-                    }
-                  : location.pathname === "/"
+                : location.pathname === "/"
                   ? businessContent.pages.home
                   : location.pathname === "/about"
                     ? businessContent.pages.about
@@ -59,6 +54,16 @@ function RouteMeta() {
                             metaTitle: `Delivery & Returns | ${businessConfig.businessName}`,
                             metaDescription: `Delivery areas, costs, times and the return policy for ${businessConfig.businessName}.`,
                           }
+                        : location.pathname === "/privacy"
+                          ? {
+                              metaTitle: `Privacy Policy | ${businessConfig.businessName}`,
+                              metaDescription: `How ${businessConfig.businessName} collects, uses and protects your personal information.`,
+                            }
+                        : location.pathname === "/terms"
+                          ? {
+                              metaTitle: `Terms of Sale | ${businessConfig.businessName}`,
+                              metaDescription: `The terms that apply when you buy from ${businessConfig.businessName}.`,
+                            }
                         : location.pathname === "/contact"
                           ? businessContent.pages.contact
                           : businessContent.pages.notFound;
@@ -174,7 +179,7 @@ export function App() {
       <MainLayout>
         <Routes>
           <Route path="/" element={<ServicesPage />} />
-          <Route path="/wishlist" element={<WishlistPage />} />
+          <Route path="/wishlist" element={<Navigate to="/" replace />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/sale" element={<SalePage />} />
           <Route path="/client-cam" element={<GalleryPage />} />
@@ -182,13 +187,15 @@ export function App() {
           <Route path="/shop" element={<ShopRedirect />} />
           <Route path="/shop/:serviceId" element={<ServiceDetailPage />} />
           <Route path="/services" element={<LegacyRedirect />} />
-          <Route path="/new-in" element={<Navigate to="/?tab=new" replace />} />
+          <Route path="/new-in" element={<Navigate to="/" replace />} />
           <Route path="/services/:serviceId" element={<LegacyRedirect />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/checkout/success" element={<CheckoutSuccessPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/delivery-returns" element={<DeliveryReturnsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </MainLayout>

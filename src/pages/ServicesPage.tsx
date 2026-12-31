@@ -27,7 +27,9 @@ const PAGE_SIZE = 9;
 /** Feed tabs, kept in the URL as ?tab=new or ?tab=bestsellers ("For you" has no parameter). */
 const FEED_TABS = [
   { value: "", label: "For you" },
-  { value: "new", label: "New in" },
+  // "New in" (?tab=new, ticked New arrival) is switched off for now. To bring it back, add:
+  // { value: "new", label: "New in" }, plus its line in TAB_EMPTY and the filter below.
+  { value: "featured", label: "Featured" },
   { value: "bestsellers", label: "Bestsellers" },
 ] as const;
 type FeedTab = (typeof FEED_TABS)[number]["value"];
@@ -51,7 +53,7 @@ function shuffled<T>(items: T[]): T[] {
 
 const TAB_EMPTY: Record<FeedTab, string> = {
   "": "Nothing here yet — check back soon",
-  new: "No new arrivals right now",
+  featured: "Featured products are coming soon",
   bestsellers: "Bestsellers are coming soon",
 };
 
@@ -79,11 +81,11 @@ export function ServicesPage() {
   const tabParam = searchParams.get("tab") || "";
   const tab: FeedTab = FEED_TABS.some((item) => item.value === tabParam) ? (tabParam as FeedTab) : "";
 
-  // The feed for the chosen tab. New in: ticked New arrival. Bestsellers: ticked Bestseller.
+  // The feed for the chosen tab. Featured: ticked Featured. Bestsellers: ticked Bestseller.
   const tabProducts = useMemo(
     () =>
-      tab === "new"
-        ? products.filter((product) => product.newArrival)
+      tab === "featured"
+        ? products.filter((product) => product.featured)
         : tab === "bestsellers"
           ? products.filter((product) => product.bestseller)
           : products,

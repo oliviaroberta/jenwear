@@ -89,7 +89,7 @@ export const productType = defineType({
       name: 'featured',
       title: 'Featured product',
       type: 'boolean',
-      description: 'Shown first in the "For you" tab on the shop page.',
+      description: 'Tick this to show the product in the "Featured" tab on the shop page. Featured products also come first in "For you".',
       initialValue: false,
     }),
     defineField({
