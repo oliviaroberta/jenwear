@@ -109,6 +109,13 @@ export const siteSettingsType = defineType({
       description: 'Your TikTok username, for example @jenwear. The link is added automatically.',
       fieldset: 'social',
     }),
+    defineField({
+      name: 'snapchatHandle',
+      title: 'Snapchat username',
+      type: 'string',
+      description: 'Your Snapchat username, for example jenwear. The link is added automatically. Leave empty to hide the Snapchat logo.',
+      fieldset: 'social',
+    }),
   ],
   preview: {
     prepare() {

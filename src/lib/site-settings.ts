@@ -55,6 +55,7 @@ function normalizeHandle(value?: string | null) {
     .replace(/^www\./i, "")
     .replace(/^instagram\.com\//i, "")
     .replace(/^tiktok\.com\//i, "")
+    .replace(/^snapchat\.com\/add\//i, "")
     .replace(/^@/i, "");
 
   return withoutDomain.replace(/^@/i, "").replace(/^\/+|\/+$/g, "");
@@ -65,6 +66,12 @@ export function buildInstagramUrl(handle?: string | null) {
   return normalized
     ? `https://instagram.com/${normalized}`
     : businessConfig.socialLinks.instagram;
+}
+
+/** Snapchat profile link from a username such as @jenwear. Empty when no username is set. */
+export function buildSnapchatUrl(handle?: string | null) {
+  const normalized = normalizeHandle(handle);
+  return normalized ? `https://www.snapchat.com/add/${normalized}` : "";
 }
 
 export function buildTikTokUrl(handle?: string | null) {

@@ -11,6 +11,7 @@ import type {
 import {
   buildInstagramUrl,
   buildTikTokUrl,
+  buildSnapchatUrl,
   getOpeningHoursText,
   mergePhoneNumbers,
   normalizeWhatsAppNumber,
@@ -71,6 +72,7 @@ type SanitySiteSettings = {
   openingHours?: OpeningHoursEntry[] | null;
   instagramHandle?: string | null;
   tiktokHandle?: string | null;
+  snapchatHandle?: string | null;
   footerTagline?: string | null;
 };
 
@@ -362,6 +364,9 @@ function resolveConfig(
         : {}),
       ...(buildTikTokUrl(siteSettings?.tiktokHandle)
         ? { tiktok: buildTikTokUrl(siteSettings?.tiktokHandle) }
+        : {}),
+      ...(buildSnapchatUrl(siteSettings?.snapchatHandle)
+        ? { snapchat: buildSnapchatUrl(siteSettings?.snapchatHandle) }
         : {}),
     },
   };

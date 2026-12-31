@@ -6,6 +6,7 @@ export type NavigationItem = {
 export type SocialLinks = {
   instagram?: string;
   tiktok?: string;
+  snapchat?: string;
   facebook?: string;
 };
 

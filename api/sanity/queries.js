@@ -141,6 +141,7 @@ export const siteSettingsQuery = `
     },
     instagramHandle,
     tiktokHandle,
+    snapchatHandle,
     footerTagline
   }
 `;

@@ -36,7 +36,9 @@ export function Footer() {
     hasValue(config.address) ||
     hasValue(config.openingHours);
   const hasSocial =
-    hasValue(config.socialLinks.instagram) || hasValue(config.socialLinks.tiktok);
+    hasValue(config.socialLinks.instagram) ||
+    hasValue(config.socialLinks.tiktok) ||
+    hasValue(config.socialLinks.snapchat);
 
   return (
     <footer className="bg-footer text-footer-text">

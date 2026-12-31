@@ -7,7 +7,7 @@ function isReal(value?: string | null): value is string {
 }
 
 /**
- * Instagram and TikTok brand logos, 14px apart. Links that are empty or TODO are hidden.
+ * Instagram, TikTok and Snapchat brand logos, 14px apart. Links that are empty or TODO are hidden.
  * WhatsApp is not shown here: it has its own text link and the floating button.
  */
 export function SocialLinks({
@@ -27,6 +27,9 @@ export function SocialLinks({
   }
   if (isReal(config.socialLinks.tiktok)) {
     items.push({ kind: "tiktok", href: config.socialLinks.tiktok });
+  }
+  if (isReal(config.socialLinks.snapchat)) {
+    items.push({ kind: "snapchat", href: config.socialLinks.snapchat });
   }
 
   if (items.length === 0) return null;
