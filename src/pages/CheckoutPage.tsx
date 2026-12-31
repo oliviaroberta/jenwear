@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { PrimaryButton, SecondaryButton } from "@/components/common/Buttons";
 import { CartSummary } from "@/components/common/CartSummary";
+import { useSiteContent } from "@/store/SiteContentContext";
 import { EmptyState } from "@/components/common/EmptyState";
 import { PageHeader } from "@/components/common/PageHeader";
 import {
@@ -23,6 +24,8 @@ const initialForm: CheckoutFormValues = {
 
 export function CheckoutPage() {
   const navigate = useNavigate();
+  // Shown on the success page as the amount paid: items plus the delivery fee the server charged.
+  const { config: siteConfig } = useSiteContent();
   const {
     items,
     subtotal,
@@ -101,13 +104,14 @@ export function CheckoutPage() {
             );
             if (!verification.paid) {
               throw new Error(
-                "Payment was not confirmed. Please contact us with your reference.",
+                verification.message ||
+                  "Payment was not confirmed. Please contact us with your reference.",
               );
             }
 
             setLastCheckout({
               reference: verification.reference,
-              amount: subtotal,
+              amount: subtotal + siteConfig.deliveryFee,
               createdAt: new Date().toISOString(),
               status: "success",
               customer,

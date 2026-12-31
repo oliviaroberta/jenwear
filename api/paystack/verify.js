@@ -1,6 +1,10 @@
-import { createOrderFromPaystack, findOrderByReference } from "../airtable.js";
 import { readEnv } from "../config.js";
+import { confirmPaystackPayment } from "./confirm.js";
 
+/**
+ * Called by the checkout page right after the Paystack pop-up closes. The real checks (amount,
+ * currency, reference) and saving the order live in confirm.js, shared with the webhook.
+ */
 export async function handleVerifyTransaction(req) {
   if (req.method !== "POST") {
     return { status: 405, body: { message: "Method not allowed." } };
@@ -24,103 +28,7 @@ export async function handleVerifyTransaction(req) {
   }
 
   try {
-    const response = await fetch(
-      `https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`,
-      {
-        headers: {
-          Authorization: `Bearer ${secretKey}`,
-        },
-      },
-    );
-
-    const result = await response.json();
-
-    if (!response.ok || !result?.status || !result?.data) {
-      return {
-        status: response.status || 400,
-        body: {
-          message: result?.message || "Unable to verify Paystack transaction.",
-        },
-      };
-    }
-
-    const paid = result.data.status === "success";
-
-    if (paid) {
-      try {
-        const existingOrder = await findOrderByReference(result.data.reference);
-
-        if (existingOrder) {
-          return {
-            status: 200,
-            body: {
-              paid: true,
-              reference: result.data.reference,
-              status: result.data.status,
-              orderSaved: true,
-              duplicate: true,
-              airtableRecordId: existingOrder.id,
-              transaction: {
-                id: result.data.id,
-                paidAt: result.data.paid_at ?? result.data.paidAt ?? null,
-                channel: result.data.channel ?? null,
-              },
-            },
-          };
-        }
-
-        const createdOrder = await createOrderFromPaystack(result);
-
-        return {
-          status: 200,
-          body: {
-            paid: true,
-            reference: result.data.reference,
-            status: result.data.status,
-            orderSaved: true,
-            duplicate: false,
-            airtableRecordId: createdOrder?.id ?? null,
-            transaction: {
-              id: result.data.id,
-              paidAt: result.data.paid_at ?? result.data.paidAt ?? null,
-              channel: result.data.channel ?? null,
-            },
-          },
-        };
-      } catch (airtableError) {
-        return {
-          status: 500,
-          body: {
-            paid: true,
-            reference: result.data.reference,
-            status: result.data.status,
-            message:
-              airtableError instanceof Error
-                ? `Payment was verified, but Airtable sync failed. ${airtableError.message}`
-                : "Payment was verified, but Airtable sync failed.",
-            transaction: {
-              id: result.data.id,
-              paidAt: result.data.paid_at ?? result.data.paidAt ?? null,
-              channel: result.data.channel ?? null,
-            },
-          },
-        };
-      }
-    }
-
-    return {
-      status: 200,
-      body: {
-        paid,
-        reference: result.data.reference,
-        status: result.data.status,
-        transaction: {
-          id: result.data.id,
-          paidAt: result.data.paid_at ?? result.data.paidAt ?? null,
-          channel: result.data.channel ?? null,
-        },
-      },
-    };
+    return await confirmPaystackPayment(reference, secretKey);
   } catch (error) {
     return {
       status: 500,

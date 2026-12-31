@@ -103,7 +103,11 @@ export async function findOrderByReference(reference) {
   return result.records?.[0] ?? null;
 }
 
-export async function createOrderFromPaystack(result) {
+/**
+ * Saves a paid Paystack transaction as an order. `review` marks payments whose amount did not match
+ * the order (see api/paystack/confirm.js): they are saved "On hold" so the owner checks them first.
+ */
+export async function createOrderFromPaystack(result, review = null) {
   const config = getAirtableConfig();
   const data = result?.data ?? {};
   const metadata = data.metadata ?? {};
@@ -124,13 +128,18 @@ export async function createOrderFromPaystack(result) {
       (typeof metadata.phone === "string" ? metadata.phone.trim() : "") ||
       (typeof customer.phone === "string" ? customer.phone.trim() : ""),
     "Delivery Address": formatDeliveryAddress(metadata),
-    Items: formatItems(items),
+    Items: [
+      formatItems(items),
+      Number(metadata.deliveryFee) > 0 ? `Delivery - ${BRAND.currency} ${(Number(metadata.deliveryFee) / 100).toFixed(2)}` : "",
+    ].filter(Boolean).join("\n"),
     Total: typeof data.amount === "number" ? data.amount / 100 : 0,
     "Paystack Reference": data.reference,
-    "Payment Status": "Paid",
-    "Order Status": "New",
-    "Customer Notes":
+    "Payment Status": review ? "Check amount" : "Paid",
+    "Order Status": review ? "On hold" : "New",
+    "Customer Notes": [
+      review ? `PAYMENT CHECK NEEDED: ${review}` : "",
       typeof metadata.notes === "string" ? metadata.notes.trim() : "",
+    ].filter(Boolean).join("\n"),
   };
 
   const resultPayload = await airtableRequest(

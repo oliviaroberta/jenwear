@@ -2,6 +2,7 @@ import { Trash2 } from "lucide-react";
 import { formatGhs } from "@/lib/currency";
 import { QuantitySelector } from "@/components/common/QuantitySelector";
 import type { CartLine } from "@/store/CartContext";
+import { useSiteContent } from "@/store/SiteContentContext";
 
 export function CartSummary({
   items,
@@ -14,6 +15,10 @@ export function CartSummary({
   onUpdateQuantity?: (productId: string, quantity: number) => void;
   onRemoveItem?: (productId: string) => void;
 }) {
+  // The same delivery fee the checkout server charges (Sanity: Site settings > Checkout).
+  const { config } = useSiteContent();
+  const deliveryFee = items.length > 0 ? config.deliveryFee : 0;
+
   return (
     <div className="rounded-card border border-border bg-surface p-6 shadow-card">
       <h2 className="text-2xl text-foreground">Order Summary</h2>
@@ -79,9 +84,13 @@ export function CartSummary({
           <span>Subtotal</span>
           <span>{formatGhs(subtotal)}</span>
         </div>
+        <div className="flex items-center justify-between text-sm text-muted-foreground">
+          <span>Delivery</span>
+          <span>{deliveryFee > 0 ? formatGhs(deliveryFee) : "Free"}</span>
+        </div>
         <div className="flex items-center justify-between text-base font-semibold text-foreground">
           <span>Total</span>
-          <span>{formatGhs(subtotal)}</span>
+          <span>{formatGhs(subtotal + deliveryFee)}</span>
         </div>
       </div>
     </div>

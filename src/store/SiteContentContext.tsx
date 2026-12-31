@@ -19,6 +19,7 @@ const defaultSiteContent: ResolvedSiteContent = {
   config: {
     ...businessConfig,
     phoneNumbers: getDefaultPhoneNumbers(),
+    deliveryFee: 0,
     openingHoursEntries: businessConfig.openingHours
       ? [{ day: "Hours", hours: businessConfig.openingHours }]
       : [],

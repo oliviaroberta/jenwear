@@ -141,7 +141,8 @@ export const siteSettingsQuery = `
     },
     instagramHandle,
     tiktokHandle,
-    footerTagline
+    footerTagline,
+    deliveryFee
   }
 `;
 

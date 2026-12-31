@@ -28,17 +28,17 @@ export const businessContent: BusinessContent = {
     },
     about: {
       eyebrow: "Our Story",
-      title: "TODO: about page title",
-      description: "TODO: about page description",
+      title: "About Jenwear",
+      description: "The story behind Jenwear.",
       metaTitle: "About | Jenwear",
-      metaDescription: "TODO: about page meta description",
+      metaDescription: "Meet Jenwear: fashion, accessories and beauty, thoughtfully chosen for the modern woman in Ghana.",
     },
     services: {
       eyebrow: "Shop",
-      title: "TODO: shop page title",
-      description: "TODO: shop page description",
+      title: "Shop",
+      description: "Dresses, sets, tops, swimwear and beauty.",
       metaTitle: "Shop | Jenwear",
-      metaDescription: "TODO: shop page meta description",
+      metaDescription: "Shop dresses, two-piece sets, tops, skirts, swimwear and lip gloss from Jenwear. Secure checkout with card or mobile money.",
     },
     gallery: {
       eyebrow: "Client Cam",
@@ -49,10 +49,10 @@ export const businessContent: BusinessContent = {
     },
     contact: {
       eyebrow: "Contact",
-      title: "TODO: contact page title",
-      description: "TODO: contact page description",
+      title: "Contact us",
+      description: "Questions about an order, sizing or delivery? Get in touch.",
       metaTitle: "Contact | Jenwear",
-      metaDescription: "TODO: contact page meta description",
+      metaDescription: "Contact Jenwear about orders, sizing and delivery. Send a message or chat with us on WhatsApp.",
     },
     notFound: {
       title: "This page could not be found",
@@ -117,14 +117,15 @@ export const businessContent: BusinessContent = {
       storyEyebrow: "Our Story",
       storyHeading: "Meet Jenwear",
       storyParagraphs: [
-        "Jenwear began with a simple idea: every woman deserves products that make her feel easy and beautiful. What started as [how it started, e.g. a small collection shared with friends] has grown into a boutique for women who love effortless, elegant style.",
+        "Jenwear began with a simple idea: every woman deserves pieces that make her feel confident and beautiful. Today it is a boutique for women who love effortless, elegant style, from dresses and sets to swimwear and beauty.",
         "Every product is chosen with care, from its quality and finish to the details, so you can enjoy it with confidence, whether it's a busy weekday or a special occasion.",
       ],
-      // Leave empty to show the placeholder frame. Add a Jenwear photo path to replace it.
-      storyImage: "",
-      storyImageAlt: "Photo for the Jenwear story",
-      storyImageLabel: "Photo of [founder] or the collection",
-      founderName: "[Founder name]",
+      // Shown until a story photo is added in Sanity (About page).
+      storyImage: "/brand/hero-campaign.jpg",
+      storyImageAlt: "Three women in fitted Jenwear dresses",
+      storyImageLabel: "",
+      // The signature line under the story is hidden while this is empty (set it in Sanity: About page).
+      founderName: "",
       founderTitle: "Founder",
       brandStatement:
         "We believe style should feel effortless, and that the right outfit can change how you feel about your whole day.",

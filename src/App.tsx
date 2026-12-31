@@ -4,6 +4,7 @@ import { businessConfig, businessContent, theme } from "@/business";
 import { MainLayout } from "@/layouts/MainLayout";
 import { AboutPage } from "@/pages/AboutPage";
 import { CartPage } from "@/pages/CartPage";
+import { PrivacyPage, TermsPage } from "@/pages/LegalPages";
 import { DeliveryReturnsPage } from "@/pages/DeliveryReturnsPage";
 import { ContactPage } from "@/pages/ContactPage";
 import { CheckoutPage } from "@/pages/CheckoutPage";
@@ -53,6 +54,16 @@ function RouteMeta() {
                             metaTitle: `Delivery & Returns | ${businessConfig.businessName}`,
                             metaDescription: `Delivery areas, costs, times and the return policy for ${businessConfig.businessName}.`,
                           }
+                        : location.pathname === "/privacy"
+                          ? {
+                              metaTitle: `Privacy Policy | ${businessConfig.businessName}`,
+                              metaDescription: `How ${businessConfig.businessName} collects, uses and protects your personal information.`,
+                            }
+                        : location.pathname === "/terms"
+                          ? {
+                              metaTitle: `Terms of Sale | ${businessConfig.businessName}`,
+                              metaDescription: `The terms that apply when you buy from ${businessConfig.businessName}.`,
+                            }
                         : location.pathname === "/contact"
                           ? businessContent.pages.contact
                           : businessContent.pages.notFound;
@@ -183,6 +194,8 @@ export function App() {
           <Route path="/checkout/success" element={<CheckoutSuccessPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/delivery-returns" element={<DeliveryReturnsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </MainLayout>

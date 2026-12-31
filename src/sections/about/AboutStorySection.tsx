@@ -51,12 +51,14 @@ export function AboutStorySection() {
                 </p>
               ))}
             </div>
-            <div className="mt-6 sm:mt-8 flex items-center gap-4">
-              <span className="h-px w-10 bg-accent" aria-hidden="true" />
-              <p className="font-heading text-xl italic text-foreground">
-                {copy.founderName}, {copy.founderTitle}
-              </p>
-            </div>
+            {copy.founderName && !copy.founderName.includes("[") ? (
+              <div className="mt-6 sm:mt-8 flex items-center gap-4">
+                <span className="h-px w-10 bg-accent" aria-hidden="true" />
+                <p className="font-heading text-xl italic text-foreground">
+                  {copy.founderName}, {copy.founderTitle}
+                </p>
+              </div>
+            ) : null}
           </div>
         </FadeIn>
       </div>
