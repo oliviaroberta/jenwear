@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Navigate } from "react-router-dom";
 import { GalleryGrid } from "@/components/common/GalleryGrid";
 import { PrimaryButton, SecondaryButton } from "@/components/common/Buttons";
 import { InstagramIcon } from "@/components/common/SocialIcons";
@@ -39,6 +40,9 @@ export function GalleryPage() {
       active = false;
     };
   }, []);
+
+  // No Client Cam yet: the page is hidden, so an old link goes to the shop.
+  if (!isLoading && items.length === 0) return <Navigate to="/" replace />;
 
   const instagramUrl = isReal(config.socialLinks.instagram)
     ? config.socialLinks.instagram

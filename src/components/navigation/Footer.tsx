@@ -5,6 +5,7 @@ import { Wordmark } from "@/components/common/Wordmark";
 import { buildMailtoUrl, buildTelUrl } from "@/lib/site-settings";
 import { whatsappLink } from "@/lib/whatsapp";
 import { useSiteContent } from "@/store/SiteContentContext";
+import { useOptionalSections } from "@/hooks/use-optional-sections";
 
 /** True only for real values. Empty values and TODO placeholders never reach the live site. */
 function hasValue(value?: string | null): value is string {
@@ -25,6 +26,8 @@ const linkClass =
 export function Footer() {
   const year = new Date().getFullYear();
   const { config, content } = useSiteContent();
+  // Sale and Client Cam only show once they have content in Sanity.
+  const { showSale, showClientCam } = useOptionalSections();
   const phoneNumbers = config.phoneNumbers.filter(hasValue);
   const hasContact =
     phoneNumbers.length > 0 ||
@@ -55,16 +58,20 @@ export function Footer() {
                 All products
               </Link>
             </li>
-            <li>
-              <Link to="/sale" className={linkClass}>
-                Sale
-              </Link>
-            </li>
-            <li>
-              <Link to="/client-cam" className={linkClass}>
-                Client Cam
-              </Link>
-            </li>
+            {showSale ? (
+              <li>
+                <Link to="/sale" className={linkClass}>
+                  Sale
+                </Link>
+              </li>
+            ) : null}
+            {showClientCam ? (
+              <li>
+                <Link to="/client-cam" className={linkClass}>
+                  Client Cam
+                </Link>
+              </li>
+            ) : null}
           </ul>
         </nav>
 
