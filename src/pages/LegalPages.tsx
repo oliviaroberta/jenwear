@@ -155,15 +155,15 @@ export function TermsPage() {
 
       <h2>Delivery</h2>
       <p>
-        Delivery areas, costs and times are explained on our <Link to="/delivery-returns">Delivery &amp; returns</Link>{" "}
-        page. Any delivery fee is shown in your cart before you pay. Please make sure your phone number and address are
-        correct so we can reach you.
+        The price you pay on this website covers your items only. Delivery is arranged separately after your order is
+        confirmed, and we will contact you to arrange it. Please make sure your phone number and address are correct so
+        we can reach you.
       </p>
 
       <h2>Returns and refunds</h2>
       <p>
-        Our return rules are on the <Link to="/delivery-returns">Delivery &amp; returns</Link> page. Where a refund is
-        agreed, it is paid back to the original payment method.
+        If there is a problem with your order, please contact us using the details below. Where a refund is agreed, it
+        is paid back to the original payment method.
       </p>
 
       <h2>Contact</h2>

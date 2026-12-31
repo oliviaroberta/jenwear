@@ -50,9 +50,9 @@ export const businessContent: BusinessContent = {
     contact: {
       eyebrow: "Contact",
       title: "Contact us",
-      description: "Questions about an order, sizing or delivery? Get in touch.",
+      description: "Questions about an order or sizing? Get in touch.",
       metaTitle: "Contact | Jenwear",
-      metaDescription: "Contact Jenwear about orders, sizing and delivery. Send a message or chat with us on WhatsApp.",
+      metaDescription: "Contact Jenwear about orders and sizing. Send a message or chat with us on WhatsApp.",
     },
     notFound: {
       title: "This page could not be found",
@@ -142,7 +142,7 @@ export const businessContent: BusinessContent = {
         },
         {
           title: "Care in every order",
-          description: "From packing to delivery, every order is handled with attention.",
+          description: "Every order is checked and packed with attention.",
         },
       ],
       ctaHeading: "Find your next favourite",
@@ -156,7 +156,7 @@ export const businessContent: BusinessContent = {
       howToOrderEyebrow: "How to Order",
       howToOrderHeading: "Ordering through the website is simple and direct",
       howToOrderDescription:
-        "Follow these quick steps to place your order, pay securely and confirm delivery with ease.",
+        "Follow these quick steps to place your order and pay securely.",
       newCollectionEyebrow: "",
       newCollectionHeading: "New in",
       newCollectionDescription: "",
@@ -164,14 +164,14 @@ export const businessContent: BusinessContent = {
     },
     contact: {
       detailsEyebrow: "Contact Details",
-      detailsHeading: "Ask about products, delivery or help with your order",
+      detailsHeading: "Ask about products or get help with your order",
       detailsText:
-        "Use the contact form for product questions, delivery support, restocks and general order help.",
+        "Use the contact form for product questions, restocks and general order help.",
       shopCta: "Shop the Collection",
       faqEyebrow: "Frequently Asked",
       faqHeading: "Questions we answer before you order",
       faqDescription:
-        "Everything from product selection to payment and delivery is clarified upfront so shopping stays simple.",
+        "Everything from product selection to payment is clarified upfront so shopping stays simple.",
       enquiryFailure:
         "We couldn’t send your enquiry right now. Please try again or contact us on WhatsApp.",
     },
@@ -193,7 +193,7 @@ export const businessContent: BusinessContent = {
         "Your Paystack payment has been submitted and your order details are now on record.",
       thankYou: "Thank you for shopping with Jenwear.",
       followUp:
-        "Keep your payment reference for follow-up if needed. We will use your delivery details to process the order.",
+        "Keep your payment reference for follow-up if needed. We will contact you using the details you gave.",
     },
     product: {
       categoryFallback: "Uncategorized",

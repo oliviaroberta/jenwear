@@ -9,7 +9,6 @@ import { MobileMenu } from "./MobileMenu";
 const MORE_ITEMS = [
   { label: "About", path: "/about" },
   { label: "Contact", path: "/contact" },
-  { label: "Delivery & returns", path: "/delivery-returns" },
 ];
 
 /** Bar height without the iPhone home-indicator area. Pages pad their bottom by this (see MainLayout). */

@@ -234,7 +234,7 @@ export function ContactForm() {
           id="message"
           name="message"
           rows={5}
-          placeholder="Tell us the product, delivery area or order help you need."
+          placeholder="Tell us the product or order help you need."
           value={values.message}
           onChange={(event) => update("message", event.target.value)}
           aria-invalid={Boolean(errors.message)}

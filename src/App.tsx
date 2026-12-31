@@ -5,7 +5,6 @@ import { MainLayout } from "@/layouts/MainLayout";
 import { AboutPage } from "@/pages/AboutPage";
 import { CartPage } from "@/pages/CartPage";
 import { PrivacyPage, TermsPage } from "@/pages/LegalPages";
-import { DeliveryReturnsPage } from "@/pages/DeliveryReturnsPage";
 import { ContactPage } from "@/pages/ContactPage";
 import { CheckoutPage } from "@/pages/CheckoutPage";
 import { CheckoutSuccessPage } from "@/pages/CheckoutSuccessPage";
@@ -49,12 +48,7 @@ function RouteMeta() {
                     : location.pathname === "/shop" ||
                         location.pathname.startsWith("/shop/")
                       ? businessContent.pages.services
-                      : location.pathname === "/delivery-returns"
-                        ? {
-                            metaTitle: `Delivery & Returns | ${businessConfig.businessName}`,
-                            metaDescription: `Delivery areas, costs, times and the return policy for ${businessConfig.businessName}.`,
-                          }
-                        : location.pathname === "/privacy"
+                      : location.pathname === "/privacy"
                           ? {
                               metaTitle: `Privacy Policy | ${businessConfig.businessName}`,
                               metaDescription: `How ${businessConfig.businessName} collects, uses and protects your personal information.`,
@@ -193,7 +187,7 @@ export function App() {
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/checkout/success" element={<CheckoutSuccessPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/delivery-returns" element={<DeliveryReturnsPage />} />
+          <Route path="/delivery-returns" element={<Navigate to="/" replace />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="*" element={<NotFoundPage />} />

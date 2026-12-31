@@ -1,7 +1,6 @@
 import {aboutPageType} from './aboutPage'
 import {categoryType} from './category'
 import {customerReviewType} from './customerReview'
-import {deliveryReturnsType} from './deliveryReturns'
 import {faqType} from './faq'
 import {galleryItemType} from './galleryItem'
 import {homePageType} from './homePage'
@@ -28,7 +27,6 @@ export const schemaTypes = [
   // Single pages
   homePageType,
   aboutPageType,
-  deliveryReturnsType,
   siteSettingsType,
   // Shared parts used inside the documents above
   videoWithMetadataType,
