@@ -1,10 +1,9 @@
 import {CogIcon} from '@sanity/icons/Cog'
 import {HomeIcon} from '@sanity/icons/Home'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {PackageIcon} from '@sanity/icons/Package'
 import {type StructureResolver} from 'sanity/structure'
 
-type SingletonType = 'homePage' | 'aboutPage' | 'deliveryReturns' | 'siteSettings'
+type SingletonType = 'homePage' | 'aboutPage' | 'siteSettings'
 
 /**
  * A page that exists once. It opens straight away in the sidebar, with no list to browse,
@@ -34,7 +33,6 @@ export const structure: StructureResolver = (S) =>
       singletonItem(S, 'homePage', 'Home page', HomeIcon),
       singletonItem(S, 'aboutPage', 'About page', InfoOutlineIcon),
       S.documentTypeListItem('faq').title('FAQs'),
-      singletonItem(S, 'deliveryReturns', 'Delivery & returns', PackageIcon),
       S.divider(),
       singletonItem(S, 'siteSettings', 'Site settings', CogIcon),
     ])

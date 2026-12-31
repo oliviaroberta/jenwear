@@ -128,10 +128,7 @@ export async function createOrderFromPaystack(result, review = null) {
       (typeof metadata.phone === "string" ? metadata.phone.trim() : "") ||
       (typeof customer.phone === "string" ? customer.phone.trim() : ""),
     "Delivery Address": formatDeliveryAddress(metadata),
-    Items: [
-      formatItems(items),
-      Number(metadata.deliveryFee) > 0 ? `Delivery - ${BRAND.currency} ${(Number(metadata.deliveryFee) / 100).toFixed(2)}` : "",
-    ].filter(Boolean).join("\n"),
+    Items: formatItems(items),
     Total: typeof data.amount === "number" ? data.amount / 100 : 0,
     "Paystack Reference": data.reference,
     "Payment Status": review ? "Check amount" : "Paid",

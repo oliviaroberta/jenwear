@@ -72,7 +72,6 @@ type SanitySiteSettings = {
   instagramHandle?: string | null;
   tiktokHandle?: string | null;
   footerTagline?: string | null;
-  deliveryFee?: number | null;
 };
 
 type SanityPromotionalBanner = {
@@ -158,8 +157,6 @@ export type ResolvedSiteContent = {
   config: BusinessConfig & {
     phoneNumbers: string[];
     openingHoursEntries: OpeningHoursEntry[];
-    /** Delivery fee in cedis added to every order (Sanity: Site settings > Checkout). 0 = free. */
-    deliveryFee: number;
   };
   content: BusinessContent & {
     heroSlides: HeroSlide[];
@@ -189,7 +186,7 @@ const defaultHowToOrderSteps: ResolvedHowToOrderStep[] = [
     description: "",
   },
   {
-    title: "Complete secure checkout and confirm delivery.",
+    title: "Complete secure checkout.",
     description: "",
   },
 ];
@@ -346,12 +343,6 @@ function resolveConfig(
     address: realText(siteSettings?.location) || businessConfig.address,
     phone: phoneNumbers.join(" / "),
     phoneNumbers,
-    deliveryFee:
-      typeof siteSettings?.deliveryFee === "number" &&
-      Number.isFinite(siteSettings.deliveryFee) &&
-      siteSettings.deliveryFee > 0
-        ? siteSettings.deliveryFee
-        : 0,
     whatsapp: normalizeWhatsAppNumber(
       siteSettings?.whatsappNumber || businessConfig.whatsapp,
     ),

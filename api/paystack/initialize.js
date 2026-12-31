@@ -176,23 +176,6 @@ function buildVerifiedItems(requestedItems, products) {
   });
 }
 
-/**
- * Delivery fee from Sanity (Site settings > Checkout > Delivery fee, in cedis), in pesewas.
- * Missing, invalid or unreachable means free delivery, so a Sanity hiccup never blocks checkout.
- */
-async function calculateDeliveryFeePesewas() {
-  try {
-    const query = `*[_type == "siteSettings" && !(_id in path("drafts.**"))][0].deliveryFee`;
-    const response = await fetch(buildSanityQueryUrl(query), { headers: { Accept: "application/json" } });
-    if (!response.ok) return 0;
-    const result = await response.json();
-    const fee = result?.result;
-    return typeof fee === "number" && Number.isFinite(fee) && fee > 0 && fee <= 5000 ? toPesewas(fee) : 0;
-  } catch {
-    return 0;
-  }
-}
-
 export async function handleInitializeTransaction(req) {
   if (req.method !== "POST") {
     return { status: 405, body: { message: "Method not allowed." } };
@@ -266,12 +249,12 @@ export async function handleInitializeTransaction(req) {
     };
   }
 
-  const deliveryFee = await calculateDeliveryFeePesewas();
   const itemsTotal = verifiedItems.reduce(
     (sum, item) => sum + item.amount * item.quantity,
     0,
   );
-  const totalAmount = itemsTotal + deliveryFee;
+  // Delivery is arranged and paid separately (Yango), so customers pay for the items only.
+  const totalAmount = itemsTotal;
 
   if (!Number.isInteger(totalAmount) || totalAmount <= 0) {
     return {
@@ -300,7 +283,6 @@ export async function handleInitializeTransaction(req) {
       notes,
       items: verifiedItems,
       // What this site charged, checked again when the payment is confirmed (verify.js, webhook.js).
-      deliveryFee,
       expectedTotal: totalAmount,
       custom_fields: [
         {

@@ -90,11 +90,6 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link to="/delivery-returns" className={linkClass}>
-                Delivery &amp; returns
-              </Link>
-            </li>
-            <li>
               <Link to="/contact#faq" className={linkClass}>
                 FAQs
               </Link>

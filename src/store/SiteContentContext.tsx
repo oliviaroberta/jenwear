@@ -20,7 +20,6 @@ const defaultSiteContent: ResolvedSiteContent = {
   config: {
     ...businessConfig,
     phoneNumbers: getDefaultPhoneNumbers(),
-    deliveryFee: 0,
     openingHoursEntries: businessConfig.openingHours
       ? [{ day: "Hours", hours: businessConfig.openingHours }]
       : [],
@@ -55,7 +54,7 @@ const defaultSiteContent: ResolvedSiteContent = {
       { title: "Select your preferred products.", description: "" },
       { title: "Add your items to cart.", description: "" },
       {
-        title: "Complete secure checkout and confirm delivery.",
+        title: "Complete secure checkout.",
         description: "",
       },
     ],
