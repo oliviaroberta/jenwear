@@ -13,7 +13,8 @@ import {
 } from "@/lib/sanity/siteContent";
 import { getDefaultPhoneNumbers } from "@/lib/site-settings";
 
-type SiteContentContextValue = ResolvedSiteContent;
+/** loaded: false until Sanity has answered (or failed), so pages can wait instead of flashing defaults. */
+type SiteContentContextValue = ResolvedSiteContent & { loaded: boolean };
 
 const defaultSiteContent: ResolvedSiteContent = {
   config: {
@@ -65,12 +66,16 @@ const defaultSiteContent: ResolvedSiteContent = {
   },
 };
 
-const SiteContentContext =
-  createContext<SiteContentContextValue>(defaultSiteContent);
+const SiteContentContext = createContext<SiteContentContextValue>({
+  ...defaultSiteContent,
+  loaded: false,
+});
 
 export function SiteContentProvider({ children }: { children: ReactNode }) {
-  const [value, setValue] =
-    useState<SiteContentContextValue>(defaultSiteContent);
+  const [value, setValue] = useState<SiteContentContextValue>({
+    ...defaultSiteContent,
+    loaded: false,
+  });
 
   useEffect(() => {
     let active = true;
@@ -78,7 +83,7 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
     const load = async () => {
       const nextValue = await fetchResolvedSiteContent();
       if (!active) return;
-      setValue(nextValue);
+      setValue({ ...nextValue, loaded: true });
     };
 
     void load();

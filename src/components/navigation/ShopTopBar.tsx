@@ -5,7 +5,6 @@ import { CartButton } from "@/components/navigation/CartButton";
 import { MONOGRAM_SRC } from "@/components/common/CategoryIcon";
 import { Wordmark } from "@/components/common/Wordmark";
 import { searchProducts } from "@/lib/product-search";
-import { useSiteContent } from "@/store/SiteContentContext";
 import { useStorefrontData } from "@/store/StorefrontDataContext";
 import { useWishlist } from "@/store/WishlistContext";
 
@@ -38,7 +37,6 @@ export function ShopTopBar() {
   const location = useLocation();
   const navigate = useNavigate();
   const { products } = useStorefrontData();
-  const { content } = useSiteContent();
   const [scrolled, setScrolled] = useState(false);
   const { count: wishlistCount, openPanel: openWishlist } = useWishlist();
   const [query, setQuery] = useState("");
@@ -107,8 +105,7 @@ export function ShopTopBar() {
   // Same rule as the shop page uses to show its full-bleed banner (no banner while showing search results).
   const bannerBehind =
     location.pathname === "/" &&
-    !new URLSearchParams(location.search).get("search") &&
-    content.heroSlides.length > 0;
+    !new URLSearchParams(location.search).get("search");
   const overHero = bannerBehind && !scrolled && !showSuggestions;
 
   return (

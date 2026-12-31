@@ -66,7 +66,7 @@ const TAB_EMPTY: Record<FeedTab, string> = {
  */
 export function ServicesPage() {
   const { products, categories, categoryCards, isLoading } = useStorefrontData();
-  const { config, content } = useSiteContent();
+  const { config, content, loaded: siteLoaded } = useSiteContent();
   const [searchParams, setSearchParams] = useSearchParams();
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
@@ -107,13 +107,10 @@ export function ServicesPage() {
               imageAlt: product.name,
             }));
     const picked = shuffled(pool).slice(0, BANNER_PHOTOS);
-    if (picked.length === 0) {
-      // Nothing to show yet: the default banner photo.
-      const fallback = content.heroSlides[0];
-      return fallback ? [{ ...fallback, ...text, id: "banner-default" }] : [];
-    }
     return picked.map((photo) => ({ ...text, ...photo }));
-  }, [products, content.banner, content.heroSlides]);
+  }, [products, content.banner]);
+  // Wait for Sanity before showing the banner, so no built-in photo flashes up before the real ones.
+  const bannerReady = siteLoaded && (content.banner.photos.length > 0 || !isLoading);
 
   const filtered = useMemo(() => {
     const result = applyShopFilters(tabProducts, filters);
@@ -278,12 +275,20 @@ export function ServicesPage() {
             Results for <span className="font-semibold text-foreground">“{filters.search}”</span>
           </p>
         </div>
-      ) : content.heroSlides.length > 0 ? (
+      ) : (
         // Full width, edge to edge, and pulled up behind the transparent top bar (h-14, lg:h-16).
         <div className="-mt-14 lg:-mt-16">
-          <HeroCarousel slides={bannerSlides} variant="banner" />
+          {bannerReady && bannerSlides.length > 0 ? (
+            <HeroCarousel slides={bannerSlides} variant="banner" />
+          ) : (
+            // Same size as the banner, plain while the photos load (or if there are none).
+            <div
+              aria-hidden="true"
+              className={`h-[320px] bg-foreground sm:h-[420px] lg:h-[540px] ${bannerReady ? "" : "animate-pulse"}`}
+            />
+          )}
         </div>
-      ) : null}
+      )}
 
       {/* Round category icons, at the top of the shop on every screen. */}
       <div className="container-page mt-5 sm:mt-7">
