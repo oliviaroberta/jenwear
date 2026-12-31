@@ -2,11 +2,15 @@ import { ServiceCard } from "@/components/cards/ServiceCard";
 import { EmptyState } from "@/components/common/EmptyState";
 import { PageHeader } from "@/components/common/PageHeader";
 import { businessContent } from "@/business";
+import { Navigate } from "react-router-dom";
 import { useStorefrontData } from "@/store/StorefrontDataContext";
 
 export function SalePage() {
-  const { products } = useStorefrontData();
+  const { products, isLoading } = useStorefrontData();
   const saleProducts = products.filter((product) => product.onSale);
+
+  // No sale yet: the page is hidden, so an old link goes to the shop.
+  if (!isLoading && saleProducts.length === 0) return <Navigate to="/" replace />;
 
   return (
     <>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Camera, Menu, ShoppingBag, Store, Tag, type LucideIcon } from "lucide-react";
 import { useCart } from "@/store/CartContext";
+import { useOptionalSections } from "@/hooks/use-optional-sections";
 import { MobileMenu } from "./MobileMenu";
 
 /** Pages behind the "More" tab. */
@@ -25,11 +26,13 @@ function TabIcon({ Icon, active }: { Icon: LucideIcon; active: boolean }) {
 
 /**
  * App-style bottom bar on phones and tablets: Shop, Sale, Client Cam, Cart, More.
+ * Sale and Client Cam only show once they have content in Sanity.
  * Hidden on desktop, where the top bar carries the links.
  */
 export function BottomNav() {
   const { itemCount } = useCart();
   const [moreOpen, setMoreOpen] = useState(false);
+  const { showSale, showClientCam } = useOptionalSections();
 
   return (
     <>
@@ -46,22 +49,26 @@ export function BottomNav() {
               </>
             )}
           </NavLink>
-          <NavLink to="/sale" className={({ isActive }) => tabClass(isActive)}>
-            {({ isActive }) => (
-              <>
-                <TabIcon Icon={Tag} active={isActive} />
-                Sale
-              </>
-            )}
-          </NavLink>
-          <NavLink to="/client-cam" className={({ isActive }) => tabClass(isActive)}>
-            {({ isActive }) => (
-              <>
-                <TabIcon Icon={Camera} active={isActive} />
-                Client Cam
-              </>
-            )}
-          </NavLink>
+          {showSale ? (
+            <NavLink to="/sale" className={({ isActive }) => tabClass(isActive)}>
+              {({ isActive }) => (
+                <>
+                  <TabIcon Icon={Tag} active={isActive} />
+                  Sale
+                </>
+              )}
+            </NavLink>
+          ) : null}
+          {showClientCam ? (
+            <NavLink to="/client-cam" className={({ isActive }) => tabClass(isActive)}>
+              {({ isActive }) => (
+                <>
+                  <TabIcon Icon={Camera} active={isActive} />
+                  Client Cam
+                </>
+              )}
+            </NavLink>
+          ) : null}
           <NavLink
             to="/cart"
             aria-label={`Cart${itemCount ? `, ${itemCount} item${itemCount === 1 ? "" : "s"}` : ""}`}

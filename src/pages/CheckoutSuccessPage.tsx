@@ -65,11 +65,10 @@ export function CheckoutSuccessPage() {
                   Delivery to
                 </p>
                 <p className="mt-2 text-foreground">
-                  {lastCheckout.customer.firstName}{" "}
-                  {lastCheckout.customer.lastName}
+                  {lastCheckout.customer.name}
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {lastCheckout.customer.address}, {lastCheckout.customer.city}
+                  {lastCheckout.customer.address}
                 </p>
               </div>
             </div>

@@ -215,8 +215,10 @@ export async function handleInitializeTransaction(req) {
   const { customer, items } = req.body ?? {};
 
   const email = sanitizeText(customer?.email);
-  const firstName = sanitizeText(customer?.firstName);
-  const lastName = sanitizeText(customer?.lastName);
+  // One name field at checkout (older carts may still send first and last names).
+  const name =
+    sanitizeText(customer?.name) ||
+    [sanitizeText(customer?.firstName), sanitizeText(customer?.lastName)].filter(Boolean).join(" ");
   const phone = sanitizeText(customer?.phone);
   const address = sanitizeText(customer?.address);
   const city = sanitizeText(customer?.city);
@@ -290,7 +292,7 @@ export async function handleInitializeTransaction(req) {
     reference,
     callback_url: `${siteUrl}/checkout/success?reference=${reference}`,
     metadata: {
-      customerName: [firstName, lastName].filter(Boolean).join(" "),
+      customerName: name,
       phone,
       address,
       city,

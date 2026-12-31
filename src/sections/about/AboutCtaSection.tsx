@@ -1,11 +1,13 @@
 import { useSiteContent } from "@/store/SiteContentContext";
 import { PrimaryButton, SecondaryButton } from "@/components/common/Buttons";
 import { FadeIn } from "@/components/common/FadeIn";
+import { useOptionalSections } from "@/hooks/use-optional-sections";
 
 /** Closing call to action in a nude-bordered white box. */
 export function AboutCtaSection() {
   const { content } = useSiteContent();
   const copy = content.copy.about;
+  const { showClientCam } = useOptionalSections();
 
   return (
     <section className="bg-background section-space">
@@ -20,7 +22,9 @@ export function AboutCtaSection() {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <PrimaryButton to="/shop">{copy.ctaShop}</PrimaryButton>
-              <SecondaryButton to="/client-cam">{copy.ctaClientCam}</SecondaryButton>
+              {showClientCam ? (
+                <SecondaryButton to="/client-cam">{copy.ctaClientCam}</SecondaryButton>
+              ) : null}
             </div>
           </div>
         </FadeIn>

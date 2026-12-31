@@ -7,6 +7,7 @@ import { Wordmark } from "@/components/common/Wordmark";
 import { searchProducts } from "@/lib/product-search";
 import { useStorefrontData } from "@/store/StorefrontDataContext";
 import { useWishlist } from "@/store/WishlistContext";
+import { useOptionalSections } from "@/hooks/use-optional-sections";
 
 /** Desktop links. Phones use the bottom bar instead. */
 const DESKTOP_LINKS = [
@@ -37,6 +38,11 @@ export function ShopTopBar() {
   const location = useLocation();
   const navigate = useNavigate();
   const { products } = useStorefrontData();
+  const { showSale, showClientCam } = useOptionalSections();
+  // Sale and Client Cam only show once they have content in Sanity.
+  const desktopLinks = DESKTOP_LINKS.filter(
+    (link) => (link.path !== "/sale" || showSale) && (link.path !== "/client-cam" || showClientCam),
+  );
   const [scrolled, setScrolled] = useState(false);
   const { count: wishlistCount, openPanel: openWishlist } = useWishlist();
   const [query, setQuery] = useState("");
@@ -212,7 +218,7 @@ export function ShopTopBar() {
         </div>
 
         <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
-          {DESKTOP_LINKS.map((link) => (
+          {desktopLinks.map((link) => (
             <NavLink
               key={link.path}
               to={link.path}
