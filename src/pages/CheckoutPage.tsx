@@ -13,12 +13,10 @@ import {
 import { useCart, type CheckoutFormValues } from "@/store/CartContext";
 
 const initialForm: CheckoutFormValues = {
-  firstName: "",
-  lastName: "",
+  name: "",
   email: "",
   phone: "",
   address: "",
-  city: "",
   notes: "",
 };
 
@@ -42,14 +40,12 @@ export function CheckoutPage() {
   };
 
   const validate = () => {
-    if (!values.firstName.trim() || !values.lastName.trim())
-      return "Please enter your full name.";
+    if (!values.name.trim()) return "Please enter your name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()))
       return "Please enter a valid email address.";
     if (values.phone.trim().length < 8)
       return "Please enter a valid phone number.";
     if (!values.address.trim()) return "Please enter your delivery address.";
-    if (!values.city.trim()) return "Please enter your city or area.";
     return "";
   };
 
@@ -66,12 +62,10 @@ export function CheckoutPage() {
 
       const customer = {
         ...values,
-        firstName: values.firstName.trim(),
-        lastName: values.lastName.trim(),
+        name: values.name.trim(),
         email: values.email.trim(),
         phone: values.phone.trim(),
         address: values.address.trim(),
-        city: values.city.trim(),
         notes: values.notes.trim(),
       };
 
@@ -177,23 +171,12 @@ export function CheckoutPage() {
           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
             <div className="rounded-card border border-border bg-surface p-6 shadow-card sm:p-8">
               <div className="grid gap-5 sm:grid-cols-2">
-                <label className="space-y-2 text-xs font-medium uppercase tracking-[0.12em] text-foreground">
-                  <span>First name</span>
+                <label className="space-y-2 text-xs font-medium uppercase tracking-[0.12em] text-foreground sm:col-span-2">
+                  <span>Name</span>
                   <input
-                    value={values.firstName}
-                    onChange={(event) =>
-                      onChange("firstName", event.target.value)
-                    }
-                    className="w-full rounded-button border border-input bg-background px-4 py-3 text-base text-foreground focus:border-ring focus:outline-none md:text-sm"
-                  />
-                </label>
-                <label className="space-y-2 text-xs font-medium uppercase tracking-[0.12em] text-foreground">
-                  <span>Last name</span>
-                  <input
-                    value={values.lastName}
-                    onChange={(event) =>
-                      onChange("lastName", event.target.value)
-                    }
+                    value={values.name}
+                    autoComplete="name"
+                    onChange={(event) => onChange("name", event.target.value)}
                     className="w-full rounded-button border border-input bg-background px-4 py-3 text-base text-foreground focus:border-ring focus:outline-none md:text-sm"
                   />
                 </label>
@@ -225,14 +208,6 @@ export function CheckoutPage() {
                   />
                 </label>
                 <label className="space-y-2 text-sm font-medium text-foreground sm:col-span-2">
-                  <span>City / area</span>
-                  <input
-                    value={values.city}
-                    onChange={(event) => onChange("city", event.target.value)}
-                    className="w-full rounded-button border border-input bg-background px-4 py-3 text-base text-foreground focus:border-ring focus:outline-none md:text-sm"
-                  />
-                </label>
-                <label className="space-y-2 text-sm font-medium text-foreground sm:col-span-2">
                   <span>Order notes</span>
                   <textarea
                     value={values.notes}
@@ -249,9 +224,7 @@ export function CheckoutPage() {
                 </p>
               ) : null}
               <p className="mt-5 text-sm text-muted-foreground">
-                Payments are processed securely with Paystack. Live checkout
-                requires the Paystack server keys to be configured on the Worker
-                (see README).
+                Payments are processed securely with Paystack.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">

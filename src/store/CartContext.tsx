@@ -29,12 +29,10 @@ type CartLine = {
 };
 
 type CheckoutFormValues = {
-  firstName: string;
-  lastName: string;
+  name: string;
   email: string;
   phone: string;
   address: string;
-  city: string;
   notes: string;
 };
 
