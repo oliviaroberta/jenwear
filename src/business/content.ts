@@ -121,7 +121,7 @@ export const businessContent: BusinessContent = {
         "Every product is chosen with care, from its quality and finish to the details, so you can enjoy it with confidence, whether it's a busy weekday or a special occasion.",
       ],
       // Shown until a story photo is added in Sanity (About page).
-      storyImage: "/brand/hero-campaign.jpg",
+      storyImage: "",
       storyImageAlt: "Three women in fitted Jenwear dresses",
       storyImageLabel: "",
       // The signature line under the story is hidden while this is empty (set it in Sanity: About page).
